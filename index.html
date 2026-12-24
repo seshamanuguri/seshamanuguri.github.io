@@ -426,10 +426,44 @@
     }
 
     /* CV */
+    .panel-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .cv-meta-bar {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .cv-meta-bar a {
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      transition: border-color 0.15s ease;
+    }
+
+    .cv-meta-bar a:hover {
+      border-bottom-color: var(--text);
+    }
+
     .cv-groups {
       display: grid;
-      gap: 32px;
-      margin-top: 28px;
+      gap: 40px;
+      margin-top: 32px;
+    }
+
+    .cv-group {
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
     }
 
     .cv-group-title {
@@ -437,7 +471,77 @@
       font-size: 12px;
       letter-spacing: 0.04em;
       color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .cv-companies {
+      display: grid;
+      gap: 32px;
+    }
+
+    .cv-company {
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cv-company:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .cv-company-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
       margin-bottom: 14px;
+    }
+
+    .cv-company-name {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.015em;
+    }
+
+    .cv-roles {
+      display: grid;
+      gap: 22px;
+    }
+
+    .cv-role-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+
+    .cv-bullets {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .cv-bullets li {
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: var(--muted);
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .cv-bullets li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--border);
+    }
+
+    .cv-bullets li strong {
+      color: var(--text);
+      font-weight: 600;
     }
 
     .cv-list {
@@ -463,12 +567,13 @@
       font-size: 15.5px;
       font-weight: 600;
       color: var(--text);
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
     .cv-detail {
       font-size: 14.5px;
       color: var(--muted);
+      line-height: 1.6;
     }
 
     .cv-meta {
@@ -477,6 +582,7 @@
       font-variant-numeric: tabular-nums;
       color: var(--muted);
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .cv-groups .honors {
@@ -769,10 +875,41 @@
       .index-desc {
         grid-column: 2 / 4;
       }
+      .cv-company-header,
+      .cv-role-header,
       .cv-item,
       .essay-item {
         flex-direction: column;
         gap: 4px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111315 !important;
+      }
+      header,
+      footer,
+      .panel-topbar,
+      .link-card {
+        display: none !important;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .cv-group,
+      .cv-company,
+      .cv-item {
+        border-color: #d1d5db !important;
+      }
+      .cv-detail,
+      .cv-meta,
+      .cv-bullets li,
+      .cv-meta-bar,
+      .panel-lead {
+        color: #374151 !important;
       }
     }
 
@@ -840,7 +977,7 @@
             <button type="button" class="index-row" data-open-tab="cv">
               <span class="index-num">01</span>
               <span class="index-title">CV</span>
-              <span class="index-desc">Education, core technical competencies, honors, and full career profile.</span>
+              <span class="index-desc">Experience at Dispelix, Microsoft &amp; Aalto, competencies, education, patents, and awards.</span>
               <span class="index-arrow" aria-hidden="true">→</span>
             </button>
             <button type="button" class="index-row" data-open-tab="research">
@@ -876,72 +1013,167 @@
       <section id="cv" class="tab-panel" role="tabpanel">
         <div class="panel-topbar">
           <span class="section-label">01. CV</span>
-          <button type="button" class="back-btn" data-go-home>← Overview</button>
+          <div class="panel-actions">
+            <button type="button" class="back-btn" id="printCvBtn">Print / PDF</button>
+            <button type="button" class="back-btn" data-go-home>← Overview</button>
+          </div>
         </div>
         <h2 class="panel-heading">Curriculum Vitae</h2>
+        <div class="cv-meta-bar">
+          <span>Espoo, Finland</span>
+          <span aria-hidden="true">·</span>
+          <span>Finnish &amp; EU Permanent Residence Holder</span>
+          <span aria-hidden="true">·</span>
+          <a href="https://www.linkedin.com/in/sesha-manuguri" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://scholar.google.com/scholar?q=Sesha+Manuguri" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a>
+        </div>
         <p class="panel-lead">
-          Technical leadership and research background bridging polymer chemistry, nanofabrication, and industrial-scale hardware development.
+          Technical Lead and R&amp;D Engineer (PhD) with 7+ years of experience translating optical and photonic R&amp;D into scalable production across European and Asian manufacturing ecosystems. Focused on system architecture, technology roadmapping, and design-for-manufacturing.
         </p>
 
         <div class="cv-groups">
-          <div>
-            <div class="cv-group-title">Education</div>
-            <div class="cv-list">
-              <div class="cv-item">
-                <div>
-                  <div class="cv-role">PhD in Chemistry</div>
-                  <div class="cv-detail">University of Auckland · MacDiarmid Institute Doctoral Scholar</div>
+          <div class="cv-group">
+            <div class="cv-group-title">Professional Experience</div>
+            <div class="cv-companies">
+              <div class="cv-company">
+                <div class="cv-company-header">
+                  <span class="cv-company-name">Dispelix</span>
+                  <span class="cv-meta">Espoo, Finland</span>
                 </div>
-                <span class="cv-meta">New Zealand</span>
+                <div class="cv-roles">
+                  <div>
+                    <div class="cv-role-header">
+                      <span class="cv-role">Senior R&amp;D Engineer &amp; Technical Lead</span>
+                      <span class="cv-meta">Apr 2026 – Present</span>
+                    </div>
+                    <ul class="cv-bullets">
+                      <li>Manage Heads-Up Display (HUD) product development for US and European enterprise customers, covering technology roadmaps, vendor selection, and coordination with European contract manufacturers.</li>
+                      <li>Lead Process Design Kit (PDK) development to expand optical design scope and standardize manufacturing parameters for diffractive waveguides.</li>
+                      <li>Translate customer optical design specifications into scalable production processes with manufacturing partners in China.</li>
+                      <li>Coordinate technical execution between design teams in Finland and manufacturing partners in China to maintain process and quality alignment.</li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <div class="cv-role-header">
+                      <span class="cv-role">Manufacturing Engineer – Manufacturing/Technical Lead</span>
+                      <span class="cv-meta">Feb 2024 – Apr 2026</span>
+                    </div>
+                    <ul class="cv-bullets">
+                      <li>Led diffractive waveguide R&amp;D on high-refractive-index substrates for a US-based customer, delivering 3 POC prototypes in 10 months.</li>
+                      <li>Developed nanoimprint processes for slanted 2D gratings, reducing fabrication time from 2 days to 20 minutes, increasing waveguide efficiency by 30%, and resulting in 1 patent filing.</li>
+                      <li>Managed European manufacturing partners to deliver 150 plastic AR waveguides and developed a single-sided, low-bow optical hardcoat using 365 nm UV LED curing, securing follow-on commercial orders.</li>
+                    </ul>
+                  </div>
+                </div>
               </div>
-              <div class="cv-item">
-                <div>
-                  <div class="cv-role">M.Sc. in Molecular Science</div>
-                  <div class="cv-detail">KTH Royal Institute of Technology</div>
+
+              <div class="cv-company">
+                <div class="cv-company-header">
+                  <span class="cv-company-name">Microsoft</span>
+                  <span class="cv-meta">Espoo, Finland</span>
                 </div>
-                <span class="cv-meta">Sweden</span>
+                <div class="cv-roles">
+                  <div>
+                    <div class="cv-role-header">
+                      <span class="cv-role">Materials Processing Engineer</span>
+                      <span class="cv-meta">Sep 2022 – Aug 2023</span>
+                    </div>
+                    <ul class="cv-bullets">
+                      <li>Coordinated international supplier collaborations to qualify an alternative, production-grade nanoimprint working stamp material.</li>
+                      <li>Executed R&amp;D builds and optical property characterization, coordinating between design and backend teams to validate performance and reduce build cycle times by 30%.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="cv-company">
+                <div class="cv-company-header">
+                  <span class="cv-company-name">Aalto University</span>
+                  <span class="cv-meta">Espoo, Finland</span>
+                </div>
+                <div class="cv-roles">
+                  <div>
+                    <div class="cv-role-header">
+                      <span class="cv-role">Postdoctoral Researcher</span>
+                      <span class="cv-meta">Dec 2019 – Aug 2022 · Aug 2023 – Jan 2024</span>
+                    </div>
+                    <ul class="cv-bullets">
+                      <li>Developed PVD/ALD optical metasurfaces and nanoparticle color filters, reducing visible-region reflection by 95%, submitting 1 invention disclosure, and publishing peer-reviewed research.</li>
+                      <li>Supervised PhD and Master&#39;s students across photonics and process engineering projects.</li>
+                    </ul>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
-          <div>
+          <div class="cv-group">
             <div class="cv-group-title">Core Competencies</div>
             <div class="cv-list">
               <div class="cv-item">
                 <div>
-                  <div class="cv-role">Materials &amp; Polymer Chemistry</div>
-                  <div class="cv-detail">Block copolymer thin films, active plasmonic materials, bio-nanocomposites</div>
+                  <div class="cv-role">Technology Architecture &amp; Roadmapping</div>
+                  <div class="cv-detail">Process Design Kit (PDK) Development, Technology Roadmapping, Design-for-Manufacturing (DFM), Optical System Architecture</div>
                 </div>
               </div>
               <div class="cv-item">
                 <div>
-                  <div class="cv-role">Nanofabrication &amp; Scale-Up</div>
-                  <div class="cv-detail">Process architecture, failure-mode analysis, scalable hardware systems</div>
+                  <div class="cv-role">Photonics &amp; Semiconductor Manufacturing</div>
+                  <div class="cv-detail">Nanoimprint Lithography (NIL), Slanted 2D Gratings, Thin-Film Deposition (PVD, ALD), Etching, Diffractive Waveguides &amp; Metasurfaces, Metrology (AFM, SEM, Optical Characterization)</div>
                 </div>
               </div>
               <div class="cv-item">
                 <div>
-                  <div class="cv-role">Nanoscale Characterization</div>
-                  <div class="cv-detail">Atomic force microscopy (AFM), electron microscopy, spectroscopy</div>
+                  <div class="cv-role">Ecosystem &amp; Technical Leadership</div>
+                  <div class="cv-detail">Cross-Border Fab Coordination (Europe &amp; China), International Supplier Management, Technical Procurement, Project Management (Google Certified), Academic Supervision</div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div>
-            <div class="cv-group-title">Honors &amp; Fellowships</div>
-            <ul class="honors">
-              <li>Seal of Excellence — Horizon 2020 Marie Skłodowska-Curie Actions (MSCA-IF)</li>
-              <li>MacDiarmid Institute Doctoral Scholarship, New Zealand</li>
-              <li>Summer Research Fellow — Indian Academy of Sciences</li>
+          <div class="cv-group">
+            <div class="cv-group-title">Education &amp; Certifications</div>
+            <div class="cv-list">
+              <div class="cv-item">
+                <div>
+                  <div class="cv-role">Google Project Management Professional Certificate</div>
+                </div>
+                <span class="cv-meta">2022</span>
+              </div>
+              <div class="cv-item">
+                <div>
+                  <div class="cv-role">PhD in Chemistry</div>
+                  <div class="cv-detail">The University of Auckland</div>
+                </div>
+                <span class="cv-meta">2020</span>
+              </div>
+              <div class="cv-item">
+                <div>
+                  <div class="cv-role">MSc in Molecular Science and Engineering</div>
+                  <div class="cv-detail">KTH Royal Institute of Technology</div>
+                </div>
+                <span class="cv-meta">2014</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cv-group">
+            <div class="cv-group-title">Patents &amp; Awards</div>
+            <ul class="cv-bullets">
+              <li><strong>Patents &amp; IP:</strong> Patent applications filed on light-controlled deterministic color generation with optical thin-film coatings (Aalto University) and high-index diffractive waveguide lithography (Dispelix).</li>
+              <li><strong>Seal of Excellence:</strong> Horizon 2020 Marie Skłodowska-Curie Action (2020).</li>
+              <li><strong>Australian Synchrotron Grant ($35,314 AUD):</strong> Co-authored and executed beam-time research (2019).</li>
+              <li><strong>Awards &amp; Fellowships:</strong> Doctoral Fellowships (University of Auckland &amp; MacDiarmid Institute, 2015–2019); Best Poster Awards at international symposiums in Lyon and Auckland (2017–2018).</li>
             </ul>
           </div>
         </div>
 
         <a class="link-card" href="https://www.linkedin.com/in/sesha-manuguri" target="_blank" rel="noopener noreferrer">
           <div>
-            <div class="link-card-title">Full Career &amp; Experience</div>
-            <div class="link-card-sub">View complete work history and roles on LinkedIn</div>
+            <div class="link-card-title">LinkedIn Profile</div>
+            <div class="link-card-sub">Connect or view full professional network on LinkedIn</div>
           </div>
           <span class="arrow">↗</span>
         </a>
@@ -1198,6 +1430,12 @@
         setTimeout(() => (copyEmailBtn.textContent = 'Copy Email'), 2000);
       });
     });
+
+    // Print / Save CV as PDF
+    const printCvBtn = document.getElementById('printCvBtn');
+    if (printCvBtn) {
+      printCvBtn.addEventListener('click', () => window.print());
+    }
   </script>
 </body>
 </html>
