@@ -5,26 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sesha Manuguri, PhD</title>
   <meta name="description" content="Sesha Manuguri, PhD — Materials Science, Nanofabrication, Work Philosophy, and Writing on Science, Economics, and Geopolitics." />
+  <meta property="og:title" content="Sesha Manuguri, PhD" />
+  <meta property="og:description" content="Sesha Manuguri, PhD — Materials Science, Nanofabrication, Work Philosophy, and Writing on Science, Economics, and Geopolitics." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #fef08a;
       --surface: #fef9c3;
+      --surface-hover: #fefce8;
       --text: #1c1917;
-      --muted: #57534e;
-      --border: #e5ca45;
+      --muted: #524e47;
+      --border: #dfc547;
       --accent: #854d0e;
       --pill-bg: #fde047;
       --pill-active-bg: #1c1917;
       --pill-active-text: #fefce8;
       --modal-backdrop: rgba(28, 25, 23, 0.58);
+      --focus-ring: #1c1917;
     }
 
     [data-theme="dark"] {
       --bg: #1c1808;
-      --surface: #29230c;
+      --surface: #28220c;
+      --surface-hover: #322a0f;
       --text: #fefce8;
       --muted: #d6c88a;
       --border: #473d16;
@@ -33,6 +38,7 @@
       --pill-active-bg: #facc15;
       --pill-active-text: #1c1808;
       --modal-backdrop: rgba(14, 12, 4, 0.78);
+      --focus-ring: #facc15;
     }
 
     * {
@@ -48,18 +54,30 @@
     body {
       background-color: var(--bg);
       color: var(--text);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 16px;
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
+    [data-theme="dark"] body {
+      letter-spacing: 0.01em;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
     .container {
-      max-width: 700px;
+      max-width: 860px;
       min-height: 100vh;
       margin: 0 auto;
-      padding: 48px 24px 64px;
+      padding: 40px 28px 56px;
       display: flex;
       flex-direction: column;
     }
@@ -68,14 +86,15 @@
       flex: 1;
     }
 
-    /* Header / Nav */
+    /* Header / Top Bar */
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 32px;
+      gap: 24px;
+      padding-bottom: 28px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 56px;
+      margin-bottom: 52px;
     }
 
     .brand {
@@ -85,19 +104,20 @@
       letter-spacing: 0.02em;
       color: var(--text);
       text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 20px;
     }
 
     nav {
       display: flex;
       align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
+      gap: 20px;
     }
 
     nav a {
@@ -105,7 +125,8 @@
       color: var(--muted);
       text-decoration: none;
       white-space: nowrap;
-      padding-bottom: 2px;
+      flex-shrink: 0;
+      padding-bottom: 3px;
       border-bottom: 1.5px solid transparent;
       transition: color 0.15s ease, border-color 0.15s ease;
     }
@@ -116,7 +137,7 @@
 
     nav a.active {
       color: var(--text);
-      font-weight: 500;
+      font-weight: 600;
       border-bottom-color: var(--text);
     }
 
@@ -126,10 +147,12 @@
       color: var(--muted);
       font-family: 'JetBrains Mono', monospace;
       font-size: 12px;
-      padding: 4px 10px;
+      padding: 6px 12px;
       border-radius: 4px;
       cursor: pointer;
-      transition: all 0.15s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 0.15s ease, border-color 0.15s ease;
     }
 
     .theme-toggle:hover {
@@ -137,49 +160,201 @@
       border-color: var(--text);
     }
 
-    /* Intro */
-    .intro {
-      margin-bottom: 64px;
+    /* Home Overview View */
+    .home-view {
+      display: block;
+      animation: viewFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .home-view.hidden {
+      display: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(220px, 0.75fr);
+      gap: 44px;
+      align-items: center;
+      padding-bottom: 48px;
     }
 
     .intro h1 {
-      font-size: 32px;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(2.1rem, 4vw, 2.75rem);
       font-weight: 600;
       letter-spacing: -0.025em;
-      line-height: 1.25;
-      margin-bottom: 16px;
+      line-height: 1.15;
+      text-wrap: balance;
+      margin-bottom: 18px;
     }
 
     .intro .subtitle {
-      font-size: 18px;
+      font-size: 17px;
       color: var(--muted);
-      line-height: 1.6;
-      margin-bottom: 24px;
+      line-height: 1.65;
+      max-width: 52ch;
+      margin-bottom: 0;
     }
 
     .meta-strip {
       font-family: 'JetBrains Mono', monospace;
       font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
       color: var(--muted);
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px 10px;
       align-items: center;
     }
 
-    /* Sections */
-    section {
-      display: none;
-      padding: 40px 0 48px;
+    .hero-plate {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hero-plate-frame {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: linear-gradient(145deg, var(--surface) 0%, var(--pill-bg) 100%);
+    }
+
+    .hero-plate-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hero-plate-frame:hover img {
+      transform: scale(1.025);
+    }
+
+    .hero-plate-caption {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Currently Block */
+    .home-block {
+      padding: 36px 0;
       border-top: 1px solid var(--border);
     }
 
-    section.active {
-      display: block;
-      animation: tabFadeIn 0.2s ease;
+    .block-heading {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 14px;
     }
 
-    @keyframes tabFadeIn {
+    .currently-copy {
+      font-size: 16px;
+      color: var(--text);
+      max-width: 64ch;
+      line-height: 1.72;
+    }
+
+    /* Home Index / Preview Rows */
+    .index-list {
+      display: grid;
+    }
+
+    .index-row {
+      width: 100%;
+      background: none;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+      display: grid;
+      grid-template-columns: 38px minmax(140px, 190px) 1fr auto;
+      align-items: baseline;
+      gap: 16px;
+      text-align: left;
+      cursor: pointer;
+      color: inherit;
+      font-family: inherit;
+      transition: opacity 0.15s ease, transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .index-row:first-child {
+      padding-top: 8px;
+    }
+
+    .index-row:last-child {
+      border-bottom: none;
+      padding-bottom: 4px;
+    }
+
+    .index-row:hover .index-arrow {
+      transform: translateX(4px);
+      color: var(--text);
+    }
+
+    .index-row:hover .index-title {
+      color: var(--accent);
+    }
+
+    .index-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+    }
+
+    .index-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 19px;
+      font-weight: 500;
+      color: var(--text);
+      transition: color 0.15s ease;
+    }
+
+    .index-desc {
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .index-arrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      color: var(--muted);
+      transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), color 0.15s ease;
+    }
+
+    /* Connect Note */
+    .connect-note {
+      padding: 32px 0 36px;
+      border-top: 1px solid var(--border);
+    }
+
+    .connect-note p {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 62ch;
+    }
+
+    /* Tab Sections */
+    section.tab-panel {
+      display: none;
+      padding: 0 0 56px;
+    }
+
+    section.tab-panel.active {
+      display: block;
+      animation: viewFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes viewFadeIn {
       from {
         opacity: 0;
         transform: translateY(4px);
@@ -190,20 +365,55 @@
       }
     }
 
-    .section-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
+    .panel-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
       margin-bottom: 24px;
     }
 
-    h2 {
-      font-size: 20px;
+    .back-btn {
+      background: none;
+      border: none;
+      padding: 4px 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s ease;
+    }
+
+    .back-btn:hover {
+      color: var(--text);
+    }
+
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .panel-heading {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(1.75rem, 3vw, 2.2rem);
       font-weight: 600;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      text-wrap: balance;
       margin-bottom: 16px;
+    }
+
+    .panel-lead {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 62ch;
+      margin-bottom: 28px;
     }
 
     p {
@@ -218,22 +428,21 @@
     /* CV */
     .cv-groups {
       display: grid;
-      gap: 28px;
-      margin-top: 24px;
+      gap: 32px;
+      margin-top: 28px;
     }
 
     .cv-group-title {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+      font-size: 12px;
+      letter-spacing: 0.04em;
       color: var(--muted);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .cv-list {
       display: grid;
-      gap: 14px;
+      gap: 16px;
     }
 
     .cv-item {
@@ -241,7 +450,7 @@
       justify-content: space-between;
       align-items: baseline;
       gap: 16px;
-      padding-bottom: 14px;
+      padding-bottom: 16px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -251,10 +460,10 @@
     }
 
     .cv-role {
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 600;
       color: var(--text);
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
 
     .cv-detail {
@@ -265,6 +474,7 @@
     .cv-meta {
       font-family: 'JetBrains Mono', monospace;
       font-size: 12px;
+      font-variant-numeric: tabular-nums;
       color: var(--muted);
       white-space: nowrap;
     }
@@ -276,43 +486,49 @@
     /* Philosophy List */
     .principles {
       display: grid;
-      gap: 24px;
-      margin-top: 24px;
+      gap: 28px;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
     }
 
     .principle h3 {
-      font-size: 15px;
-      font-weight: 600;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 18px;
+      font-weight: 500;
       margin-bottom: 6px;
     }
 
     .principle p {
       font-size: 15px;
       color: var(--muted);
+      max-width: 62ch;
     }
 
-    /* Research */
+    /* Research & Link Cards */
     .link-card {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 16px;
       padding: 18px 20px;
-      margin-top: 24px;
+      margin-top: 28px;
       border: 1px solid var(--border);
       border-radius: 6px;
       background-color: var(--surface);
       text-decoration: none;
       color: var(--text);
-      transition: border-color 0.15s ease;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
     .link-card:hover {
       border-color: var(--text);
+      background-color: var(--surface-hover);
     }
 
     .link-card-title {
       font-size: 15px;
-      font-weight: 500;
+      font-weight: 600;
       margin-bottom: 2px;
     }
 
@@ -325,6 +541,7 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 14px;
       color: var(--muted);
+      flex-shrink: 0;
     }
 
     .honors {
@@ -337,7 +554,7 @@
     .honors li {
       font-size: 14.5px;
       color: var(--muted);
-      padding-left: 16px;
+      padding-left: 18px;
       position: relative;
     }
 
@@ -362,10 +579,11 @@
       border: none;
       font-family: 'JetBrains Mono', monospace;
       font-size: 12px;
-      padding: 6px 12px;
+      padding: 8px 14px;
       border-radius: 4px;
       cursor: pointer;
-      transition: all 0.15s ease;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
     .filter-btn.active,
@@ -376,17 +594,21 @@
 
     .essay-list {
       display: grid;
-      gap: 12px;
     }
 
     .essay-item {
+      width: 100%;
+      background: none;
+      border: none;
+      border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       gap: 16px;
-      padding: 16px 0;
-      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+      text-align: left;
       cursor: pointer;
+      font-family: inherit;
       transition: opacity 0.15s ease;
     }
 
@@ -413,7 +635,7 @@
 
     /* Footer / Connect */
     footer {
-      padding-top: 48px;
+      padding-top: 32px;
       border-top: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
@@ -425,7 +647,7 @@
     .connect-links {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
@@ -435,20 +657,23 @@
       color: var(--text);
       background: none;
       border: 1px solid var(--border);
-      padding: 8px 14px;
+      padding: 9px 16px;
       border-radius: 4px;
       text-decoration: none;
       cursor: pointer;
-      transition: border-color 0.15s ease;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
     .btn-link:hover {
       border-color: var(--text);
+      background-color: var(--surface);
     }
 
     .copyright {
       font-family: 'JetBrains Mono', monospace;
       font-size: 12px;
+      font-variant-numeric: tabular-nums;
       color: var(--muted);
     }
 
@@ -481,15 +706,15 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 12px;
       color: var(--muted);
-      text-transform: uppercase;
       margin-bottom: 10px;
     }
 
     .modal h3 {
-      font-size: 20px;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 22px;
       font-weight: 600;
       margin-bottom: 14px;
-      line-height: 1.35;
+      line-height: 1.3;
     }
 
     .modal p {
@@ -504,28 +729,60 @@
       background: var(--pill-active-bg);
       color: var(--pill-active-text);
       border: none;
-      padding: 8px 16px;
+      padding: 9px 18px;
       border-radius: 4px;
       cursor: pointer;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 720px) {
+      .container {
+        padding: 32px 20px 48px;
+      }
       header {
         flex-direction: column;
         align-items: flex-start;
         gap: 16px;
+        margin-bottom: 40px;
       }
       .nav-right {
         width: 100%;
         justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
       }
-      .intro h1 {
-        font-size: 26px;
+      nav {
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding-bottom: 36px;
+      }
+      .hero-plate {
+        max-width: 260px;
+      }
+      .index-row {
+        grid-template-columns: 32px 1fr auto;
+        row-gap: 4px;
+      }
+      .index-desc {
+        grid-column: 2 / 4;
       }
       .cv-item,
       .essay-item {
         flex-direction: column;
         gap: 4px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
       }
     }
   </style>
@@ -546,23 +803,83 @@
     </header>
 
     <main>
-      <div class="intro">
-        <h1>Sesha Manuguri, PhD</h1>
-        <p class="subtitle">
-          Materials scientist and technical leader working at the intersection of polymer chemistry, nanofabrication, and scalable hardware systems. Based in Helsinki.
-        </p>
-        <div class="meta-strip">
-          <span>PhD Chemistry (Auckland)</span>
-          <span>·</span>
-          <span>M.Sc. Molecular Science (KTH)</span>
-          <span>·</span>
-          <span>Finland</span>
+      <!-- First Page / Home Overview -->
+      <div class="home-view" id="homeView">
+        <div class="hero-grid">
+          <div class="intro">
+            <h1>Sesha Manuguri, PhD</h1>
+            <p class="subtitle">
+              Materials scientist and technical leader working at the intersection of polymer chemistry, nanofabrication, and scalable hardware systems. Based in Helsinki.
+            </p>
+          </div>
+
+          <figure class="hero-plate">
+            <div class="hero-plate-frame">
+              <img
+                src="/src/assets/images/nanofab_lamellar_plate_1798127955504.jpg"
+                alt="Sculptural relief inspired by nanoscale block copolymer lamellar patterns and optical gratings"
+                referrerPolicy="no-referrer"
+              />
+            </div>
+            <figcaption class="hero-plate-caption">
+              Lamellar study · Polymer &amp; nanoscale order
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="home-block">
+          <div class="block-heading">Currently</div>
+          <p class="currently-copy">
+            Focused on translating physical-science principles into reliable, manufacturable hardware—bridging polymer materials, precision nanofabrication, and real-world scale. Alongside technical leadership in Helsinki, I write essays examining deep-tech manufacturing economics and materials supply chains.
+          </p>
+        </div>
+
+        <div class="home-block">
+          <div class="block-heading">Explore</div>
+          <div class="index-list">
+            <button type="button" class="index-row" data-open-tab="cv">
+              <span class="index-num">01</span>
+              <span class="index-title">CV</span>
+              <span class="index-desc">Education, core technical competencies, honors, and full career profile.</span>
+              <span class="index-arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="index-row" data-open-tab="research">
+              <span class="index-num">02</span>
+              <span class="index-title">Research</span>
+              <span class="index-desc">Block copolymer thin films, active plasmonics, characterization, and publications.</span>
+              <span class="index-arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="index-row" data-open-tab="philosophy">
+              <span class="index-num">03</span>
+              <span class="index-title">Work Philosophy</span>
+              <span class="index-desc">First-principles systems thinking, craft at discipline interfaces, and long-horizon clarity.</span>
+              <span class="index-arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="index-row" data-open-tab="writing">
+              <span class="index-num">04</span>
+              <span class="index-title">Writing</span>
+              <span class="index-desc">Forthcoming essays on scaling lab breakthroughs, unit economics, and geopolitics.</span>
+              <span class="index-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="connect-note">
+          <div class="block-heading">Get in touch</div>
+          <p>
+            Always glad to connect on materials scale-up, nanofabrication challenges, deep-tech hardware strategy, or thoughtful research collaborations.
+          </p>
         </div>
       </div>
 
-      <section id="cv" role="tabpanel">
-        <div class="section-label">01 / CV</div>
-        <p>
+      <!-- Tab Panel 01: CV -->
+      <section id="cv" class="tab-panel" role="tabpanel">
+        <div class="panel-topbar">
+          <span class="section-label">01. CV</span>
+          <button type="button" class="back-btn" data-go-home>← Overview</button>
+        </div>
+        <h2 class="panel-heading">Curriculum Vitae</h2>
+        <p class="panel-lead">
           Technical leadership and research background bridging polymer chemistry, nanofabrication, and industrial-scale hardware development.
         </p>
 
@@ -630,9 +947,14 @@
         </a>
       </section>
 
-      <section id="research" role="tabpanel">
-        <div class="section-label">02 / Research</div>
-        <p>
+      <!-- Tab Panel 02: Research -->
+      <section id="research" class="tab-panel" role="tabpanel">
+        <div class="panel-topbar">
+          <span class="section-label">02. Research</span>
+          <button type="button" class="back-btn" data-go-home>← Overview</button>
+        </div>
+        <h2 class="panel-heading">Research &amp; Publications</h2>
+        <p class="panel-lead">
           My academic background spans polymer chemistry, block copolymer thin films, active plasmonic materials, bio-nanocomposites, and nanoscale characterization (AFM, electron microscopy, spectroscopy).
         </p>
 
@@ -651,9 +973,14 @@
         </ul>
       </section>
 
-      <section id="philosophy" role="tabpanel">
-        <div class="section-label">03 / Work Philosophy</div>
-        <p>
+      <!-- Tab Panel 03: Work Philosophy -->
+      <section id="philosophy" class="tab-panel" role="tabpanel">
+        <div class="panel-topbar">
+          <span class="section-label">03. Work Philosophy</span>
+          <button type="button" class="back-btn" data-go-home>← Overview</button>
+        </div>
+        <h2 class="panel-heading">Work Philosophy</h2>
+        <p class="panel-lead">
           Most hard engineering problems fail not in the lab, but in the gap between physical principles and real-world scale. My work focuses on bridging that gap with discipline, clarity, and first-principles thinking.
         </p>
         <div class="principles">
@@ -672,39 +999,44 @@
         </div>
       </section>
 
-      <section id="writing" role="tabpanel">
-        <div class="section-label">04 / Writing</div>
-        <p>
+      <!-- Tab Panel 04: Writing -->
+      <section id="writing" class="tab-panel" role="tabpanel">
+        <div class="panel-topbar">
+          <span class="section-label">04. Writing</span>
+          <button type="button" class="back-btn" data-go-home>← Overview</button>
+        </div>
+        <h2 class="panel-heading">Writing</h2>
+        <p class="panel-lead">
           Essays and notes on science, industrial economics, and geopolitics. Forthcoming pieces are listed below.
         </p>
 
         <div class="filter-bar" role="tablist" aria-label="Filter essays by topic">
-          <button class="filter-btn active" data-filter="all">All</button>
-          <button class="filter-btn" data-filter="science">Science</button>
-          <button class="filter-btn" data-filter="economics">Economics</button>
-          <button class="filter-btn" data-filter="geopolitics">Geopolitics</button>
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="science">Science</button>
+          <button type="button" class="filter-btn" data-filter="economics">Economics</button>
+          <button type="button" class="filter-btn" data-filter="geopolitics">Geopolitics</button>
         </div>
 
         <div class="essay-list" id="essayList">
-          <div class="essay-item" data-category="science" data-title="Why Lab Breakthroughs Stall at Scale" data-tag="Science · Forthcoming" data-summary="An exploration of the physical, statistical, and organizational bottlenecks that separate a promising benchtop material from a manufacturable product.">
+          <button type="button" class="essay-item" data-category="science" data-title="Why Lab Breakthroughs Stall at Scale" data-tag="Science · Forthcoming" data-summary="An exploration of the physical, statistical, and organizational bottlenecks that separate a promising benchtop material from a manufacturable product.">
             <span class="essay-title">Why Lab Breakthroughs Stall at Scale</span>
             <span class="essay-meta">Science · Soon</span>
-          </div>
-          <div class="essay-item" data-category="economics" data-title="The Hidden Economics of Deep-Tech Manufacturing" data-tag="Economics · Forthcoming" data-summary="Why unit economics, yield curves, and capital intensity dictate which hardware technologies survive—long before market demand is tested.">
+          </button>
+          <button type="button" class="essay-item" data-category="economics" data-title="The Hidden Economics of Deep-Tech Manufacturing" data-tag="Economics · Forthcoming" data-summary="Why unit economics, yield curves, and capital intensity dictate which hardware technologies survive—long before market demand is tested.">
             <span class="essay-title">The Hidden Economics of Deep-Tech Manufacturing</span>
             <span class="essay-meta">Economics · Soon</span>
-          </div>
-          <div class="essay-item" data-category="geopolitics" data-title="Materials Supply Chains as Geopolitical Leverage" data-tag="Geopolitics · Forthcoming" data-summary="How specialty polymers, precision optics, and semiconductor-adjacent fabrication have become quiet fault lines in global industrial policy.">
+          </button>
+          <button type="button" class="essay-item" data-category="geopolitics" data-title="Materials Supply Chains as Geopolitical Leverage" data-tag="Geopolitics · Forthcoming" data-summary="How specialty polymers, precision optics, and semiconductor-adjacent fabrication have become quiet fault lines in global industrial policy.">
             <span class="essay-title">Materials Supply Chains as Geopolitical Leverage</span>
             <span class="essay-meta">Geopolitics · Soon</span>
-          </div>
+          </button>
         </div>
       </section>
     </main>
 
     <footer>
       <div class="connect-links">
-        <button class="btn-link" id="copyEmailBtn">Copy Email</button>
+        <button type="button" class="btn-link" id="copyEmailBtn">Copy Email</button>
         <a class="btn-link" href="https://www.linkedin.com/in/sesha-manuguri" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       </div>
       <div class="copyright">© 2027 Sesha Manuguri</div>
@@ -712,12 +1044,12 @@
   </div>
 
   <!-- Essay Preview Modal -->
-  <div class="modal-backdrop" id="essayModal" role="dialog" aria-modal="true">
+  <div class="modal-backdrop" id="essayModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal">
       <div class="modal-tag" id="modalTag"></div>
       <h3 id="modalTitle"></h3>
       <p id="modalSummary"></p>
-      <button class="modal-close" id="modalClose">Close</button>
+      <button type="button" class="modal-close" id="modalClose">Close</button>
     </div>
   </div>
 
@@ -745,14 +1077,19 @@
       }
     });
 
-    // Tab navigation (sections hidden until a tab is clicked)
+    // Tab navigation: Home overview shown by default; tab panels appear only when selected
+    const homeView = document.getElementById('homeView');
     const tabLinks = document.querySelectorAll('nav a[data-tab]');
-    const tabSections = document.querySelectorAll('main section[role="tabpanel"]');
+    const tabSections = document.querySelectorAll('main section.tab-panel');
+    const openTabTriggers = document.querySelectorAll('[data-open-tab]');
+    const goHomeTriggers = document.querySelectorAll('[data-go-home]');
     const brandLink = document.getElementById('brandLink');
     let activeTabId = null;
 
-    function setActiveTab(tabId, updateUrl = true) {
+    function setActiveTab(tabId, updateUrl = true, scrollTop = false) {
       activeTabId = tabId;
+
+      homeView.classList.toggle('hidden', Boolean(tabId));
 
       tabLinks.forEach(link => {
         const isActive = link.dataset.tab === tabId;
@@ -770,25 +1107,41 @@
           : window.location.pathname + window.location.search;
         history.replaceState(null, '', nextUrl);
       }
+
+      if (scrollTop) {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
     }
 
     tabLinks.forEach(link => {
       link.addEventListener('click', (e) => {
         e.preventDefault();
         const targetId = link.dataset.tab;
-        setActiveTab(activeTabId === targetId ? null : targetId);
+        setActiveTab(activeTabId === targetId ? null : targetId, true, true);
+      });
+    });
+
+    openTabTriggers.forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        setActiveTab(trigger.dataset.openTab, true, true);
+      });
+    });
+
+    goHomeTriggers.forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        setActiveTab(null, true, true);
       });
     });
 
     brandLink.addEventListener('click', (e) => {
       e.preventDefault();
-      setActiveTab(null);
+      setActiveTab(null, true, true);
     });
 
     const validTabs = new Set(Array.from(tabLinks, l => l.dataset.tab));
     function syncTabFromHash() {
       const hashId = window.location.hash.replace('#', '');
-      setActiveTab(validTabs.has(hashId) ? hashId : null, false);
+      setActiveTab(validTabs.has(hashId) ? hashId : null, false, false);
     }
 
     syncTabFromHash();
@@ -830,6 +1183,11 @@
     modalClose.addEventListener('click', () => modal.classList.remove('open'));
     modal.addEventListener('click', (e) => {
       if (e.target === modal) modal.classList.remove('open');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) {
+        modal.classList.remove('open');
+      }
     });
 
     // Copy email
