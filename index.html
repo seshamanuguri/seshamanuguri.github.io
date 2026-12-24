@@ -589,26 +589,77 @@
       margin-top: 0;
     }
 
-    /* Philosophy List */
-    .principles {
+    /* Philosophy */
+    .verse-card {
+      margin: 24px 0 32px;
+      padding: 28px 30px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background-color: var(--surface);
       display: grid;
-      gap: 28px;
-      margin-top: 28px;
-      padding-top: 24px;
+      gap: 16px;
+    }
+
+    .verse-ref {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .verse-sanskrit {
+      font-size: 16.5px;
+      line-height: 1.75;
+      color: var(--text);
+      margin-bottom: 0;
+    }
+
+    .verse-translit {
+      font-size: 14px;
+      font-style: italic;
+      line-height: 1.65;
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    .verse-translation {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 19px;
+      font-weight: 500;
+      line-height: 1.55;
+      color: var(--text);
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      margin-bottom: 0;
+    }
+
+    .philosophy-prose {
+      display: grid;
+      gap: 16px;
+      max-width: 62ch;
+    }
+
+    .philosophy-prose p {
+      font-size: 15.5px;
+      line-height: 1.75;
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    .philosophy-subblock {
+      margin-top: 32px;
+      padding-top: 28px;
       border-top: 1px solid var(--border);
     }
 
-    .principle h3 {
+    .philosophy-subblock h3 {
       font-family: 'Fraunces', Georgia, serif;
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 500;
-      margin-bottom: 6px;
-    }
-
-    .principle p {
-      font-size: 15px;
-      color: var(--muted);
-      max-width: 62ch;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      margin-bottom: 14px;
     }
 
     /* Research & Link Cards */
@@ -989,7 +1040,7 @@
             <button type="button" class="index-row" data-open-tab="philosophy">
               <span class="index-num">03</span>
               <span class="index-title">Work Philosophy</span>
-              <span class="index-desc">First-principles systems thinking, craft at discipline interfaces, and long-horizon clarity.</span>
+              <span class="index-desc">Grounded in Bhagavad Gita 2.47, disciplined execution, and empathy-driven team leadership.</span>
               <span class="index-arrow" aria-hidden="true">→</span>
             </button>
             <button type="button" class="index-row" data-open-tab="writing">
@@ -1212,21 +1263,40 @@
           <button type="button" class="back-btn" data-go-home>← Overview</button>
         </div>
         <h2 class="panel-heading">Work Philosophy</h2>
-        <p class="panel-lead">
-          Most hard engineering problems fail not in the lab, but in the gap between physical principles and real-world scale. My work focuses on bridging that gap with discipline, clarity, and first-principles thinking.
-        </p>
-        <div class="principles">
-          <div class="principle">
-            <h3>Systems over firefighting</h3>
-            <p>Reactive fixes hide structural flaws. Durable engineering comes from understanding failure modes early and designing processes that hold up under scale.</p>
-          </div>
-          <div class="principle">
-            <h3>Craft at the interface</h3>
-            <p>The most interesting breakthroughs happen where disciplines meet—chemistry meeting optics, materials meeting manufacturing, and technology meeting economics.</p>
-          </div>
-          <div class="principle">
-            <h3>Long-horizon clarity</h3>
-            <p>Good technical strategy is quiet, deliberate, and grounded in reality rather than hype.</p>
+
+        <blockquote class="verse-card">
+          <div class="verse-ref">Bhagavad Gita · Chapter 2, Verse 47</div>
+          <p class="verse-sanskrit">
+            कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।<br />
+            मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥
+          </p>
+          <p class="verse-translit">
+            karmaṇy-evādhikāras te mā phaleṣhu kadāchana<br />
+            mā karma-phala-hetur bhūr mā te saṅgo ’stvakarmaṇi
+          </p>
+          <p class="verse-translation">
+            “You have a right to perform your prescribed duty, but you are not entitled to the fruits of action. Never consider yourself to be the cause of the results of your activities, nor be attached to inaction.”
+          </p>
+        </blockquote>
+
+        <div class="philosophy-prose">
+          <p>
+            Building real technology from first principles always involves friction—process setbacks, stubborn technical constraints, and countless micro-level details that can easily cloud perspective.
+          </p>
+          <p>
+            This verse anchors how I approach my work. By placing full attention on disciplined execution rather than reacting to short-term outcomes, it enables me to stay steady through the challenges of implementing the micro-details while remaining true to the big-picture vision.
+          </p>
+        </div>
+
+        <div class="philosophy-subblock">
+          <h3>On Teams &amp; Leadership</h3>
+          <div class="philosophy-prose">
+            <p>
+              At my core, I am a team person—I believe that great teams build great products. Meaningful breakthroughs rarely happen in isolation; they emerge when people bring their full perspectives toward a shared purpose.
+            </p>
+            <p>
+              My philosophy on team management is to create an environment where every team member feels empowered to express themselves fully, and—above all—to lead with empathy.
+            </p>
           </div>
         </div>
       </section>
