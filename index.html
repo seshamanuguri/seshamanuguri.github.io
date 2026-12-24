@@ -4,41 +4,31 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sesha Manuguri, PhD</title>
-  <meta name="description" content="Sesha Manuguri, PhD — Materials Science, Nanofabrication, Work Philosophy, and Writing on Science, Economics, and Geopolitics." />
+  <meta name="description" content="Sesha Manuguri, PhD — Materials Science, Thin Films, Nanofabrication, Optical Waveguides, Work Philosophy, and Writing." />
   <meta property="og:title" content="Sesha Manuguri, PhD" />
-  <meta property="og:description" content="Sesha Manuguri, PhD — Materials Science, Nanofabrication, Work Philosophy, and Writing on Science, Economics, and Geopolitics." />
+  <meta property="og:description" content="Sesha Manuguri, PhD — Materials Science, Thin Films, Nanofabrication, Optical Waveguides, Work Philosophy, and Writing." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #fef08a;
-      --surface: #fef9c3;
-      --surface-hover: #fefce8;
-      --text: #1c1917;
-      --muted: #524e47;
-      --border: #dfc547;
-      --accent: #854d0e;
-      --pill-bg: #fde047;
-      --pill-active-bg: #1c1917;
-      --pill-active-text: #fefce8;
-      --modal-backdrop: rgba(28, 25, 23, 0.58);
-      --focus-ring: #1c1917;
+      --bg: #ffffff;
+      --text: #222222;
+      --muted: #666666;
+      --subtle: #888888;
+      --rule: #e5e5e5;
+      --underline: #bbbbbb;
+      --modal-backdrop: rgba(0, 0, 0, 0.4);
     }
 
     [data-theme="dark"] {
-      --bg: #1c1808;
-      --surface: #28220c;
-      --surface-hover: #322a0f;
-      --text: #fefce8;
-      --muted: #d6c88a;
-      --border: #473d16;
-      --accent: #facc15;
-      --pill-bg: #332b0e;
-      --pill-active-bg: #facc15;
-      --pill-active-text: #1c1808;
-      --modal-backdrop: rgba(14, 12, 4, 0.78);
-      --focus-ring: #facc15;
+      --bg: #161616;
+      --text: #e4e4e4;
+      --muted: #a0a0a0;
+      --subtle: #787878;
+      --rule: #2b2b2b;
+      --underline: #555555;
+      --modal-backdrop: rgba(0, 0, 0, 0.72);
     }
 
     * {
@@ -47,37 +37,26 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
       background-color: var(--bg);
       color: var(--text);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 16px;
-      line-height: 1.7;
+      font-family: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
+      font-size: 16.5px;
+      line-height: 1.85;
       -webkit-font-smoothing: antialiased;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    [data-theme="dark"] body {
-      letter-spacing: 0.01em;
     }
 
     a:focus-visible,
-    button:focus-visible,
-    [tabindex]:focus-visible {
-      outline: 2px solid var(--focus-ring);
+    button:focus-visible {
+      outline: 2px solid var(--text);
       outline-offset: 3px;
-      border-radius: 3px;
     }
 
     .container {
-      max-width: 860px;
+      max-width: 620px;
       min-height: 100vh;
       margin: 0 auto;
-      padding: 40px 28px 56px;
+      padding: 72px 24px 72px;
       display: flex;
       flex-direction: column;
     }
@@ -86,38 +65,31 @@
       flex: 1;
     }
 
-    /* Header / Top Bar */
+    /* Header */
     header {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: baseline;
       gap: 24px;
-      padding-bottom: 28px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 52px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 64px;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
     }
 
     .brand {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
+      font-size: 15px;
       font-weight: 500;
-      letter-spacing: 0.02em;
       color: var(--text);
       text-decoration: none;
       white-space: nowrap;
       flex-shrink: 0;
     }
 
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-
     nav {
       display: flex;
-      align-items: center;
-      gap: 20px;
+      align-items: baseline;
+      gap: 22px;
     }
 
     nav a {
@@ -126,9 +98,8 @@
       text-decoration: none;
       white-space: nowrap;
       flex-shrink: 0;
-      padding-bottom: 3px;
-      border-bottom: 1.5px solid transparent;
-      transition: color 0.15s ease, border-color 0.15s ease;
+      padding-bottom: 2px;
+      border-bottom: 1px solid transparent;
     }
 
     nav a:hover {
@@ -137,356 +108,142 @@
 
     nav a.active {
       color: var(--text);
-      font-weight: 600;
       border-bottom-color: var(--text);
     }
 
-    .theme-toggle {
-      background: none;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      padding: 6px 12px;
-      border-radius: 4px;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .theme-toggle:hover {
+    /* Typography */
+    h1 {
+      font-size: 26px;
+      font-weight: 400;
+      line-height: 1.35;
       color: var(--text);
-      border-color: var(--text);
-    }
-
-    /* Home Overview View */
-    .home-view {
-      display: block;
-      animation: viewFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .home-view.hidden {
-      display: none;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(220px, 0.75fr);
-      gap: 44px;
-      align-items: center;
-      padding-bottom: 48px;
-    }
-
-    .intro h1 {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: clamp(2.1rem, 4vw, 2.75rem);
-      font-weight: 600;
-      letter-spacing: -0.025em;
-      line-height: 1.15;
-      text-wrap: balance;
-      margin-bottom: 18px;
-    }
-
-    .intro .subtitle {
-      font-size: 17px;
-      color: var(--muted);
-      line-height: 1.65;
-      max-width: 52ch;
-      margin-bottom: 0;
-    }
-
-    .meta-strip {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12.5px;
-      font-variant-numeric: tabular-nums;
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 10px;
-      align-items: center;
-    }
-
-    .hero-plate {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .hero-plate-frame {
-      position: relative;
-      aspect-ratio: 1 / 1;
-      width: 100%;
-      border-radius: 6px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: linear-gradient(145deg, var(--surface) 0%, var(--pill-bg) 100%);
-    }
-
-    .hero-plate-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .hero-plate-frame:hover img {
-      transform: scale(1.025);
-    }
-
-    .hero-plate-caption {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-
-    /* Currently Block */
-    .home-block {
-      padding: 36px 0;
-      border-top: 1px solid var(--border);
-    }
-
-    .block-heading {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .currently-copy {
-      font-size: 16px;
-      color: var(--text);
-      max-width: 64ch;
-      line-height: 1.72;
-    }
-
-    /* Home Index / Preview Rows */
-    .index-list {
-      display: grid;
-    }
-
-    .index-row {
-      width: 100%;
-      background: none;
-      border: none;
-      border-bottom: 1px solid var(--border);
-      padding: 20px 0;
-      display: grid;
-      grid-template-columns: 38px minmax(140px, 190px) 1fr auto;
-      align-items: baseline;
-      gap: 16px;
-      text-align: left;
-      cursor: pointer;
-      color: inherit;
-      font-family: inherit;
-      transition: opacity 0.15s ease, transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .index-row:first-child {
-      padding-top: 8px;
-    }
-
-    .index-row:last-child {
-      border-bottom: none;
-      padding-bottom: 4px;
-    }
-
-    .index-row:hover .index-arrow {
-      transform: translateX(4px);
-      color: var(--text);
-    }
-
-    .index-row:hover .index-title {
-      color: var(--accent);
-    }
-
-    .index-num {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      font-variant-numeric: tabular-nums;
-      color: var(--muted);
-    }
-
-    .index-title {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: 19px;
-      font-weight: 500;
-      color: var(--text);
-      transition: color 0.15s ease;
-    }
-
-    .index-desc {
-      font-size: 14.5px;
-      color: var(--muted);
-      line-height: 1.55;
-    }
-
-    .index-arrow {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 14px;
-      color: var(--muted);
-      transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), color 0.15s ease;
-    }
-
-    /* Connect Note */
-    .connect-note {
-      padding: 32px 0 36px;
-      border-top: 1px solid var(--border);
-    }
-
-    .connect-note p {
-      font-size: 15px;
-      color: var(--muted);
-      max-width: 62ch;
-    }
-
-    /* Tab Sections */
-    section.tab-panel {
-      display: none;
-      padding: 0 0 56px;
-    }
-
-    section.tab-panel.active {
-      display: block;
-      animation: viewFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    @keyframes viewFadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(4px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .panel-topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-
-    .back-btn {
-      background: none;
-      border: none;
-      padding: 4px 0;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12.5px;
-      color: var(--muted);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: color 0.15s ease;
-    }
-
-    .back-btn:hover {
-      color: var(--text);
-    }
-
-    .section-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-    }
-
-    .panel-heading {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: clamp(1.75rem, 3vw, 2.2rem);
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      text-wrap: balance;
-      margin-bottom: 16px;
-    }
-
-    .panel-lead {
-      font-size: 16px;
-      color: var(--muted);
-      max-width: 62ch;
       margin-bottom: 28px;
     }
 
-    p {
+    h2 {
+      font-size: 23px;
+      font-weight: 400;
+      line-height: 1.35;
       color: var(--text);
-      margin-bottom: 16px;
+      margin-bottom: 24px;
+    }
+
+    h3 {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    p {
+      margin-bottom: 24px;
     }
 
     p:last-child {
       margin-bottom: 0;
     }
 
-    /* CV */
-    .panel-actions {
-      display: flex;
-      align-items: center;
-      gap: 16px;
+    .inline-link,
+    .inline-btn {
+      color: var(--text);
+      text-decoration: none;
+      background: none;
+      border: none;
+      border-bottom: 1px solid var(--underline);
+      padding: 0 0 1px;
+      font: inherit;
+      cursor: pointer;
     }
 
+    .inline-link:hover,
+    .inline-btn:hover {
+      border-bottom-color: var(--text);
+    }
+
+    /* Home */
+    .home-view {
+      display: block;
+      padding-bottom: 48px;
+    }
+
+    .home-view.hidden {
+      display: none;
+    }
+
+    .home-note {
+      color: var(--muted);
+      font-size: 15.5px;
+      margin-top: 32px;
+      padding-top: 28px;
+      border-top: 1px solid var(--rule);
+    }
+
+    /* Tab Panels */
+    section.tab-panel {
+      display: none;
+      padding-bottom: 56px;
+    }
+
+    section.tab-panel.active {
+      display: block;
+    }
+
+    .panel-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 32px;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    }
+
+    .text-action {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 13.5px;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .text-action:hover {
+      color: var(--text);
+    }
+
+    /* CV */
     .cv-meta-bar {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      font-variant-numeric: tabular-nums;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 13.5px;
       color: var(--muted);
       display: flex;
       flex-wrap: wrap;
       gap: 6px 10px;
-      align-items: center;
-      margin-bottom: 20px;
-    }
-
-    .cv-meta-bar a {
-      color: var(--text);
-      text-decoration: none;
-      border-bottom: 1px solid var(--border);
-      transition: border-color 0.15s ease;
-    }
-
-    .cv-meta-bar a:hover {
-      border-bottom-color: var(--text);
-    }
-
-    .cv-groups {
-      display: grid;
-      gap: 40px;
-      margin-top: 32px;
+      align-items: baseline;
+      margin-bottom: 24px;
     }
 
     .cv-group {
-      padding-top: 28px;
-      border-top: 1px solid var(--border);
+      margin-top: 40px;
+      padding-top: 32px;
+      border-top: 1px solid var(--rule);
     }
 
     .cv-group-title {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      margin-bottom: 20px;
-    }
-
-    .cv-companies {
-      display: grid;
-      gap: 32px;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--subtle);
+      margin-bottom: 24px;
     }
 
     .cv-company {
-      padding-bottom: 28px;
-      border-bottom: 1px solid var(--border);
+      margin-bottom: 36px;
     }
 
     .cv-company:last-child {
-      padding-bottom: 0;
-      border-bottom: none;
+      margin-bottom: 0;
     }
 
     .cv-company-header {
@@ -494,20 +251,21 @@
       justify-content: space-between;
       align-items: baseline;
       gap: 16px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .cv-company-name {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: 20px;
-      font-weight: 600;
+      font-size: 18px;
+      font-weight: 700;
       color: var(--text);
-      letter-spacing: -0.015em;
     }
 
-    .cv-roles {
-      display: grid;
-      gap: 22px;
+    .cv-role-block {
+      margin-bottom: 24px;
+    }
+
+    .cv-role-block:last-child {
+      margin-bottom: 0;
     }
 
     .cv-role-header {
@@ -516,325 +274,223 @@
       align-items: baseline;
       gap: 16px;
       margin-bottom: 10px;
-    }
-
-    .cv-bullets {
-      list-style: none;
-      display: grid;
-      gap: 8px;
-    }
-
-    .cv-bullets li {
-      font-size: 14.5px;
-      line-height: 1.62;
-      color: var(--muted);
-      padding-left: 18px;
-      position: relative;
-    }
-
-    .cv-bullets li::before {
-      content: "—";
-      position: absolute;
-      left: 0;
-      color: var(--border);
-    }
-
-    .cv-bullets li strong {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .cv-list {
-      display: grid;
-      gap: 16px;
-    }
-
-    .cv-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 16px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .cv-item:last-child {
-      padding-bottom: 0;
-      border-bottom: none;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
     }
 
     .cv-role {
-      font-size: 15.5px;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 15px;
       font-weight: 600;
       color: var(--text);
-      margin-bottom: 2px;
     }
 
-    .cv-detail {
-      font-size: 14.5px;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    .cv-meta {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
+    .cv-date {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 13px;
       font-variant-numeric: tabular-nums;
       color: var(--muted);
       white-space: nowrap;
       flex-shrink: 0;
     }
 
-    .cv-groups .honors {
-      margin-top: 0;
+    .plain-list {
+      padding-left: 20px;
+      margin-top: 6px;
+    }
+
+    .plain-list li {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.72;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .plain-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .plain-list li strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .cv-entry {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .cv-entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .cv-detail {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--muted);
+      margin-top: 3px;
     }
 
     /* Philosophy */
-    .verse-card {
-      margin: 24px 0 32px;
-      padding: 28px 30px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background-color: var(--surface);
-      display: grid;
-      gap: 16px;
+    .verse-block {
+      margin: 28px 0 36px;
+      padding: 24px 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
     }
 
     .verse-ref {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.04em;
-      color: var(--muted);
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 13px;
+      color: var(--subtle);
+      margin-bottom: 16px;
     }
 
     .verse-sanskrit {
-      font-size: 16.5px;
-      line-height: 1.75;
-      color: var(--text);
-      margin-bottom: 0;
+      font-size: 16px;
+      line-height: 1.85;
+      margin-bottom: 14px;
     }
 
     .verse-translit {
-      font-size: 14px;
+      font-size: 14.5px;
       font-style: italic;
-      line-height: 1.65;
       color: var(--muted);
-      margin-bottom: 0;
+      line-height: 1.75;
+      margin-bottom: 18px;
     }
 
     .verse-translation {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: 19px;
-      font-weight: 500;
-      line-height: 1.55;
+      font-size: 16.5px;
+      line-height: 1.8;
       color: var(--text);
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      margin-bottom: 0;
-    }
-
-    .philosophy-prose {
-      display: grid;
-      gap: 16px;
-      max-width: 62ch;
-    }
-
-    .philosophy-prose p {
-      font-size: 15.5px;
-      line-height: 1.75;
-      color: var(--muted);
       margin-bottom: 0;
     }
 
     .philosophy-subblock {
-      margin-top: 32px;
-      padding-top: 28px;
-      border-top: 1px solid var(--border);
-    }
-
-    .philosophy-subblock h3 {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: 20px;
-      font-weight: 500;
-      letter-spacing: -0.015em;
-      color: var(--text);
-      margin-bottom: 14px;
-    }
-
-    /* Research & Link Cards */
-    .link-card {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      padding: 18px 20px;
-      margin-top: 28px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background-color: var(--surface);
-      text-decoration: none;
-      color: var(--text);
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-    }
-
-    .link-card:hover {
-      border-color: var(--text);
-      background-color: var(--surface-hover);
-    }
-
-    .link-card-title {
-      font-size: 15px;
-      font-weight: 600;
-      margin-bottom: 2px;
-    }
-
-    .link-card-sub {
-      font-size: 13.5px;
-      color: var(--muted);
-    }
-
-    .arrow {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 14px;
-      color: var(--muted);
-      flex-shrink: 0;
-    }
-
-    .honors {
-      margin-top: 28px;
-      list-style: none;
-      display: grid;
-      gap: 10px;
-    }
-
-    .honors li {
-      font-size: 14.5px;
-      color: var(--muted);
-      padding-left: 18px;
-      position: relative;
-    }
-
-    .honors li::before {
-      content: "—";
-      position: absolute;
-      left: 0;
-      color: var(--border);
+      margin-top: 40px;
+      padding-top: 32px;
+      border-top: 1px solid var(--rule);
     }
 
     /* Writing */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 24px;
+      gap: 18px;
+      margin: 28px 0 32px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--rule);
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
     }
 
     .filter-btn {
-      background: var(--pill-bg);
-      color: var(--muted);
+      background: none;
       border: none;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      padding: 8px 14px;
-      border-radius: 4px;
+      padding: 0 0 2px;
+      border-bottom: 1px solid transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13.5px;
       cursor: pointer;
-      white-space: nowrap;
-      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
-    .filter-btn.active,
     .filter-btn:hover {
-      background: var(--pill-active-bg);
-      color: var(--pill-active-text);
+      color: var(--text);
+    }
+
+    .filter-btn.active {
+      color: var(--text);
+      border-bottom-color: var(--text);
     }
 
     .essay-list {
-      display: grid;
+      list-style: none;
     }
 
     .essay-item {
       width: 100%;
       background: none;
       border: none;
-      border-bottom: 1px solid var(--border);
+      padding: 0;
+      margin-bottom: 24px;
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       gap: 16px;
-      padding: 18px 0;
       text-align: left;
       cursor: pointer;
       font-family: inherit;
-      transition: opacity 0.15s ease;
     }
 
     .essay-item:last-child {
-      border-bottom: none;
-    }
-
-    .essay-item:hover {
-      opacity: 0.72;
+      margin-bottom: 0;
     }
 
     .essay-title {
-      font-size: 15.5px;
-      font-weight: 500;
+      font-size: 16.5px;
       color: var(--text);
+      border-bottom: 1px solid var(--underline);
+      padding-bottom: 1px;
+    }
+
+    .essay-item:hover .essay-title {
+      border-bottom-color: var(--text);
     }
 
     .essay-meta {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: var(--muted);
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 13px;
+      color: var(--subtle);
       white-space: nowrap;
     }
 
-    /* Footer / Connect */
+    /* Footer */
     footer {
-      padding-top: 32px;
-      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      border-top: 1px solid var(--rule);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
+      align-items: baseline;
       gap: 16px;
-    }
-
-    .connect-links {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .btn-link {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
       font-size: 13px;
-      color: var(--text);
-      background: none;
-      border: 1px solid var(--border);
-      padding: 9px 16px;
-      border-radius: 4px;
-      text-decoration: none;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-    }
-
-    .btn-link:hover {
-      border-color: var(--text);
-      background-color: var(--surface);
-    }
-
-    .copyright {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      font-variant-numeric: tabular-nums;
       color: var(--muted);
     }
 
-    /* Modal */
+    .footer-links {
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-action {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .footer-action:hover {
+      color: var(--text);
+    }
+
+    .copyright {
+      font-size: 13px;
+      color: var(--subtle);
+    }
+
+    /* Essay Preview Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -852,83 +508,61 @@
 
     .modal {
       background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      max-width: 560px;
+      border: 1px solid var(--rule);
+      max-width: 500px;
       width: 100%;
-      padding: 32px;
+      padding: 36px;
     }
 
     .modal-tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: var(--muted);
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 12.5px;
+      color: var(--subtle);
       margin-bottom: 10px;
     }
 
     .modal h3 {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: 22px;
-      font-weight: 600;
-      margin-bottom: 14px;
-      line-height: 1.3;
+      font-size: 19px;
+      font-weight: 400;
+      margin-bottom: 16px;
+      line-height: 1.4;
     }
 
     .modal p {
       font-size: 15px;
+      line-height: 1.8;
       color: var(--muted);
       margin-bottom: 24px;
     }
 
     .modal-close {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12.5px;
-      background: var(--pill-active-bg);
-      color: var(--pill-active-text);
+      background: none;
       border: none;
-      padding: 9px 18px;
-      border-radius: 4px;
+      padding: 0 0 1px;
+      border-bottom: 1px solid var(--text);
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 13.5px;
+      color: var(--text);
       cursor: pointer;
     }
 
-    @media (max-width: 720px) {
+    @media (max-width: 640px) {
       .container {
-        padding: 32px 20px 48px;
+        padding: 40px 20px 56px;
       }
       header {
         flex-direction: column;
         align-items: flex-start;
-        gap: 16px;
-        margin-bottom: 40px;
-      }
-      .nav-right {
-        width: 100%;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 12px;
+        gap: 14px;
+        margin-bottom: 44px;
       }
       nav {
-        gap: 14px;
+        gap: 16px;
         flex-wrap: wrap;
-      }
-      .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 28px;
-        padding-bottom: 36px;
-      }
-      .hero-plate {
-        max-width: 260px;
-      }
-      .index-row {
-        grid-template-columns: 32px 1fr auto;
-        row-gap: 4px;
-      }
-      .index-desc {
-        grid-column: 2 / 4;
       }
       .cv-company-header,
       .cv-role-header,
-      .cv-item,
+      .cv-entry,
       .essay-item {
         flex-direction: column;
         gap: 4px;
@@ -938,39 +572,17 @@
     @media print {
       body {
         background: #ffffff !important;
-        color: #111315 !important;
+        color: #111111 !important;
+        font-size: 10.5pt;
       }
       header,
       footer,
-      .panel-topbar,
-      .link-card {
+      .panel-topbar {
         display: none !important;
       }
       .container {
         max-width: 100%;
         padding: 0;
-      }
-      .cv-group,
-      .cv-company,
-      .cv-item {
-        border-color: #d1d5db !important;
-      }
-      .cv-detail,
-      .cv-meta,
-      .cv-bullets li,
-      .cv-meta-bar,
-      .panel-lead {
-        color: #374151 !important;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
       }
     }
   </style>
@@ -978,293 +590,213 @@
 <body>
   <div class="container">
     <header>
-      <a href="#" class="brand" id="brandLink">seshamanuguri.com</a>
-      <div class="nav-right">
-        <nav role="tablist" aria-label="Sections">
-          <a href="#cv" role="tab" aria-selected="false" aria-controls="cv" data-tab="cv">CV</a>
-          <a href="#research" role="tab" aria-selected="false" aria-controls="research" data-tab="research">Research</a>
-          <a href="#philosophy" role="tab" aria-selected="false" aria-controls="philosophy" data-tab="philosophy">Work Philosophy</a>
-          <a href="#writing" role="tab" aria-selected="false" aria-controls="writing" data-tab="writing">Writing</a>
-        </nav>
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">Dark</button>
-      </div>
+      <a href="#" class="brand" id="brandLink">Sesha Manuguri</a>
+      <nav role="tablist" aria-label="Sections">
+        <a href="#cv" role="tab" aria-selected="false" aria-controls="cv" data-tab="cv">CV</a>
+        <a href="#research" role="tab" aria-selected="false" aria-controls="research" data-tab="research">Research</a>
+        <a href="#philosophy" role="tab" aria-selected="false" aria-controls="philosophy" data-tab="philosophy">Work Philosophy</a>
+        <a href="#writing" role="tab" aria-selected="false" aria-controls="writing" data-tab="writing">Writing</a>
+      </nav>
     </header>
 
     <main>
-      <!-- First Page / Home Overview -->
+      <!-- First Page -->
       <div class="home-view" id="homeView">
-        <div class="hero-grid">
-          <div class="intro">
-            <h1>Sesha Manuguri, PhD</h1>
-            <p class="subtitle">
-              Materials scientist navigating the worlds of academia and industry to translate optical technologies from the lab into real-world products. Shaped by an educational journey across India, Sweden, and New Zealand, my work now continues in Finland.
-            </p>
-          </div>
-
-          <figure class="hero-plate">
-            <div class="hero-plate-frame">
-              <img
-                src="/src/assets/images/nanofab_lamellar_plate_1798127955504.jpg"
-                alt="Sculptural relief inspired by nanoscale block copolymer lamellar patterns and optical gratings"
-                referrerPolicy="no-referrer"
-              />
-            </div>
-            <figcaption class="hero-plate-caption">
-              Lamellar study · Polymer &amp; nanoscale order
-            </figcaption>
-          </figure>
-        </div>
-
-        <div class="home-block">
-          <div class="block-heading">Currently</div>
-          <p class="currently-copy">
-            Working at the intersection of thin films and nanofabrication to develop high-performance optical waveguide technologies for augmented reality. Alongside this work, I write essays examining deep-tech manufacturing economics and materials supply chains.
-          </p>
-        </div>
-
-        <div class="home-block">
-          <div class="block-heading">Explore</div>
-          <div class="index-list">
-            <button type="button" class="index-row" data-open-tab="cv">
-              <span class="index-num">01</span>
-              <span class="index-title">CV</span>
-              <span class="index-desc">Experience at Dispelix, Microsoft &amp; Aalto, competencies, education, patents, and awards.</span>
-              <span class="index-arrow" aria-hidden="true">→</span>
-            </button>
-            <button type="button" class="index-row" data-open-tab="research">
-              <span class="index-num">02</span>
-              <span class="index-title">Research</span>
-              <span class="index-desc">Block copolymer thin films, active plasmonics, characterization, and publications.</span>
-              <span class="index-arrow" aria-hidden="true">→</span>
-            </button>
-            <button type="button" class="index-row" data-open-tab="philosophy">
-              <span class="index-num">03</span>
-              <span class="index-title">Work Philosophy</span>
-              <span class="index-desc">Grounded in Bhagavad Gita 2.47, disciplined execution, and empathy-driven team leadership.</span>
-              <span class="index-arrow" aria-hidden="true">→</span>
-            </button>
-            <button type="button" class="index-row" data-open-tab="writing">
-              <span class="index-num">04</span>
-              <span class="index-title">Writing</span>
-              <span class="index-desc">Forthcoming essays on scaling lab breakthroughs, unit economics, and geopolitics.</span>
-              <span class="index-arrow" aria-hidden="true">→</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="connect-note">
-          <div class="block-heading">Get in touch</div>
-          <p>
-            Always glad to connect on materials scale-up, nanofabrication challenges, deep-tech hardware strategy, or thoughtful research collaborations.
-          </p>
-        </div>
+        <h1>Sesha Manuguri, PhD</h1>
+        <p>
+          I am a materials scientist navigating the worlds of academia and industry to translate optical technologies from the lab into real-world products. Shaped by an educational journey across India, Sweden, and New Zealand, my work now continues in Finland.
+        </p>
+        <p>
+          Currently, I work at the intersection of thin films and nanofabrication to develop high-performance optical waveguide technologies for augmented reality. Alongside this work, I write essays examining deep-tech manufacturing economics and materials supply chains.
+        </p>
+        <p class="home-note">
+          Read my <button type="button" class="inline-btn" data-open-tab="cv">CV</button>,
+          explore my <button type="button" class="inline-btn" data-open-tab="research">research</button>,
+          see my <button type="button" class="inline-btn" data-open-tab="philosophy">work philosophy</button>,
+          or browse forthcoming <button type="button" class="inline-btn" data-open-tab="writing">writing</button>.
+        </p>
       </div>
 
-      <!-- Tab Panel 01: CV -->
+      <!-- CV -->
       <section id="cv" class="tab-panel" role="tabpanel">
         <div class="panel-topbar">
-          <span class="section-label">01. CV</span>
-          <div class="panel-actions">
-            <button type="button" class="back-btn" id="printCvBtn">Print / PDF</button>
-            <button type="button" class="back-btn" data-go-home>← Overview</button>
-          </div>
+          <button type="button" class="text-action" data-go-home>← Home</button>
+          <button type="button" class="text-action" id="printCvBtn">Print / PDF</button>
         </div>
-        <h2 class="panel-heading">Curriculum Vitae</h2>
+
+        <h2>Curriculum Vitae</h2>
         <div class="cv-meta-bar">
           <span>Espoo, Finland</span>
           <span aria-hidden="true">·</span>
           <span>Finnish &amp; EU Permanent Residence Holder</span>
           <span aria-hidden="true">·</span>
-          <a href="https://www.linkedin.com/in/sesha-manuguri" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a class="inline-link" href="https://www.linkedin.com/in/sesha-manuguri" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <span aria-hidden="true">·</span>
-          <a href="https://scholar.google.com/scholar?q=Sesha+Manuguri" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a>
+          <a class="inline-link" href="https://scholar.google.com/scholar?q=Sesha+Manuguri" target="_blank" rel="noopener noreferrer">Google Scholar</a>
         </div>
-        <p class="panel-lead">
+        <p>
           Technical Lead and R&amp;D Engineer (PhD) with 7+ years of experience translating optical and photonic R&amp;D into scalable production across European and Asian manufacturing ecosystems. Focused on system architecture, technology roadmapping, and design-for-manufacturing.
         </p>
 
-        <div class="cv-groups">
-          <div class="cv-group">
-            <div class="cv-group-title">Professional Experience</div>
-            <div class="cv-companies">
-              <div class="cv-company">
-                <div class="cv-company-header">
-                  <span class="cv-company-name">Dispelix</span>
-                  <span class="cv-meta">Espoo, Finland</span>
-                </div>
-                <div class="cv-roles">
-                  <div>
-                    <div class="cv-role-header">
-                      <span class="cv-role">Senior R&amp;D Engineer &amp; Technical Lead</span>
-                      <span class="cv-meta">Apr 2026 – Present</span>
-                    </div>
-                    <ul class="cv-bullets">
-                      <li>Manage Heads-Up Display (HUD) product development for US and European enterprise customers, covering technology roadmaps, vendor selection, and coordination with European contract manufacturers.</li>
-                      <li>Lead Process Design Kit (PDK) development to expand optical design scope and standardize manufacturing parameters for diffractive waveguides.</li>
-                      <li>Translate customer optical design specifications into scalable production processes with manufacturing partners in China.</li>
-                      <li>Coordinate technical execution between design teams in Finland and manufacturing partners in China to maintain process and quality alignment.</li>
-                    </ul>
-                  </div>
+        <div class="cv-group">
+          <div class="cv-group-title">Professional Experience</div>
 
-                  <div>
-                    <div class="cv-role-header">
-                      <span class="cv-role">Manufacturing Engineer – Manufacturing/Technical Lead</span>
-                      <span class="cv-meta">Feb 2024 – Apr 2026</span>
-                    </div>
-                    <ul class="cv-bullets">
-                      <li>Led diffractive waveguide R&amp;D on high-refractive-index substrates for a US-based customer, delivering 3 POC prototypes in 10 months.</li>
-                      <li>Developed nanoimprint processes for slanted 2D gratings, reducing fabrication time from 2 days to 20 minutes, increasing waveguide efficiency by 30%, and resulting in 1 patent filing.</li>
-                      <li>Managed European manufacturing partners to deliver 150 plastic AR waveguides and developed a single-sided, low-bow optical hardcoat using 365 nm UV LED curing, securing follow-on commercial orders.</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
+          <div class="cv-company">
+            <div class="cv-company-header">
+              <span class="cv-company-name">Dispelix</span>
+              <span class="cv-date">Espoo, Finland</span>
+            </div>
 
-              <div class="cv-company">
-                <div class="cv-company-header">
-                  <span class="cv-company-name">Microsoft</span>
-                  <span class="cv-meta">Espoo, Finland</span>
-                </div>
-                <div class="cv-roles">
-                  <div>
-                    <div class="cv-role-header">
-                      <span class="cv-role">Materials Processing Engineer</span>
-                      <span class="cv-meta">Sep 2022 – Aug 2023</span>
-                    </div>
-                    <ul class="cv-bullets">
-                      <li>Coordinated international supplier collaborations to qualify an alternative, production-grade nanoimprint working stamp material.</li>
-                      <li>Executed R&amp;D builds and optical property characterization, coordinating between design and backend teams to validate performance and reduce build cycle times by 30%.</li>
-                    </ul>
-                  </div>
-                </div>
+            <div class="cv-role-block">
+              <div class="cv-role-header">
+                <span class="cv-role">Senior R&amp;D Engineer &amp; Technical Lead</span>
+                <span class="cv-date">Apr 2026 – Present</span>
               </div>
+              <ul class="plain-list">
+                <li>Manage Heads-Up Display (HUD) product development for US and European enterprise customers, covering technology roadmaps, vendor selection, and coordination with European contract manufacturers.</li>
+                <li>Lead Process Design Kit (PDK) development to expand optical design scope and standardize manufacturing parameters for diffractive waveguides.</li>
+                <li>Translate customer optical design specifications into scalable production processes with manufacturing partners in China.</li>
+                <li>Coordinate technical execution between design teams in Finland and manufacturing partners in China to maintain process and quality alignment.</li>
+              </ul>
+            </div>
 
-              <div class="cv-company">
-                <div class="cv-company-header">
-                  <span class="cv-company-name">Aalto University</span>
-                  <span class="cv-meta">Espoo, Finland</span>
-                </div>
-                <div class="cv-roles">
-                  <div>
-                    <div class="cv-role-header">
-                      <span class="cv-role">Postdoctoral Researcher</span>
-                      <span class="cv-meta">Dec 2019 – Aug 2022 · Aug 2023 – Jan 2024</span>
-                    </div>
-                    <ul class="cv-bullets">
-                      <li>Developed PVD/ALD optical metasurfaces and nanoparticle color filters, reducing visible-region reflection by 95%, submitting 1 invention disclosure, and publishing peer-reviewed research.</li>
-                      <li>Supervised PhD and Master&#39;s students across photonics and process engineering projects.</li>
-                    </ul>
-                  </div>
-                </div>
+            <div class="cv-role-block">
+              <div class="cv-role-header">
+                <span class="cv-role">Manufacturing Engineer – Manufacturing/Technical Lead</span>
+                <span class="cv-date">Feb 2024 – Apr 2026</span>
               </div>
+              <ul class="plain-list">
+                <li>Led diffractive waveguide R&amp;D on high-refractive-index substrates for a US-based customer, delivering 3 POC prototypes in 10 months.</li>
+                <li>Developed nanoimprint processes for slanted 2D gratings, reducing fabrication time from 2 days to 20 minutes, increasing waveguide efficiency by 30%, and resulting in 1 patent filing.</li>
+                <li>Managed European manufacturing partners to deliver 150 plastic AR waveguides and developed a single-sided, low-bow optical hardcoat using 365 nm UV LED curing, securing follow-on commercial orders.</li>
+              </ul>
             </div>
           </div>
 
-          <div class="cv-group">
-            <div class="cv-group-title">Core Competencies</div>
-            <div class="cv-list">
-              <div class="cv-item">
-                <div>
-                  <div class="cv-role">Technology Architecture &amp; Roadmapping</div>
-                  <div class="cv-detail">Process Design Kit (PDK) Development, Technology Roadmapping, Design-for-Manufacturing (DFM), Optical System Architecture</div>
-                </div>
+          <div class="cv-company">
+            <div class="cv-company-header">
+              <span class="cv-company-name">Microsoft</span>
+              <span class="cv-date">Espoo, Finland</span>
+            </div>
+            <div class="cv-role-block">
+              <div class="cv-role-header">
+                <span class="cv-role">Materials Processing Engineer</span>
+                <span class="cv-date">Sep 2022 – Aug 2023</span>
               </div>
-              <div class="cv-item">
-                <div>
-                  <div class="cv-role">Photonics &amp; Semiconductor Manufacturing</div>
-                  <div class="cv-detail">Nanoimprint Lithography (NIL), Slanted 2D Gratings, Thin-Film Deposition (PVD, ALD), Etching, Diffractive Waveguides &amp; Metasurfaces, Metrology (AFM, SEM, Optical Characterization)</div>
-                </div>
-              </div>
-              <div class="cv-item">
-                <div>
-                  <div class="cv-role">Ecosystem &amp; Technical Leadership</div>
-                  <div class="cv-detail">Cross-Border Fab Coordination (Europe &amp; China), International Supplier Management, Technical Procurement, Project Management (Google Certified), Academic Supervision</div>
-                </div>
-              </div>
+              <ul class="plain-list">
+                <li>Coordinated international supplier collaborations to qualify an alternative, production-grade nanoimprint working stamp material.</li>
+                <li>Executed R&amp;D builds and optical property characterization, coordinating between design and backend teams to validate performance and reduce build cycle times by 30%.</li>
+              </ul>
             </div>
           </div>
 
-          <div class="cv-group">
-            <div class="cv-group-title">Education &amp; Certifications</div>
-            <div class="cv-list">
-              <div class="cv-item">
-                <div>
-                  <div class="cv-role">Google Project Management Professional Certificate</div>
-                </div>
-                <span class="cv-meta">2022</span>
-              </div>
-              <div class="cv-item">
-                <div>
-                  <div class="cv-role">PhD in Chemistry</div>
-                  <div class="cv-detail">The University of Auckland</div>
-                </div>
-                <span class="cv-meta">2020</span>
-              </div>
-              <div class="cv-item">
-                <div>
-                  <div class="cv-role">MSc in Molecular Science and Engineering</div>
-                  <div class="cv-detail">KTH Royal Institute of Technology</div>
-                </div>
-                <span class="cv-meta">2014</span>
-              </div>
+          <div class="cv-company">
+            <div class="cv-company-header">
+              <span class="cv-company-name">Aalto University</span>
+              <span class="cv-date">Espoo, Finland</span>
             </div>
-          </div>
-
-          <div class="cv-group">
-            <div class="cv-group-title">Patents &amp; Awards</div>
-            <ul class="cv-bullets">
-              <li><strong>Patents &amp; IP:</strong> Patent applications filed on light-controlled deterministic color generation with optical thin-film coatings (Aalto University) and high-index diffractive waveguide lithography (Dispelix).</li>
-              <li><strong>Seal of Excellence:</strong> Horizon 2020 Marie Skłodowska-Curie Action (2020).</li>
-              <li><strong>Australian Synchrotron Grant ($35,314 AUD):</strong> Co-authored and executed beam-time research (2019).</li>
-              <li><strong>Awards &amp; Fellowships:</strong> Doctoral Fellowships (University of Auckland &amp; MacDiarmid Institute, 2015–2019); Best Poster Awards at international symposiums in Lyon and Auckland (2017–2018).</li>
-            </ul>
+            <div class="cv-role-block">
+              <div class="cv-role-header">
+                <span class="cv-role">Postdoctoral Researcher</span>
+                <span class="cv-date">Dec 2019 – Aug 2022, Aug 2023 – Jan 2024</span>
+              </div>
+              <ul class="plain-list">
+                <li>Developed PVD/ALD optical metasurfaces and nanoparticle color filters, reducing visible-region reflection by 95%, submitting 1 invention disclosure, and publishing peer-reviewed research.</li>
+                <li>Supervised PhD and Master&#39;s students across photonics and process engineering projects.</li>
+              </ul>
+            </div>
           </div>
         </div>
 
-        <a class="link-card" href="https://www.linkedin.com/in/sesha-manuguri" target="_blank" rel="noopener noreferrer">
-          <div>
-            <div class="link-card-title">LinkedIn Profile</div>
-            <div class="link-card-sub">Connect or view full professional network on LinkedIn</div>
+        <div class="cv-group">
+          <div class="cv-group-title">Core Competencies</div>
+          <div class="cv-entry">
+            <div>
+              <div class="cv-role">Technology Architecture &amp; Roadmapping</div>
+              <div class="cv-detail">Process Design Kit (PDK) Development, Technology Roadmapping, Design-for-Manufacturing (DFM), Optical System Architecture</div>
+            </div>
           </div>
-          <span class="arrow">↗</span>
-        </a>
+          <div class="cv-entry">
+            <div>
+              <div class="cv-role">Photonics &amp; Semiconductor Manufacturing</div>
+              <div class="cv-detail">Nanoimprint Lithography (NIL), Slanted 2D Gratings, Thin-Film Deposition (PVD, ALD), Etching, Diffractive Waveguides &amp; Metasurfaces, Metrology (AFM, SEM, Optical Characterization)</div>
+            </div>
+          </div>
+          <div class="cv-entry">
+            <div>
+              <div class="cv-role">Ecosystem &amp; Technical Leadership</div>
+              <div class="cv-detail">Cross-Border Fab Coordination (Europe &amp; China), International Supplier Management, Technical Procurement, Project Management (Google Certified), Academic Supervision</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cv-group">
+          <div class="cv-group-title">Education &amp; Certifications</div>
+          <div class="cv-entry">
+            <div>
+              <div class="cv-role">Google Project Management Professional Certificate</div>
+            </div>
+            <span class="cv-date">2022</span>
+          </div>
+          <div class="cv-entry">
+            <div>
+              <div class="cv-role">PhD in Chemistry</div>
+              <div class="cv-detail">The University of Auckland</div>
+            </div>
+            <span class="cv-date">2020</span>
+          </div>
+          <div class="cv-entry">
+            <div>
+              <div class="cv-role">MSc in Molecular Science and Engineering</div>
+              <div class="cv-detail">KTH Royal Institute of Technology</div>
+            </div>
+            <span class="cv-date">2014</span>
+          </div>
+        </div>
+
+        <div class="cv-group">
+          <div class="cv-group-title">Patents &amp; Awards</div>
+          <ul class="plain-list">
+            <li><strong>Patents &amp; IP:</strong> Patent applications filed on light-controlled deterministic color generation with optical thin-film coatings (Aalto University) and high-index diffractive waveguide lithography (Dispelix).</li>
+            <li><strong>Seal of Excellence:</strong> Horizon 2020 Marie Skłodowska-Curie Action (2020).</li>
+            <li><strong>Australian Synchrotron Grant ($35,314 AUD):</strong> Co-authored and executed beam-time research (2019).</li>
+            <li><strong>Awards &amp; Fellowships:</strong> Doctoral Fellowships (University of Auckland &amp; MacDiarmid Institute, 2015–2019); Best Poster Awards at international symposiums in Lyon and Auckland (2017–2018).</li>
+          </ul>
+        </div>
       </section>
 
-      <!-- Tab Panel 02: Research -->
+      <!-- Research -->
       <section id="research" class="tab-panel" role="tabpanel">
         <div class="panel-topbar">
-          <span class="section-label">02. Research</span>
-          <button type="button" class="back-btn" data-go-home>← Overview</button>
+          <button type="button" class="text-action" data-go-home>← Home</button>
         </div>
-        <h2 class="panel-heading">Research &amp; Publications</h2>
-        <p class="panel-lead">
+
+        <h2>Research</h2>
+        <p>
           My academic background spans polymer chemistry, block copolymer thin films, active plasmonic materials, bio-nanocomposites, and nanoscale characterization (AFM, electron microscopy, spectroscopy).
         </p>
-
-        <a class="link-card" href="https://www.researchgate.net/profile/Sesha-Manuguri" target="_blank" rel="noopener noreferrer">
-          <div>
-            <div class="link-card-title">Publications &amp; Research Profile</div>
-            <div class="link-card-sub">View full list of peer-reviewed papers on ResearchGate</div>
-          </div>
-          <span class="arrow">↗</span>
-        </a>
-
-        <ul class="honors">
-          <li>Polymer chemistry &amp; directed self-assembly of block copolymer thin films</li>
-          <li>Active plasmonic materials &amp; functional bio-nanocomposites</li>
+        <p>
+          You can view the full list of peer-reviewed publications on
+          <a class="inline-link" href="https://www.researchgate.net/profile/Sesha-Manuguri" target="_blank" rel="noopener noreferrer">ResearchGate</a>
+          or
+          <a class="inline-link" href="https://scholar.google.com/scholar?q=Sesha+Manuguri" target="_blank" rel="noopener noreferrer">Google Scholar</a>.
+        </p>
+        <ul class="plain-list">
+          <li>Polymer chemistry and directed self-assembly of block copolymer thin films</li>
+          <li>Active plasmonic materials and functional bio-nanocomposites</li>
           <li>Nanoscale characterization via AFM, electron microscopy, and spectroscopy</li>
         </ul>
       </section>
 
-      <!-- Tab Panel 03: Work Philosophy -->
+      <!-- Work Philosophy -->
       <section id="philosophy" class="tab-panel" role="tabpanel">
         <div class="panel-topbar">
-          <span class="section-label">03. Work Philosophy</span>
-          <button type="button" class="back-btn" data-go-home>← Overview</button>
+          <button type="button" class="text-action" data-go-home>← Home</button>
         </div>
-        <h2 class="panel-heading">Work Philosophy</h2>
 
-        <blockquote class="verse-card">
+        <h2>Work Philosophy</h2>
+
+        <blockquote class="verse-block">
           <div class="verse-ref">Bhagavad Gita · Chapter 2, Verse 47</div>
           <p class="verse-sanskrit">
             कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।<br />
@@ -1279,36 +811,29 @@
           </p>
         </blockquote>
 
-        <div class="philosophy-prose">
-          <p>
-            Building real technology from first principles always involves friction—process setbacks, stubborn technical constraints, and countless micro-level details that can easily cloud perspective.
-          </p>
-          <p>
-            This verse anchors how I approach my work. By placing full attention on disciplined execution rather than reacting to short-term outcomes, it enables me to stay steady through the challenges of implementing the micro-details while remaining true to the big-picture vision.
-          </p>
-        </div>
+        <p>
+          Implementing technical work is rarely smooth. Day-to-day progress means working through process setbacks, unexpected constraints, and endless small details that can easily pull focus off course.
+        </p>
+        <p>
+          This verse keeps me grounded. Focusing on doing the work well, rather than getting caught up in every short-term outcome, helps me stay true to the big-picture vision even through the challenges of micro-level execution.
+        </p>
 
         <div class="philosophy-subblock">
-          <h3>On Teams &amp; Leadership</h3>
-          <div class="philosophy-prose">
-            <p>
-              At my core, I am a team person—I believe that great teams build great products. Meaningful breakthroughs rarely happen in isolation; they emerge when people bring their full perspectives toward a shared purpose.
-            </p>
-            <p>
-              My philosophy on team management is to create an environment where every team member feels empowered to express themselves fully, and—above all—to lead with empathy.
-            </p>
-          </div>
+          <h3>On Teams</h3>
+          <p>
+            I am a team person, and I believe great teams build great products. My approach to managing a team is to create an environment where people feel free to express themselves fully, driven above all by empathy.
+          </p>
         </div>
       </section>
 
-      <!-- Tab Panel 04: Writing -->
+      <!-- Writing -->
       <section id="writing" class="tab-panel" role="tabpanel">
         <div class="panel-topbar">
-          <span class="section-label">04. Writing</span>
-          <button type="button" class="back-btn" data-go-home>← Overview</button>
+          <button type="button" class="text-action" data-go-home>← Home</button>
         </div>
-        <h2 class="panel-heading">Writing</h2>
-        <p class="panel-lead">
+
+        <h2>Writing</h2>
+        <p>
           Essays and notes on science, industrial economics, and geopolitics. Forthcoming pieces are listed below.
         </p>
 
@@ -1324,7 +849,7 @@
             <span class="essay-title">Why Lab Breakthroughs Stall at Scale</span>
             <span class="essay-meta">Science · Soon</span>
           </button>
-          <button type="button" class="essay-item" data-category="economics" data-title="The Hidden Economics of Deep-Tech Manufacturing" data-tag="Economics · Forthcoming" data-summary="Why unit economics, yield curves, and capital intensity dictate which hardware technologies survive—long before market demand is tested.">
+          <button type="button" class="essay-item" data-category="economics" data-title="The Hidden Economics of Deep-Tech Manufacturing" data-tag="Economics · Forthcoming" data-summary="Why unit economics, yield curves, and capital intensity dictate which hardware technologies survive, long before market demand is tested.">
             <span class="essay-title">The Hidden Economics of Deep-Tech Manufacturing</span>
             <span class="essay-meta">Economics · Soon</span>
           </button>
@@ -1337,9 +862,11 @@
     </main>
 
     <footer>
-      <div class="connect-links">
-        <button type="button" class="btn-link" id="copyEmailBtn">Copy Email</button>
-        <a class="btn-link" href="https://www.linkedin.com/in/sesha-manuguri" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      <div class="footer-links">
+        <button type="button" class="footer-action" id="copyEmailBtn">Copy Email</button>
+        <a class="footer-action" href="https://www.linkedin.com/in/sesha-manuguri" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="footer-action" href="https://www.researchgate.net/profile/Sesha-Manuguri" target="_blank" rel="noopener noreferrer">ResearchGate</a>
+        <button type="button" class="footer-action" id="themeToggle" aria-label="Toggle dark mode">Dark mode</button>
       </div>
       <div class="copyright">© 2027 Sesha Manuguri</div>
     </footer>
@@ -1363,7 +890,7 @@
 
     if (savedTheme === 'dark') {
       root.setAttribute('data-theme', 'dark');
-      themeToggle.textContent = 'Light';
+      themeToggle.textContent = 'Light mode';
     }
 
     themeToggle.addEventListener('click', () => {
@@ -1371,15 +898,15 @@
       if (isDark) {
         root.removeAttribute('data-theme');
         localStorage.setItem('theme', 'light');
-        themeToggle.textContent = 'Dark';
+        themeToggle.textContent = 'Dark mode';
       } else {
         root.setAttribute('data-theme', 'dark');
         localStorage.setItem('theme', 'dark');
-        themeToggle.textContent = 'Light';
+        themeToggle.textContent = 'Light mode';
       }
     });
 
-    // Tab navigation: Home overview shown by default; tab panels appear only when selected
+    // Tab navigation: Home shown by default; tab sections appear only when clicked
     const homeView = document.getElementById('homeView');
     const tabLinks = document.querySelectorAll('nav a[data-tab]');
     const tabSections = document.querySelectorAll('main section.tab-panel');
