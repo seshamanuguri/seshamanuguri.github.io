@@ -83,18 +83,21 @@
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 16px;
     }
 
     nav {
       display: flex;
-      gap: 20px;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
     nav a {
       font-size: 14px;
       color: var(--muted);
       text-decoration: none;
+      white-space: nowrap;
       transition: color 0.15s ease;
     }
 
@@ -178,6 +181,64 @@
 
     p:last-child {
       margin-bottom: 0;
+    }
+
+    /* CV */
+    .cv-groups {
+      display: grid;
+      gap: 28px;
+      margin-top: 24px;
+    }
+
+    .cv-group-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .cv-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .cv-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cv-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .cv-role {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .cv-detail {
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    .cv-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .cv-groups .honors {
+      margin-top: 0;
     }
 
     /* Philosophy List */
@@ -422,9 +483,14 @@
         align-items: flex-start;
         gap: 16px;
       }
+      .nav-right {
+        width: 100%;
+        justify-content: space-between;
+      }
       .intro h1 {
         font-size: 26px;
       }
+      .cv-item,
       .essay-item {
         flex-direction: column;
         gap: 4px;
@@ -438,8 +504,9 @@
       <a href="#" class="brand">seshamanuguri.com</a>
       <div class="nav-right">
         <nav>
-          <a href="#philosophy">Philosophy</a>
+          <a href="#cv">CV</a>
           <a href="#research">Research</a>
+          <a href="#philosophy">Work Philosophy</a>
           <a href="#writing">Writing</a>
         </nav>
         <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">Dark</button>
@@ -461,8 +528,99 @@
         </div>
       </div>
 
+      <section id="cv">
+        <div class="section-label">01 / CV</div>
+        <p>
+          Technical leadership and research background bridging polymer chemistry, nanofabrication, and industrial-scale hardware development.
+        </p>
+
+        <div class="cv-groups">
+          <div>
+            <div class="cv-group-title">Education</div>
+            <div class="cv-list">
+              <div class="cv-item">
+                <div>
+                  <div class="cv-role">PhD in Chemistry</div>
+                  <div class="cv-detail">University of Auckland · MacDiarmid Institute Doctoral Scholar</div>
+                </div>
+                <span class="cv-meta">New Zealand</span>
+              </div>
+              <div class="cv-item">
+                <div>
+                  <div class="cv-role">M.Sc. in Molecular Science</div>
+                  <div class="cv-detail">KTH Royal Institute of Technology</div>
+                </div>
+                <span class="cv-meta">Sweden</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="cv-group-title">Core Competencies</div>
+            <div class="cv-list">
+              <div class="cv-item">
+                <div>
+                  <div class="cv-role">Materials &amp; Polymer Chemistry</div>
+                  <div class="cv-detail">Block copolymer thin films, active plasmonic materials, bio-nanocomposites</div>
+                </div>
+              </div>
+              <div class="cv-item">
+                <div>
+                  <div class="cv-role">Nanofabrication &amp; Scale-Up</div>
+                  <div class="cv-detail">Process architecture, failure-mode analysis, scalable hardware systems</div>
+                </div>
+              </div>
+              <div class="cv-item">
+                <div>
+                  <div class="cv-role">Nanoscale Characterization</div>
+                  <div class="cv-detail">Atomic force microscopy (AFM), electron microscopy, spectroscopy</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="cv-group-title">Honors &amp; Fellowships</div>
+            <ul class="honors">
+              <li>Seal of Excellence — Horizon 2020 Marie Skłodowska-Curie Actions (MSCA-IF)</li>
+              <li>MacDiarmid Institute Doctoral Scholarship, New Zealand</li>
+              <li>Summer Research Fellow — Indian Academy of Sciences</li>
+            </ul>
+          </div>
+        </div>
+
+        <a class="link-card" href="https://www.linkedin.com/in/sesha-manuguri" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="link-card-title">Full Career &amp; Experience</div>
+            <div class="link-card-sub">View complete work history and roles on LinkedIn</div>
+          </div>
+          <span class="arrow">↗</span>
+        </a>
+      </section>
+
+      <section id="research">
+        <div class="section-label">02 / Research</div>
+        <p>
+          My academic background spans polymer chemistry, block copolymer thin films, active plasmonic materials, bio-nanocomposites, and nanoscale characterization (AFM, electron microscopy, spectroscopy).
+        </p>
+
+        <a class="link-card" href="https://www.researchgate.net/profile/Sesha-Manuguri" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="link-card-title">Publications &amp; Research Profile</div>
+            <div class="link-card-sub">View full list of peer-reviewed papers on ResearchGate</div>
+          </div>
+          <span class="arrow">↗</span>
+        </a>
+
+        <ul class="honors">
+          <li>Polymer chemistry &amp; directed self-assembly of block copolymer thin films</li>
+          <li>Active plasmonic materials &amp; functional bio-nanocomposites</li>
+          <li>Nanoscale characterization via AFM, electron microscopy, and spectroscopy</li>
+        </ul>
+      </section>
+
       <section id="philosophy">
-        <div class="section-label">01 / Work Philosophy</div>
+        <div class="section-label">03 / Work Philosophy</div>
         <p>
           Most hard engineering problems fail not in the lab, but in the gap between physical principles and real-world scale. My work focuses on bridging that gap with discipline, clarity, and first-principles thinking.
         </p>
@@ -482,29 +640,8 @@
         </div>
       </section>
 
-      <section id="research">
-        <div class="section-label">02 / Research</div>
-        <p>
-          My academic background spans polymer chemistry, block copolymer thin films, active plasmonic materials, bio-nanocomposites, and nanoscale characterization (AFM, electron microscopy, spectroscopy).
-        </p>
-
-        <a class="link-card" href="https://www.researchgate.net/profile/Sesha-Manuguri" target="_blank" rel="noopener noreferrer">
-          <div>
-            <div class="link-card-title">Publications &amp; Research Profile</div>
-            <div class="link-card-sub">View full list of peer-reviewed papers on ResearchGate</div>
-          </div>
-          <span class="arrow">↗</span>
-        </a>
-
-        <ul class="honors">
-          <li>Seal of Excellence — Horizon 2020 Marie Skłodowska-Curie Actions (MSCA-IF)</li>
-          <li>MacDiarmid Institute Doctoral Scholarship, New Zealand</li>
-          <li>Summer Research Fellow — Indian Academy of Sciences</li>
-        </ul>
-      </section>
-
       <section id="writing">
-        <div class="section-label">03 / Writing</div>
+        <div class="section-label">04 / Writing</div>
         <p>
           Essays and notes on science, industrial economics, and geopolitics. Forthcoming pieces are listed below.
         </p>
