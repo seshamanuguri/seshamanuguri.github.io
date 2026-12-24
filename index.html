@@ -86,10 +86,16 @@
       flex-shrink: 0;
     }
 
+    .nav-right {
+      display: flex;
+      align-items: baseline;
+      gap: 20px;
+    }
+
     nav {
       display: flex;
       align-items: baseline;
-      gap: 22px;
+      gap: 20px;
     }
 
     nav a {
@@ -109,6 +115,24 @@
     nav a.active {
       color: var(--text);
       border-bottom-color: var(--text);
+    }
+
+    .theme-toggle {
+      background: none;
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      padding: 3px 9px;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 12.5px;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle:hover {
+      color: var(--text);
+      border-color: var(--text);
     }
 
     /* Typography */
@@ -556,6 +580,12 @@
         gap: 14px;
         margin-bottom: 44px;
       }
+      .nav-right {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
       nav {
         gap: 16px;
         flex-wrap: wrap;
@@ -591,12 +621,15 @@
   <div class="container">
     <header>
       <a href="#" class="brand" id="brandLink">Sesha Manuguri</a>
-      <nav role="tablist" aria-label="Sections">
-        <a href="#cv" role="tab" aria-selected="false" aria-controls="cv" data-tab="cv">CV</a>
-        <a href="#research" role="tab" aria-selected="false" aria-controls="research" data-tab="research">Research</a>
-        <a href="#philosophy" role="tab" aria-selected="false" aria-controls="philosophy" data-tab="philosophy">Work Philosophy</a>
-        <a href="#writing" role="tab" aria-selected="false" aria-controls="writing" data-tab="writing">Writing</a>
-      </nav>
+      <div class="nav-right">
+        <nav role="tablist" aria-label="Sections">
+          <a href="#cv" role="tab" aria-selected="false" aria-controls="cv" data-tab="cv">CV</a>
+          <a href="#research" role="tab" aria-selected="false" aria-controls="research" data-tab="research">Research</a>
+          <a href="#philosophy" role="tab" aria-selected="false" aria-controls="philosophy" data-tab="philosophy">Work Philosophy</a>
+          <a href="#writing" role="tab" aria-selected="false" aria-controls="writing" data-tab="writing">Writing</a>
+        </nav>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch between light and dark mode" aria-pressed="false">Dark</button>
+      </div>
     </header>
 
     <main>
@@ -781,11 +814,6 @@
           or
           <a class="inline-link" href="https://scholar.google.com/scholar?q=Sesha+Manuguri" target="_blank" rel="noopener noreferrer">Google Scholar</a>.
         </p>
-        <ul class="plain-list">
-          <li>Polymer chemistry and directed self-assembly of block copolymer thin films</li>
-          <li>Active plasmonic materials and functional bio-nanocomposites</li>
-          <li>Nanoscale characterization via AFM, electron microscopy, and spectroscopy</li>
-        </ul>
       </section>
 
       <!-- Work Philosophy -->
@@ -866,7 +894,6 @@
         <button type="button" class="footer-action" id="copyEmailBtn">Copy Email</button>
         <a class="footer-action" href="https://www.linkedin.com/in/sesha-manuguri" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a class="footer-action" href="https://www.researchgate.net/profile/Sesha-Manuguri" target="_blank" rel="noopener noreferrer">ResearchGate</a>
-        <button type="button" class="footer-action" id="themeToggle" aria-label="Toggle dark mode">Dark mode</button>
       </div>
       <div class="copyright">© 2027 Sesha Manuguri</div>
     </footer>
@@ -883,27 +910,29 @@
   </div>
 
   <script>
-    // Dark mode toggle
+    // Light / Dark mode toggle
     const themeToggle = document.getElementById('themeToggle');
     const root = document.documentElement;
     const savedTheme = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
 
-    if (savedTheme === 'dark') {
-      root.setAttribute('data-theme', 'dark');
-      themeToggle.textContent = 'Light mode';
+    function applyTheme(mode) {
+      const isDark = mode === 'dark';
+      if (isDark) {
+        root.setAttribute('data-theme', 'dark');
+      } else {
+        root.removeAttribute('data-theme');
+      }
+      themeToggle.textContent = isDark ? 'Light' : 'Dark';
+      themeToggle.setAttribute('aria-pressed', String(isDark));
     }
 
+    applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+
     themeToggle.addEventListener('click', () => {
-      const isDark = root.getAttribute('data-theme') === 'dark';
-      if (isDark) {
-        root.removeAttribute('data-theme');
-        localStorage.setItem('theme', 'light');
-        themeToggle.textContent = 'Dark mode';
-      } else {
-        root.setAttribute('data-theme', 'dark');
-        localStorage.setItem('theme', 'dark');
-        themeToggle.textContent = 'Light mode';
-      }
+      const nextMode = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('theme', nextMode);
+      applyTheme(nextMode);
     });
 
     // Tab navigation: Home shown by default; tab sections appear only when clicked
