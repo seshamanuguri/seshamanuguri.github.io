@@ -57,8 +57,15 @@
 
     .container {
       max-width: 700px;
+      min-height: 100vh;
       margin: 0 auto;
-      padding: 48px 24px 96px;
+      padding: 48px 24px 64px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      flex: 1;
     }
 
     /* Header / Nav */
@@ -98,11 +105,19 @@
       color: var(--muted);
       text-decoration: none;
       white-space: nowrap;
-      transition: color 0.15s ease;
+      padding-bottom: 2px;
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
     }
 
     nav a:hover {
       color: var(--text);
+    }
+
+    nav a.active {
+      color: var(--text);
+      font-weight: 500;
+      border-bottom-color: var(--text);
     }
 
     .theme-toggle {
@@ -154,8 +169,25 @@
 
     /* Sections */
     section {
-      padding: 48px 0;
+      display: none;
+      padding: 40px 0 48px;
       border-top: 1px solid var(--border);
+    }
+
+    section.active {
+      display: block;
+      animation: tabFadeIn 0.2s ease;
+    }
+
+    @keyframes tabFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .section-label {
@@ -501,13 +533,13 @@
 <body>
   <div class="container">
     <header>
-      <a href="#" class="brand">seshamanuguri.com</a>
+      <a href="#" class="brand" id="brandLink">seshamanuguri.com</a>
       <div class="nav-right">
-        <nav>
-          <a href="#cv">CV</a>
-          <a href="#research">Research</a>
-          <a href="#philosophy">Work Philosophy</a>
-          <a href="#writing">Writing</a>
+        <nav role="tablist" aria-label="Sections">
+          <a href="#cv" role="tab" aria-selected="false" aria-controls="cv" data-tab="cv">CV</a>
+          <a href="#research" role="tab" aria-selected="false" aria-controls="research" data-tab="research">Research</a>
+          <a href="#philosophy" role="tab" aria-selected="false" aria-controls="philosophy" data-tab="philosophy">Work Philosophy</a>
+          <a href="#writing" role="tab" aria-selected="false" aria-controls="writing" data-tab="writing">Writing</a>
         </nav>
         <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">Dark</button>
       </div>
@@ -528,7 +560,7 @@
         </div>
       </div>
 
-      <section id="cv">
+      <section id="cv" role="tabpanel">
         <div class="section-label">01 / CV</div>
         <p>
           Technical leadership and research background bridging polymer chemistry, nanofabrication, and industrial-scale hardware development.
@@ -598,7 +630,7 @@
         </a>
       </section>
 
-      <section id="research">
+      <section id="research" role="tabpanel">
         <div class="section-label">02 / Research</div>
         <p>
           My academic background spans polymer chemistry, block copolymer thin films, active plasmonic materials, bio-nanocomposites, and nanoscale characterization (AFM, electron microscopy, spectroscopy).
@@ -619,7 +651,7 @@
         </ul>
       </section>
 
-      <section id="philosophy">
+      <section id="philosophy" role="tabpanel">
         <div class="section-label">03 / Work Philosophy</div>
         <p>
           Most hard engineering problems fail not in the lab, but in the gap between physical principles and real-world scale. My work focuses on bridging that gap with discipline, clarity, and first-principles thinking.
@@ -640,7 +672,7 @@
         </div>
       </section>
 
-      <section id="writing">
+      <section id="writing" role="tabpanel">
         <div class="section-label">04 / Writing</div>
         <p>
           Essays and notes on science, industrial economics, and geopolitics. Forthcoming pieces are listed below.
@@ -712,6 +744,55 @@
         themeToggle.textContent = 'Light';
       }
     });
+
+    // Tab navigation (sections hidden until a tab is clicked)
+    const tabLinks = document.querySelectorAll('nav a[data-tab]');
+    const tabSections = document.querySelectorAll('main section[role="tabpanel"]');
+    const brandLink = document.getElementById('brandLink');
+    let activeTabId = null;
+
+    function setActiveTab(tabId, updateUrl = true) {
+      activeTabId = tabId;
+
+      tabLinks.forEach(link => {
+        const isActive = link.dataset.tab === tabId;
+        link.classList.toggle('active', isActive);
+        link.setAttribute('aria-selected', String(isActive));
+      });
+
+      tabSections.forEach(section => {
+        section.classList.toggle('active', section.id === tabId);
+      });
+
+      if (updateUrl) {
+        const nextUrl = tabId
+          ? `#${tabId}`
+          : window.location.pathname + window.location.search;
+        history.replaceState(null, '', nextUrl);
+      }
+    }
+
+    tabLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetId = link.dataset.tab;
+        setActiveTab(activeTabId === targetId ? null : targetId);
+      });
+    });
+
+    brandLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      setActiveTab(null);
+    });
+
+    const validTabs = new Set(Array.from(tabLinks, l => l.dataset.tab));
+    function syncTabFromHash() {
+      const hashId = window.location.hash.replace('#', '');
+      setActiveTab(validTabs.has(hashId) ? hashId : null, false);
+    }
+
+    syncTabFromHash();
+    window.addEventListener('hashchange', syncTabFromHash);
 
     // Category filter
     const filterBtns = document.querySelectorAll('.filter-btn');
