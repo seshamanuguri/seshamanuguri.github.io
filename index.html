@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sesha Manuguri, PhD</title>
+  <meta name="description" content="Sesha Manuguri, PhD — Materials Science, Nanofabrication, Work Philosophy, and Writing on Science, Economics, and Geopolitics." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8f9fa;
+      --text: #111315;
+      --muted: #5c6370;
+      --border: #e5e7eb;
+      --accent: #111315;
+      --pill-bg: #f1f3f5;
+      --pill-active-bg: #111315;
+      --pill-active-text: #ffffff;
+      --modal-backdrop: rgba(13, 15, 18, 0.55);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0d0f12;
+      --surface: #15181e;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #262a33;
+      --accent: #f3f4f6;
+      --pill-bg: #1a1e26;
+      --pill-active-bg: #f3f4f6;
+      --pill-active-text: #0d0f12;
+      --modal-backdrop: rgba(0, 0, 0, 0.72);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 48px 24px 96px;
+    }
+
+    /* Header / Nav */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 56px;
+    }
+
+    .brand {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      font-size: 14px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .theme-toggle {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .theme-toggle:hover {
+      color: var(--text);
+      border-color: var(--text);
+    }
+
+    /* Intro */
+    .intro {
+      margin-bottom: 64px;
+    }
+
+    .intro h1 {
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+
+    .intro .subtitle {
+      font-size: 18px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .meta-strip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* Sections */
+    section {
+      padding: 48px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin-bottom: 16px;
+    }
+
+    p {
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Philosophy List */
+    .principles {
+      display: grid;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .principle h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .principle p {
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    /* Research */
+    .link-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 20px;
+      margin-top: 24px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background-color: var(--surface);
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.15s ease;
+    }
+
+    .link-card:hover {
+      border-color: var(--text);
+    }
+
+    .link-card-title {
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .link-card-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .arrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .honors {
+      margin-top: 28px;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .honors li {
+      font-size: 14.5px;
+      color: var(--muted);
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .honors li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--border);
+    }
+
+    /* Writing */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      background: var(--pill-bg);
+      color: var(--muted);
+      border: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--pill-active-bg);
+      color: var(--pill-active-text);
+    }
+
+    .essay-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .essay-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .essay-item:last-child {
+      border-bottom: none;
+    }
+
+    .essay-item:hover {
+      opacity: 0.72;
+    }
+
+    .essay-title {
+      font-size: 15.5px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .essay-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Footer / Connect */
+    footer {
+      padding-top: 48px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .connect-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-link {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--text);
+      background: none;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 4px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .btn-link:hover {
+      border-color: var(--text);
+    }
+
+    .copyright {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--modal-backdrop);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      max-width: 560px;
+      width: 100%;
+      padding: 32px;
+    }
+
+    .modal-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .modal h3 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      line-height: 1.35;
+    }
+
+    .modal p {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .modal-close {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      background: var(--pill-active-bg);
+      color: var(--pill-active-text);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+      .intro h1 {
+        font-size: 26px;
+      }
+      .essay-item {
+        flex-direction: column;
+        gap: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="#" class="brand">seshamanuguri.com</a>
+      <div class="nav-right">
+        <nav>
+          <a href="#philosophy">Philosophy</a>
+          <a href="#research">Research</a>
+          <a href="#writing">Writing</a>
+        </nav>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">Dark</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="intro">
+        <h1>Sesha Manuguri, PhD</h1>
+        <p class="subtitle">
+          Materials scientist and technical leader working at the intersection of polymer chemistry, nanofabrication, and scalable hardware systems. Based in Helsinki.
+        </p>
+        <div class="meta-strip">
+          <span>PhD Chemistry (Auckland)</span>
+          <span>·</span>
+          <span>M.Sc. Molecular Science (KTH)</span>
+          <span>·</span>
+          <span>Finland</span>
+        </div>
+      </div>
+
+      <section id="philosophy">
+        <div class="section-label">01 / Work Philosophy</div>
+        <p>
+          Most hard engineering problems fail not in the lab, but in the gap between physical principles and real-world scale. My work focuses on bridging that gap with discipline, clarity, and first-principles thinking.
+        </p>
+        <div class="principles">
+          <div class="principle">
+            <h3>Systems over firefighting</h3>
+            <p>Reactive fixes hide structural flaws. Durable engineering comes from understanding failure modes early and designing processes that hold up under scale.</p>
+          </div>
+          <div class="principle">
+            <h3>Craft at the interface</h3>
+            <p>The most interesting breakthroughs happen where disciplines meet—chemistry meeting optics, materials meeting manufacturing, and technology meeting economics.</p>
+          </div>
+          <div class="principle">
+            <h3>Long-horizon clarity</h3>
+            <p>Good technical strategy is quiet, deliberate, and grounded in reality rather than hype.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="research">
+        <div class="section-label">02 / Research</div>
+        <p>
+          My academic background spans polymer chemistry, block copolymer thin films, active plasmonic materials, bio-nanocomposites, and nanoscale characterization (AFM, electron microscopy, spectroscopy).
+        </p>
+
+        <a class="link-card" href="https://www.researchgate.net/profile/Sesha-Manuguri" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="link-card-title">Publications &amp; Research Profile</div>
+            <div class="link-card-sub">View full list of peer-reviewed papers on ResearchGate</div>
+          </div>
+          <span class="arrow">↗</span>
+        </a>
+
+        <ul class="honors">
+          <li>Seal of Excellence — Horizon 2020 Marie Skłodowska-Curie Actions (MSCA-IF)</li>
+          <li>MacDiarmid Institute Doctoral Scholarship, New Zealand</li>
+          <li>Summer Research Fellow — Indian Academy of Sciences</li>
+        </ul>
+      </section>
+
+      <section id="writing">
+        <div class="section-label">03 / Writing</div>
+        <p>
+          Essays and notes on science, industrial economics, and geopolitics. Forthcoming pieces are listed below.
+        </p>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter essays by topic">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="science">Science</button>
+          <button class="filter-btn" data-filter="economics">Economics</button>
+          <button class="filter-btn" data-filter="geopolitics">Geopolitics</button>
+        </div>
+
+        <div class="essay-list" id="essayList">
+          <div class="essay-item" data-category="science" data-title="Why Lab Breakthroughs Stall at Scale" data-tag="Science · Forthcoming" data-summary="An exploration of the physical, statistical, and organizational bottlenecks that separate a promising benchtop material from a manufacturable product.">
+            <span class="essay-title">Why Lab Breakthroughs Stall at Scale</span>
+            <span class="essay-meta">Science · Soon</span>
+          </div>
+          <div class="essay-item" data-category="economics" data-title="The Hidden Economics of Deep-Tech Manufacturing" data-tag="Economics · Forthcoming" data-summary="Why unit economics, yield curves, and capital intensity dictate which hardware technologies survive—long before market demand is tested.">
+            <span class="essay-title">The Hidden Economics of Deep-Tech Manufacturing</span>
+            <span class="essay-meta">Economics · Soon</span>
+          </div>
+          <div class="essay-item" data-category="geopolitics" data-title="Materials Supply Chains as Geopolitical Leverage" data-tag="Geopolitics · Forthcoming" data-summary="How specialty polymers, precision optics, and semiconductor-adjacent fabrication have become quiet fault lines in global industrial policy.">
+            <span class="essay-title">Materials Supply Chains as Geopolitical Leverage</span>
+            <span class="essay-meta">Geopolitics · Soon</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="connect-links">
+        <button class="btn-link" id="copyEmailBtn">Copy Email</button>
+        <a class="btn-link" href="https://www.linkedin.com/in/sesha-manuguri" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </div>
+      <div class="copyright">© 2027 Sesha Manuguri</div>
+    </footer>
+  </div>
+
+  <!-- Essay Preview Modal -->
+  <div class="modal-backdrop" id="essayModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-tag" id="modalTag"></div>
+      <h3 id="modalTitle"></h3>
+      <p id="modalSummary"></p>
+      <button class="modal-close" id="modalClose">Close</button>
+    </div>
+  </div>
+
+  <script>
+    // Dark mode toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem('theme');
+
+    if (savedTheme === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      themeToggle.textContent = 'Light';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        root.removeAttribute('data-theme');
+        localStorage.setItem('theme', 'light');
+        themeToggle.textContent = 'Dark';
+      } else {
+        root.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+        themeToggle.textContent = 'Light';
+      }
+    });
+
+    // Category filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const essayItems = document.querySelectorAll('.essay-item');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+
+        essayItems.forEach(item => {
+          const match = filter === 'all' || item.dataset.category === filter;
+          item.style.display = match ? 'flex' : 'none';
+        });
+      });
+    });
+
+    // Essay preview modal
+    const modal = document.getElementById('essayModal');
+    const modalTag = document.getElementById('modalTag');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalSummary = document.getElementById('modalSummary');
+    const modalClose = document.getElementById('modalClose');
+
+    essayItems.forEach(item => {
+      item.addEventListener('click', () => {
+        modalTag.textContent = item.dataset.tag;
+        modalTitle.textContent = item.dataset.title;
+        modalSummary.textContent = item.dataset.summary;
+        modal.classList.add('open');
+      });
+    });
+
+    modalClose.addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+
+    // Copy email
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    copyEmailBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText('sharathmanuguri@gmail.com').then(() => {
+        copyEmailBtn.textContent = 'Copied!';
+        setTimeout(() => (copyEmailBtn.textContent = 'Copy Email'), 2000);
+      });
+    });
+  </script>
+</body>
+</html>
