@@ -248,115 +248,193 @@
       margin-bottom: 24px;
     }
 
+    .cv-summary {
+      font-size: 16.5px;
+      line-height: 1.85;
+      color: var(--text);
+      margin-bottom: 28px;
+    }
+
+    .cv-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      padding: 20px 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 44px;
+    }
+
+    .cv-highlight-val {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+
+    .cv-highlight-label {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
     .cv-group {
-      margin-top: 40px;
+      margin-top: 44px;
       padding-top: 32px;
       border-top: 1px solid var(--rule);
     }
 
+    .cv-group-first {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+    }
+
     .cv-group-title {
       font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
+      letter-spacing: 0.04em;
       color: var(--subtle);
-      margin-bottom: 24px;
+      margin-bottom: 28px;
     }
 
-    .cv-company {
-      margin-bottom: 36px;
+    /* Two-column editorial margin timeline */
+    .cv-timeline {
+      display: grid;
+      gap: 36px;
     }
 
-    .cv-company:last-child {
-      margin-bottom: 0;
-    }
-
-    .cv-company-header {
-      display: flex;
-      justify-content: space-between;
+    .cv-row {
+      display: grid;
+      grid-template-columns: 140px minmax(0, 1fr);
+      gap: 8px 24px;
       align-items: baseline;
-      gap: 16px;
-      margin-bottom: 12px;
     }
 
-    .cv-company-name {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--text);
+    .cv-row + .cv-row {
+      padding-top: 32px;
+      border-top: 1px solid var(--rule);
     }
 
-    .cv-role-block {
-      margin-bottom: 24px;
-    }
-
-    .cv-role-block:last-child {
-      margin-bottom: 0;
-    }
-
-    .cv-role-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 16px;
-      margin-bottom: 10px;
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    }
-
-    .cv-role {
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text);
+    .cv-rail {
+      display: grid;
+      gap: 4px;
     }
 
     .cv-date {
       font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-      font-size: 13px;
+      font-size: 12.5px;
       font-variant-numeric: tabular-nums;
+      line-height: 1.5;
       color: var(--muted);
-      white-space: nowrap;
-      flex-shrink: 0;
     }
 
-    .plain-list {
-      padding-left: 20px;
-      margin-top: 6px;
+    .cv-org {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 13.5px;
+      font-style: italic;
+      color: var(--text);
+      line-height: 1.5;
     }
 
-    .plain-list li {
+    .cv-loc {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 12px;
+      color: var(--subtle);
+      line-height: 1.4;
+    }
+
+    .cv-body {
+      display: grid;
+      gap: 10px;
+    }
+
+    .cv-role-title {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text);
+    }
+
+    .cv-points {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .cv-points li {
       font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
       font-size: 14.5px;
-      line-height: 1.72;
+      line-height: 1.68;
       color: var(--muted);
-      margin-bottom: 8px;
     }
 
-    .plain-list li:last-child {
-      margin-bottom: 0;
-    }
-
-    .plain-list li strong {
+    .cv-points li strong {
       color: var(--text);
       font-weight: 600;
     }
 
-    .cv-entry {
-      display: flex;
-      justify-content: space-between;
+    /* 3-column Competency Index */
+    .cv-skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px 24px;
+    }
+
+    .cv-skill-col-title {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .cv-skill-items {
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    /* Colophon Ledger for Education & Recognition */
+    .cv-ledger {
+      display: grid;
+      gap: 20px;
+    }
+
+    .cv-ledger-row {
+      display: grid;
+      grid-template-columns: 140px minmax(0, 1fr);
+      gap: 4px 24px;
       align-items: baseline;
-      gap: 16px;
-      margin-bottom: 18px;
     }
 
-    .cv-entry:last-child {
-      margin-bottom: 0;
-    }
-
-    .cv-detail {
+    .cv-ledger-title {
       font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
       font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .cv-ledger-sub {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 14px;
       line-height: 1.65;
       color: var(--muted);
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
     /* Philosophy */
@@ -590,9 +668,16 @@
         gap: 16px;
         flex-wrap: wrap;
       }
-      .cv-company-header,
-      .cv-role-header,
-      .cv-entry,
+      .cv-highlights,
+      .cv-skills-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .cv-row,
+      .cv-ledger-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
       .essay-item {
         flex-direction: column;
         gap: 4px;
@@ -613,6 +698,11 @@
       .container {
         max-width: 100%;
         padding: 0;
+      }
+      .cv-highlights,
+      .cv-row,
+      .cv-ledger-row {
+        break-inside: avoid;
       }
     }
   </style>
@@ -667,140 +757,191 @@
         <div class="cv-meta-bar">
           <span>Espoo, Finland</span>
           <span aria-hidden="true">·</span>
-          <span>Finnish &amp; EU Permanent Residence Holder</span>
+          <span>Finnish &amp; EU Permanent Residence</span>
           <span aria-hidden="true">·</span>
           <a class="inline-link" href="https://www.linkedin.com/in/sesha-manuguri" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <span aria-hidden="true">·</span>
           <a class="inline-link" href="https://scholar.google.com/scholar?q=Sesha+Manuguri" target="_blank" rel="noopener noreferrer">Google Scholar</a>
         </div>
-        <p>
+        <p class="cv-summary">
           Technical Lead and R&amp;D Engineer (PhD) with 7+ years of experience translating optical and photonic R&amp;D into scalable production across European and Asian manufacturing ecosystems. Focused on system architecture, technology roadmapping, and design-for-manufacturing.
         </p>
 
-        <div class="cv-group">
-          <div class="cv-group-title">Professional Experience</div>
+        <div class="cv-highlights">
+          <div>
+            <div class="cv-highlight-val">7+ years</div>
+            <div class="cv-highlight-label">Optical R&amp;D to scalable production</div>
+          </div>
+          <div>
+            <div class="cv-highlight-val">2 days → 20 min</div>
+            <div class="cv-highlight-label">Slanted 2D grating NIL breakthrough</div>
+          </div>
+          <div>
+            <div class="cv-highlight-val">2 patent filings</div>
+            <div class="cv-highlight-label">Waveguide lithography &amp; thin films</div>
+          </div>
+        </div>
 
-          <div class="cv-company">
-            <div class="cv-company-header">
-              <span class="cv-company-name">Dispelix</span>
-              <span class="cv-date">Espoo, Finland</span>
-            </div>
-
-            <div class="cv-role-block">
-              <div class="cv-role-header">
-                <span class="cv-role">Senior R&amp;D Engineer &amp; Technical Lead</span>
+        <div class="cv-group cv-group-first">
+          <div class="cv-group-title">Experience</div>
+          <div class="cv-timeline">
+            <article class="cv-row">
+              <div class="cv-rail">
                 <span class="cv-date">Apr 2026 – Present</span>
+                <span class="cv-org">Dispelix</span>
+                <span class="cv-loc">Espoo, Finland</span>
               </div>
-              <ul class="plain-list">
-                <li>Manage Heads-Up Display (HUD) product development for US and European enterprise customers, covering technology roadmaps, vendor selection, and coordination with European contract manufacturers.</li>
-                <li>Lead Process Design Kit (PDK) development to expand optical design scope and standardize manufacturing parameters for diffractive waveguides.</li>
-                <li>Translate customer optical design specifications into scalable production processes with manufacturing partners in China.</li>
-                <li>Coordinate technical execution between design teams in Finland and manufacturing partners in China to maintain process and quality alignment.</li>
-              </ul>
-            </div>
+              <div class="cv-body">
+                <div class="cv-role-title">Senior R&amp;D Engineer &amp; Technical Lead</div>
+                <ul class="cv-points">
+                  <li>Manage <strong>Heads-Up Display (HUD)</strong> product development for US and European enterprise customers, spanning technology roadmaps, vendor selection, and European contract manufacturing.</li>
+                  <li>Lead <strong>Process Design Kit (PDK)</strong> development to expand optical design scope and standardize manufacturing parameters for diffractive waveguides.</li>
+                  <li>Translate customer optical design specifications into scalable production processes with manufacturing partners in China, keeping engineering teams in Finland and fabs in China aligned on process and quality.</li>
+                </ul>
+              </div>
+            </article>
 
-            <div class="cv-role-block">
-              <div class="cv-role-header">
-                <span class="cv-role">Manufacturing Engineer – Manufacturing/Technical Lead</span>
+            <article class="cv-row">
+              <div class="cv-rail">
                 <span class="cv-date">Feb 2024 – Apr 2026</span>
+                <span class="cv-org">Dispelix</span>
+                <span class="cv-loc">Espoo, Finland</span>
               </div>
-              <ul class="plain-list">
-                <li>Led diffractive waveguide R&amp;D on high-refractive-index substrates for a US-based customer, delivering 3 POC prototypes in 10 months.</li>
-                <li>Developed nanoimprint processes for slanted 2D gratings, reducing fabrication time from 2 days to 20 minutes, increasing waveguide efficiency by 30%, and resulting in 1 patent filing.</li>
-                <li>Managed European manufacturing partners to deliver 150 plastic AR waveguides and developed a single-sided, low-bow optical hardcoat using 365 nm UV LED curing, securing follow-on commercial orders.</li>
-              </ul>
-            </div>
-          </div>
+              <div class="cv-body">
+                <div class="cv-role-title">Manufacturing Engineer · Technical Lead</div>
+                <ul class="cv-points">
+                  <li>Led diffractive waveguide R&amp;D on high-refractive-index substrates for a US customer, delivering <strong>3 POC prototypes in 10 months</strong>.</li>
+                  <li>Developed nanoimprint processes for slanted 2D gratings, cutting fabrication time from <strong>2 days to 20 minutes</strong>, raising waveguide efficiency by <strong>30%</strong>, and resulting in <strong>1 patent filing</strong>.</li>
+                  <li>Managed European manufacturing partners to deliver <strong>150 plastic AR waveguides</strong> and developed a single-sided, low-bow 365 nm UV LED optical hardcoat that secured follow-on commercial orders.</li>
+                </ul>
+              </div>
+            </article>
 
-          <div class="cv-company">
-            <div class="cv-company-header">
-              <span class="cv-company-name">Microsoft</span>
-              <span class="cv-date">Espoo, Finland</span>
-            </div>
-            <div class="cv-role-block">
-              <div class="cv-role-header">
-                <span class="cv-role">Materials Processing Engineer</span>
+            <article class="cv-row">
+              <div class="cv-rail">
                 <span class="cv-date">Sep 2022 – Aug 2023</span>
+                <span class="cv-org">Microsoft</span>
+                <span class="cv-loc">Espoo, Finland</span>
               </div>
-              <ul class="plain-list">
-                <li>Coordinated international supplier collaborations to qualify an alternative, production-grade nanoimprint working stamp material.</li>
-                <li>Executed R&amp;D builds and optical property characterization, coordinating between design and backend teams to validate performance and reduce build cycle times by 30%.</li>
-              </ul>
-            </div>
-          </div>
+              <div class="cv-body">
+                <div class="cv-role-title">Materials Processing Engineer</div>
+                <ul class="cv-points">
+                  <li>Coordinated international supplier collaborations to qualify an alternative, production-grade nanoimprint working stamp material.</li>
+                  <li>Executed R&amp;D builds and optical characterization across design and backend teams, validating performance while reducing <strong>build cycle times by 30%</strong>.</li>
+                </ul>
+              </div>
+            </article>
 
-          <div class="cv-company">
-            <div class="cv-company-header">
-              <span class="cv-company-name">Aalto University</span>
-              <span class="cv-date">Espoo, Finland</span>
-            </div>
-            <div class="cv-role-block">
-              <div class="cv-role-header">
-                <span class="cv-role">Postdoctoral Researcher</span>
-                <span class="cv-date">Dec 2019 – Aug 2022, Aug 2023 – Jan 2024</span>
+            <article class="cv-row">
+              <div class="cv-rail">
+                <span class="cv-date">Dec 2019 – Aug 2022<br />Aug 2023 – Jan 2024</span>
+                <span class="cv-org">Aalto University</span>
+                <span class="cv-loc">Espoo, Finland</span>
               </div>
-              <ul class="plain-list">
-                <li>Developed PVD/ALD optical metasurfaces and nanoparticle color filters, reducing visible-region reflection by 95%, submitting 1 invention disclosure, and publishing peer-reviewed research.</li>
-                <li>Supervised PhD and Master&#39;s students across photonics and process engineering projects.</li>
-              </ul>
-            </div>
+              <div class="cv-body">
+                <div class="cv-role-title">Postdoctoral Researcher</div>
+                <ul class="cv-points">
+                  <li>Developed PVD/ALD optical metasurfaces and nanoparticle color filters, cutting <strong>visible-region reflection by 95%</strong>, yielding an invention disclosure and peer-reviewed publications.</li>
+                  <li>Supervised PhD and Master&#39;s students across photonics and process engineering projects.</li>
+                </ul>
+              </div>
+            </article>
           </div>
         </div>
 
         <div class="cv-group">
           <div class="cv-group-title">Core Competencies</div>
-          <div class="cv-entry">
+          <div class="cv-skills-grid">
             <div>
-              <div class="cv-role">Technology Architecture &amp; Roadmapping</div>
-              <div class="cv-detail">Process Design Kit (PDK) Development, Technology Roadmapping, Design-for-Manufacturing (DFM), Optical System Architecture</div>
+              <div class="cv-skill-col-title">Architecture</div>
+              <ul class="cv-skill-items">
+                <li>Process Design Kits (PDK)</li>
+                <li>Technology Roadmapping</li>
+                <li>Design-for-Manufacturing</li>
+                <li>Optical System Architecture</li>
+              </ul>
             </div>
-          </div>
-          <div class="cv-entry">
             <div>
-              <div class="cv-role">Photonics &amp; Semiconductor Manufacturing</div>
-              <div class="cv-detail">Nanoimprint Lithography (NIL), Slanted 2D Gratings, Thin-Film Deposition (PVD, ALD), Etching, Diffractive Waveguides &amp; Metasurfaces, Metrology (AFM, SEM, Optical Characterization)</div>
+              <div class="cv-skill-col-title">Manufacturing</div>
+              <ul class="cv-skill-items">
+                <li>Nanoimprint Lithography (NIL)</li>
+                <li>Slanted 2D Gratings</li>
+                <li>Thin-Film Deposition (PVD, ALD)</li>
+                <li>Etching &amp; Diffractive Waveguides</li>
+                <li>Metrology (AFM, SEM, Optical)</li>
+              </ul>
             </div>
-          </div>
-          <div class="cv-entry">
             <div>
-              <div class="cv-role">Ecosystem &amp; Technical Leadership</div>
-              <div class="cv-detail">Cross-Border Fab Coordination (Europe &amp; China), International Supplier Management, Technical Procurement, Project Management (Google Certified), Academic Supervision</div>
+              <div class="cv-skill-col-title">Leadership</div>
+              <ul class="cv-skill-items">
+                <li>Europe &amp; China Fab Coordination</li>
+                <li>International Supplier Management</li>
+                <li>Technical Procurement</li>
+                <li>Project Management (Google)</li>
+                <li>Academic Supervision</li>
+              </ul>
             </div>
           </div>
         </div>
 
         <div class="cv-group">
           <div class="cv-group-title">Education &amp; Certifications</div>
-          <div class="cv-entry">
-            <div>
-              <div class="cv-role">Google Project Management Professional Certificate</div>
+          <div class="cv-ledger">
+            <div class="cv-ledger-row">
+              <span class="cv-date">2022</span>
+              <div>
+                <div class="cv-ledger-title">Google Project Management Professional Certificate</div>
+              </div>
             </div>
-            <span class="cv-date">2022</span>
-          </div>
-          <div class="cv-entry">
-            <div>
-              <div class="cv-role">PhD in Chemistry</div>
-              <div class="cv-detail">The University of Auckland</div>
+            <div class="cv-ledger-row">
+              <span class="cv-date">2020</span>
+              <div>
+                <div class="cv-ledger-title">PhD in Chemistry</div>
+                <div class="cv-ledger-sub">The University of Auckland, New Zealand</div>
+              </div>
             </div>
-            <span class="cv-date">2020</span>
-          </div>
-          <div class="cv-entry">
-            <div>
-              <div class="cv-role">MSc in Molecular Science and Engineering</div>
-              <div class="cv-detail">KTH Royal Institute of Technology</div>
+            <div class="cv-ledger-row">
+              <span class="cv-date">2014</span>
+              <div>
+                <div class="cv-ledger-title">MSc in Molecular Science and Engineering</div>
+                <div class="cv-ledger-sub">KTH Royal Institute of Technology, Sweden</div>
+              </div>
             </div>
-            <span class="cv-date">2014</span>
           </div>
         </div>
 
         <div class="cv-group">
-          <div class="cv-group-title">Patents &amp; Awards</div>
-          <ul class="plain-list">
-            <li><strong>Patents &amp; IP:</strong> Patent applications filed on light-controlled deterministic color generation with optical thin-film coatings (Aalto University) and high-index diffractive waveguide lithography (Dispelix).</li>
-            <li><strong>Seal of Excellence:</strong> Horizon 2020 Marie Skłodowska-Curie Action (2020).</li>
-            <li><strong>Australian Synchrotron Grant ($35,314 AUD):</strong> Co-authored and executed beam-time research (2019).</li>
-            <li><strong>Awards &amp; Fellowships:</strong> Doctoral Fellowships (University of Auckland &amp; MacDiarmid Institute, 2015–2019); Best Poster Awards at international symposiums in Lyon and Auckland (2017–2018).</li>
-          </ul>
+          <div class="cv-group-title">Patents &amp; Recognition</div>
+          <div class="cv-ledger">
+            <div class="cv-ledger-row">
+              <span class="cv-date">Patents &amp; IP</span>
+              <div>
+                <div class="cv-ledger-title">Optical Thin Films &amp; Waveguide Lithography</div>
+                <div class="cv-ledger-sub">Patent applications filed on light-controlled deterministic color generation with optical thin-film coatings (Aalto University) and high-index diffractive waveguide lithography (Dispelix).</div>
+              </div>
+            </div>
+            <div class="cv-ledger-row">
+              <span class="cv-date">2020</span>
+              <div>
+                <div class="cv-ledger-title">Horizon 2020 MSCA Seal of Excellence</div>
+                <div class="cv-ledger-sub">Marie Skłodowska-Curie Actions, European Commission</div>
+              </div>
+            </div>
+            <div class="cv-ledger-row">
+              <span class="cv-date">2019</span>
+              <div>
+                <div class="cv-ledger-title">Australian Synchrotron Grant ($35,314 AUD)</div>
+                <div class="cv-ledger-sub">Co-authored and executed synchrotron beam-time research</div>
+              </div>
+            </div>
+            <div class="cv-ledger-row">
+              <span class="cv-date">2015 – 2019</span>
+              <div>
+                <div class="cv-ledger-title">Doctoral Fellowships &amp; Symposium Awards</div>
+                <div class="cv-ledger-sub">University of Auckland &amp; MacDiarmid Institute Doctoral Fellowships; Best Poster Awards at international symposiums in Lyon and Auckland (2017–2018).</div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
