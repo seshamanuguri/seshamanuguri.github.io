@@ -53,7 +53,7 @@
     }
 
     .container {
-      max-width: 620px;
+      max-width: 680px;
       min-height: 100vh;
       margin: 0 auto;
       padding: 72px 24px 72px;
@@ -95,7 +95,7 @@
     nav {
       display: flex;
       align-items: baseline;
-      gap: 15px;
+      gap: 14px;
     }
 
     nav a {
@@ -193,6 +193,26 @@
 
     .home-view.hidden {
       display: none;
+    }
+
+    .home-portrait {
+      margin: 4px 0 32px;
+      border: 1px solid var(--rule);
+      overflow: hidden;
+      background-color: var(--bg);
+    }
+
+    .home-portrait img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      object-position: 50% 79%;
+      filter: grayscale(100%) contrast(1.06);
+    }
+
+    [data-theme="dark"] .home-portrait img {
+      filter: grayscale(100%) contrast(1.06) brightness(0.9);
     }
 
     .home-note {
@@ -739,6 +759,7 @@
       <a href="#" class="brand" id="brandLink">Sesha Manuguri</a>
       <div class="nav-right">
         <nav role="tablist" aria-label="Sections">
+          <a href="#story" role="tab" aria-selected="false" aria-controls="story" data-tab="story">Story</a>
           <a href="#cv" role="tab" aria-selected="false" aria-controls="cv" data-tab="cv">CV</a>
           <a href="#research" role="tab" aria-selected="false" aria-controls="research" data-tab="research">Research</a>
           <a href="#philosophy" role="tab" aria-selected="false" aria-controls="philosophy" data-tab="philosophy">Vision &amp; Philosophy</a>
@@ -753,23 +774,42 @@
       <!-- First Page -->
       <div class="home-view" id="homeView">
         <h1>Hello, I am Sesha Manuguri, PhD</h1>
+        <figure class="home-portrait">
+          <img src="/public/assets/aistudio/IMG_20191016_152152_faa1e225.jpg" alt="Sesha Manuguri overlooking a mountain valley" loading="eager" decoding="async" />
+        </figure>
         <p>
-          I am a second-generation kid born in 1990, growing up in post-colonial India with a bundle of aspirations. India achieved its true independence in 1991, with the economic reforms unleashed by P. V. Narasimha Rao. Those reforms put a strong wind beneath my wings, as they did for so many kids born in the nineties.
+          I am a chemist by accident, an optical engineer by trade, and a humanities enthusiast who somehow ended up spending his days negotiating with light at the nanometer scale.
         </p>
         <p>
-          My earliest inspiration was Sachin Tendulkar, who rose from a lower middle-class background to achieve genuinely world-class status. I had neither his talent nor his perseverance. What I did have was a voracious appetite for information, though I lacked first-principles depth in technical subjects and was naturally drawn toward the humanities. Destiny had a different plan. In 2008, an engineering admission at SASTRA University began my journey into chemistry. Discovering self-assembly through the work of George Whitesides pulled me into supramolecular chemistry, starting a path that carried me through Sweden and New Zealand, and now continues in Finland.
-        </p>
-        <p>
-          Today, I work at the intersection of thin films and nanofabrication to develop high-performance optical waveguide technologies for augmented reality, translating science from the lab into real products. Alongside this work, I write essays on science, industrial economics, and geopolitics. Through all of it, the worlds of sport, science, and philosophy continue to influence me, teaching me respect for the process, truth-seeking, and how to navigate uncertainty.
+          Today I live in Finland and work on optical waveguides for augmented reality, trying to turn fussy lab physics into things people can actually wear. My path here ran through India, Sweden, and New Zealand, which mostly proves I have a complicated relationship with warm weather. Outside the lab, I write essays on science, industrial economics, and geopolitics.
         </p>
         <p class="home-note">
-          Read my <button type="button" class="inline-btn" data-open-tab="cv">CV</button>,
-          explore my <button type="button" class="inline-btn" data-open-tab="research">research</button>,
-          see my <button type="button" class="inline-btn" data-open-tab="philosophy">vision and philosophy</button>,
-          browse forthcoming <button type="button" class="inline-btn" data-open-tab="writing">writing</button>,
-          or view <button type="button" class="inline-btn" data-open-tab="press">press and talks</button>.
+          If you want the longer version of how I got here, read <button type="button" class="inline-btn" data-open-tab="story">my story</button>.
+          Otherwise, browse my <button type="button" class="inline-btn" data-open-tab="cv">CV</button>,
+          <button type="button" class="inline-btn" data-open-tab="research">research</button>,
+          <button type="button" class="inline-btn" data-open-tab="philosophy">vision and philosophy</button>,
+          forthcoming <button type="button" class="inline-btn" data-open-tab="writing">writing</button>,
+          or <button type="button" class="inline-btn" data-open-tab="press">press and talks</button>.
         </p>
       </div>
+
+      <!-- My Story -->
+      <section id="story" class="tab-panel" role="tabpanel">
+        <div class="panel-topbar">
+          <button type="button" class="text-action" data-go-home>← Home</button>
+        </div>
+
+        <h2>My Story</h2>
+        <p>
+          I grew up in 1990s India, part of a generation raised in a post-colonial country and carrying a bundle of aspirations. India achieved its true independence in 1991 with the economic reforms unleashed by P. V. Narasimha Rao. Those reforms put a strong wind beneath my wings, as they did for so many kids born in the 1990s.
+        </p>
+        <p>
+          My earliest inspiration was Sachin Tendulkar, who rose from a lower-middle-class background to become genuinely world-class. I had neither his talent nor his perseverance. What I did have was a voracious appetite for information, though I lacked a first-principles understanding of technical subjects and was naturally drawn toward the humanities. Destiny had a different plan. In 2008, admission to an engineering program at SASTRA University began my journey into chemistry. Discovering self-assembly through the work of George Whitesides pulled me into supramolecular chemistry, starting a path that carried me through Sweden and New Zealand and now continues in Finland.
+        </p>
+        <p>
+          Today, I work at the intersection of thin films and nanofabrication to develop high-performance optical waveguide technologies for augmented reality, translating science from the lab into real products. Alongside this work, I write essays on science, industrial economics, and geopolitics. Through all of it, the worlds of sport, science, and philosophy continue to influence me, teaching me to respect the process, seek the truth, and navigate uncertainty.
+        </p>
+      </section>
 
       <!-- CV -->
       <section id="cv" class="tab-panel" role="tabpanel">
@@ -983,7 +1023,7 @@
           <a class="inline-link" href="https://www.researchgate.net/profile/Sesha-Manuguri" target="_blank" rel="noopener noreferrer">ResearchGate</a>
         </div>
         <p class="cv-summary">
-          My research sits at the meeting point of soft-matter chemistry, nanofabrication, and optics. Across polymer thin films, active plasmonic surfaces, and bio-nanocomposites, I study how nanoscale materials can move beyond fixed, static properties to respond purposefully to light, heat, and electric fields.
+          My research sits at the meeting point of soft-matter chemistry, nanofabrication, and optics. I work on dynamic optical systems whose functional properties can be modulated with light, heat, and electric fields. Much of this work centers on polymer thin films, plasmonic surfaces, and bio-nanocomposites.
         </p>
 
         <div class="cv-group">
