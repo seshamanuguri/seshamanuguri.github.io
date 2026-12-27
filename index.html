@@ -3,10 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sesha Manuguri, PhD</title>
-  <meta name="description" content="Sesha Manuguri, PhD — Materials Science, Thin Films, Nanofabrication, Optical Waveguides, Work Philosophy, and Writing." />
-  <meta property="og:title" content="Sesha Manuguri, PhD" />
-  <meta property="og:description" content="Sesha Manuguri, PhD — Materials Science, Thin Films, Nanofabrication, Optical Waveguides, Work Philosophy, and Writing." />
+  <title>Sesha Manuguri, PhD — Optical Waveguides &amp; Nanofabrication</title>
+  <meta name="description" content="Sesha Manuguri, PhD is an optical engineer and technical lead in Finland turning soft-matter physics and nanofabrication into manufacturable AR waveguides." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Sesha Manuguri, PhD" />
+  <meta property="og:title" content="Sesha Manuguri, PhD — Optical Waveguides &amp; Nanofabrication" />
+  <meta property="og:description" content="Sesha Manuguri, PhD is an optical engineer and technical lead in Finland turning soft-matter physics and nanofabrication into manufacturable AR waveguides." />
+  <meta property="og:image" content="/public/assets/aistudio/IMG_20191016_152152_faa1e225.jpg" />
+  <meta property="og:image:alt" content="Sesha Manuguri overlooking a mountain valley" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sesha Manuguri, PhD — Optical Waveguides &amp; Nanofabrication" />
+  <meta name="twitter:description" content="Sesha Manuguri, PhD is an optical engineer and technical lead in Finland turning soft-matter physics and nanofabrication into manufacturable AR waveguides." />
+  <meta name="twitter:image" content="/public/assets/aistudio/IMG_20191016_152152_faa1e225.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Sesha Manuguri",
+    "honorificSuffix": "PhD",
+    "jobTitle": "Senior R&D Engineer & Technical Lead",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Dispelix"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Espoo",
+      "addressCountry": "FI"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/sesha-manuguri",
+      "https://www.researchgate.net/profile/Sesha-Manuguri",
+      "https://scholar.google.com/scholar?hl=en&as_sdt=0%2C5&q=Sesha+Manuguri&oq=sesha"
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
@@ -70,7 +101,7 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 16px;
+      gap: 20px;
       padding-bottom: 22px;
       border-bottom: 1px solid var(--rule);
       margin-bottom: 64px;
@@ -86,16 +117,11 @@
       flex-shrink: 0;
     }
 
-    .nav-right {
-      display: flex;
-      align-items: baseline;
-      gap: 16px;
-    }
-
     nav {
       display: flex;
       align-items: baseline;
-      gap: 14px;
+      gap: 18px;
+      margin-left: auto;
     }
 
     nav a {
@@ -815,23 +841,37 @@
 
     @media (max-width: 640px) {
       .container {
-        padding: 40px 20px 56px;
+        padding: 28px 20px 56px;
       }
       header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 14px;
-        margin-bottom: 44px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: baseline;
+        row-gap: 14px;
+        column-gap: 12px;
+        padding-bottom: 16px;
+        margin-bottom: 40px;
       }
-      .nav-right {
-        width: 100%;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 12px;
+      .brand {
+        grid-column: 1;
+        grid-row: 1;
+      }
+      .theme-toggle {
+        grid-column: 2;
+        grid-row: 1;
       }
       nav {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        margin-left: 0;
         gap: 16px;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      nav::-webkit-scrollbar {
+        display: none;
       }
       .cv-highlights,
       .cv-skills-grid {
@@ -876,17 +916,14 @@
   <div class="container">
     <header>
       <a href="#" class="brand" id="brandLink">Sesha Manuguri</a>
-      <div class="nav-right">
-        <nav role="tablist" aria-label="Sections">
-          <a href="#research" role="tab" aria-selected="false" aria-controls="research" data-tab="research">Research</a>
-          <a href="#philosophy" role="tab" aria-selected="false" aria-controls="philosophy" data-tab="philosophy">Vision &amp; Philosophy</a>
-          <a href="#writing" role="tab" aria-selected="false" aria-controls="writing" data-tab="writing">Writing</a>
-          <a href="#story" role="tab" aria-selected="false" aria-controls="story" data-tab="story">Story</a>
-          <a href="#cv" role="tab" aria-selected="false" aria-controls="cv" data-tab="cv">CV</a>
-          <a href="#press" role="tab" aria-selected="false" aria-controls="press" data-tab="press">Press</a>
-        </nav>
-        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch between light and dark mode" aria-pressed="false">Dark</button>
-      </div>
+      <nav role="tablist" aria-label="Sections">
+        <a href="#research" role="tab" aria-selected="false" aria-controls="research" data-tab="research">Research</a>
+        <a href="#philosophy" role="tab" aria-selected="false" aria-controls="philosophy" data-tab="philosophy">Philosophy</a>
+        <a href="#story" role="tab" aria-selected="false" aria-controls="story" data-tab="story">My Story</a>
+        <a href="#cv" role="tab" aria-selected="false" aria-controls="cv" data-tab="cv">CV</a>
+        <a href="#press" role="tab" aria-selected="false" aria-controls="press" data-tab="press">Press</a>
+      </nav>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch between light and dark mode" aria-pressed="false">Dark</button>
     </header>
 
     <main>
@@ -897,15 +934,15 @@
           I am a chemist by accident, an optical engineer by trade, and a humanities enthusiast who somehow ended up spending his days negotiating with light at the nanometer scale.
         </p>
         <p>
-          Today I live in Finland and work on optical waveguides for augmented reality, trying to turn fussy lab physics into things people can actually wear. My path here ran through India, Sweden, and New Zealand, which mostly proves I have a complicated relationship with warm weather. Outside the lab, I write essays on science, industrial economics, and geopolitics.
+          Today I live in Finland and work as a Senior R&amp;D Engineer and Technical Lead at Dispelix, helping build the ultra-thin lenses (optical waveguides) that project digital images into augmented reality glasses. My work focuses on turning delicate lab physics into optical hardware that can be manufactured reliably at scale. My path here ran through India, Sweden, and New Zealand, which mostly proves I have a complicated relationship with warm weather.
         </p>
         <p class="home-note">
           Explore my <button type="button" class="inline-btn" data-open-tab="research">research</button>,
           <button type="button" class="inline-btn" data-open-tab="philosophy">vision and philosophy</button>,
-          and forthcoming <button type="button" class="inline-btn" data-open-tab="writing">writing</button>,
-          or read <button type="button" class="inline-btn" data-open-tab="story">my story</button>,
+          <button type="button" class="inline-btn" data-open-tab="story">story</button>,
           <button type="button" class="inline-btn" data-open-tab="cv">CV</button>,
           and <button type="button" class="inline-btn" data-open-tab="press">press and talks</button>.
+          For AR optics, collaborations, or speaking invitations, feel free to <button type="button" class="inline-btn" data-copy-email>write to me</button> or connect on <a class="inline-link" href="https://www.linkedin.com/in/sesha-manuguri" target="_blank" rel="noopener noreferrer">LinkedIn</a>.
         </p>
       </div>
 
@@ -926,7 +963,7 @@
           My earliest inspiration was Sachin Tendulkar, who rose from a lower-middle-class background to become genuinely world-class. I had neither his talent nor his perseverance. What I did have was a voracious appetite for information, though I lacked a first-principles understanding of technical subjects and was naturally drawn toward the humanities. Destiny had a different plan. In 2008, admission to an engineering program at SASTRA University began my journey into chemistry. Discovering self-assembly through the work of George Whitesides pulled me into supramolecular chemistry, starting a path that carried me through Sweden and New Zealand and now continues in Finland.
         </p>
         <p>
-          Today, I work at the intersection of thin films and nanofabrication to develop high-performance optical waveguide technologies for augmented reality, translating science from the lab into real products. Alongside this work, I write essays on science, industrial economics, and geopolitics. Through all of it, the worlds of sport, science, and philosophy continue to influence me, teaching me to respect the process, seek the truth, and navigate uncertainty.
+          Today, I work at the intersection of thin films and nanofabrication to develop high-performance optical waveguide technologies for augmented reality, translating science from the lab into real products. Outside the lab, I follow science, industrial economics, and geopolitics closely. Through all of it, the worlds of sport, science, and philosophy continue to influence me, teaching me to respect the process, seek the truth, and navigate uncertainty.
         </p>
       </section>
 
@@ -945,16 +982,16 @@
           <span aria-hidden="true">·</span>
           <a class="inline-link" href="https://www.linkedin.com/in/sesha-manuguri" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <span aria-hidden="true">·</span>
-          <a class="inline-link" href="https://scholar.google.com/scholar?q=Sesha+Manuguri" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+          <a class="inline-link" href="https://scholar.google.com/scholar?hl=en&amp;as_sdt=0%2C5&amp;q=Sesha+Manuguri&amp;oq=sesha" target="_blank" rel="noopener noreferrer">Google Scholar</a>
         </div>
         <p class="cv-summary">
-          Technical Lead and R&amp;D Engineer (PhD) with 7+ years of experience translating optical and photonic R&amp;D into scalable production across European and Asian manufacturing ecosystems. Focused on system architecture, technology roadmapping, and design-for-manufacturing.
+          Optical engineer and Technical Lead (PhD) with 7+ years across academic nanophotonics research and industrial AR waveguide manufacturing in Europe and Asia. Focused on system architecture, technology roadmapping, and design-for-manufacturing.
         </p>
 
         <div class="cv-highlights">
           <div>
             <div class="cv-highlight-val">7+ years</div>
-            <div class="cv-highlight-label">Optical R&amp;D to scalable production</div>
+            <div class="cv-highlight-label">Academic &amp; industrial optical R&amp;D</div>
           </div>
           <div>
             <div class="cv-highlight-val">2 days → 20 min</div>
@@ -1137,12 +1174,12 @@
 
         <h2>Research</h2>
         <div class="cv-meta-bar">
-          <a class="inline-link" href="https://scholar.google.com/scholar?q=Sesha+Manuguri" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+          <a class="inline-link" href="https://scholar.google.com/scholar?hl=en&amp;as_sdt=0%2C5&amp;q=Sesha+Manuguri&amp;oq=sesha" target="_blank" rel="noopener noreferrer">Google Scholar</a>
           <span aria-hidden="true">·</span>
           <a class="inline-link" href="https://www.researchgate.net/profile/Sesha-Manuguri" target="_blank" rel="noopener noreferrer">ResearchGate</a>
         </div>
         <p class="cv-summary">
-          My research sits at the meeting point of soft-matter chemistry, nanofabrication, and optics. I work on dynamic optical systems whose functional properties can be modulated with light, heat, and electric fields. Much of this work centers on polymer thin films, plasmonic surfaces, and bio-nanocomposites.
+          My research sits at the meeting point of soft-matter chemistry, nanofabrication, and optics. I work on dynamic optical systems whose functional properties can be modulated with light, heat, and electric fields. These systems are built from polymer thin films, plasmonic surfaces, and bio-nanocomposites. That foundation in nanoscale materials and patterning directly informs my industrial work on scalable optical waveguides for augmented reality.
         </p>
 
         <div class="cv-group">
@@ -1210,7 +1247,9 @@
                 <span class="cv-org">Adv. Funct. Mater.</span>
               </div>
               <div>
-                <div class="cv-ledger-title">Photo-Programmable Plasmonic Colors via Photomechanical Nanoparticle Embedding</div>
+                <div class="cv-ledger-title">
+                  <a class="inline-link" href="https://doi.org/10.1002/adfm.80182" target="_blank" rel="noopener noreferrer">Photo-Programmable Plasmonic Colors via Photomechanical Nanoparticle Embedding</a>
+                </div>
                 <div class="cv-ledger-sub">
                   Light-written, stable structural colors achieved by tuning sub-nanometer gaps between silver nanocubes and metal films.
                 </div>
@@ -1223,7 +1262,9 @@
                 <span class="cv-org">ACS Nano</span>
               </div>
               <div>
-                <div class="cv-ledger-title">Active Plasmonic Surfaces via Electrically Driven Actuation of DNA-Tethered Nanoparticles</div>
+                <div class="cv-ledger-title">
+                  <a class="inline-link" href="https://doi.org/10.1021/acsnano.6c04919" target="_blank" rel="noopener noreferrer">Active Plasmonic Surfaces via Electrically Driven Actuation of DNA-Tethered Nanoparticles</a>
+                </div>
                 <div class="cv-ledger-sub">
                   Dynamic, electrically controlled plasmonic surfaces built from DNA-tethered nanoparticle architectures.
                 </div>
@@ -1236,7 +1277,9 @@
                 <span class="cv-org">Bioconjugate Chem.</span>
               </div>
               <div>
-                <div class="cv-ledger-title">Advancing the Utility of DNA Origami Technique through Enhanced Stability of DNA-Origami-Based Assemblies</div>
+                <div class="cv-ledger-title">
+                  <a class="inline-link" href="https://doi.org/10.1021/acs.bioconjchem.2c00311" target="_blank" rel="noopener noreferrer">Advancing the Utility of DNA Origami Technique through Enhanced Stability of DNA-Origami-Based Assemblies</a>
+                </div>
                 <div class="cv-ledger-sub">
                   Approaches to improving structural stability in DNA-origami assemblies for functional materials and photonics.
                 </div>
@@ -1249,7 +1292,9 @@
                 <span class="cv-org">Adv. Funct. Mater.</span>
               </div>
               <div>
-                <div class="cv-ledger-title">DNA-Engineered Hydrogels with Light-Adaptive Plasmonic Responses</div>
+                <div class="cv-ledger-title">
+                  <a class="inline-link" href="https://doi.org/10.1002/adfm.202201249" target="_blank" rel="noopener noreferrer">DNA-Engineered Hydrogels with Light-Adaptive Plasmonic Responses</a>
+                </div>
                 <div class="cv-ledger-sub">
                   Reversible, light-driven structural color generation combining gold nanorods with DNA-programmed hydrogel matrices.
                 </div>
@@ -1262,7 +1307,9 @@
                 <span class="cv-org">Adv. Mater. Interfaces</span>
               </div>
               <div>
-                <div class="cv-ledger-title">Polymer Micelle Directed Magnetic Cargo Assemblies Towards Spin-wave Manipulation</div>
+                <div class="cv-ledger-title">
+                  <a class="inline-link" href="https://doi.org/10.1002/admi.202100455" target="_blank" rel="noopener noreferrer">Polymer Micelle Directed Magnetic Cargo Assemblies Towards Spin-wave Manipulation</a>
+                </div>
                 <div class="cv-ledger-sub">
                   Block copolymer micelle templates organizing paramagnetic polyoxometalate clusters at the nanoscale to modulate spin-waves in permalloy films.
                 </div>
@@ -1275,7 +1322,9 @@
                 <span class="cv-org">Nanoscale Advances</span>
               </div>
               <div>
-                <div class="cv-ledger-title">A Comparative Study of Tough Hydrogen Bonding Dissipating Hydrogels Made with Different Network Structures</div>
+                <div class="cv-ledger-title">
+                  <a class="inline-link" href="https://doi.org/10.1039/D1NA00103E" target="_blank" rel="noopener noreferrer">A Comparative Study of Tough Hydrogen Bonding Dissipating Hydrogels Made with Different Network Structures</a>
+                </div>
                 <div class="cv-ledger-sub">
                   Structure-property study of energy-dissipating hydrogel networks with tailored mechanical resilience.
                 </div>
@@ -1288,7 +1337,9 @@
                 <span class="cv-org">Nano Letters</span>
               </div>
               <div>
-                <div class="cv-ledger-title">Assembly of Protein Stacks with In Situ Synthesized Nanoparticle Cargo</div>
+                <div class="cv-ledger-title">
+                  <a class="inline-link" href="https://doi.org/10.1021/acs.nanolett.8b02055" target="_blank" rel="noopener noreferrer">Assembly of Protein Stacks with In Situ Synthesized Nanoparticle Cargo</a>
+                </div>
                 <div class="cv-ledger-sub">
                   Hybrid bionanocomposites combining self-assembled protein stacks with in situ synthesized nanoparticle architectures.
                 </div>
@@ -1300,7 +1351,7 @@
         <div class="cv-group">
           <p class="research-note">
             For the complete list of peer-reviewed articles, book chapters, and citation records, visit
-            <a class="inline-link" href="https://scholar.google.com/scholar?q=Sesha+Manuguri" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+            <a class="inline-link" href="https://scholar.google.com/scholar?hl=en&amp;as_sdt=0%2C5&amp;q=Sesha+Manuguri&amp;oq=sesha" target="_blank" rel="noopener noreferrer">Google Scholar</a>
             or
             <a class="inline-link" href="https://www.researchgate.net/profile/Sesha-Manuguri" target="_blank" rel="noopener noreferrer">ResearchGate</a>.
           </p>
@@ -1324,6 +1375,21 @@
             <article class="cv-ledger-row">
               <div class="cv-rail">
                 <span class="cv-date">Dec 2026</span>
+                <span class="cv-org">Aalto University</span>
+              </div>
+              <div>
+                <div class="cv-ledger-title">
+                  <a class="inline-link" href="https://www.aalto.fi/en/news/researchers-create-light-programmable-structural-colours" target="_blank" rel="noopener noreferrer">Researchers create light-programmable structural colours</a>
+                </div>
+                <div class="cv-ledger-sub">
+                  Aalto University feature on our joint Aalto and Tampere University work programming non-fading plasmonic colors with light via photomechanical nanoparticle embedding.
+                </div>
+              </div>
+            </article>
+
+            <article class="cv-ledger-row">
+              <div class="cv-rail">
+                <span class="cv-date">Dec 2026</span>
                 <span class="cv-org">Nanotechnology World</span>
               </div>
               <div>
@@ -1331,7 +1397,7 @@
                   <a class="inline-link" href="https://www.nanotechnologyworld.org/post/researchers-create-light-programmable-structural-colours" target="_blank" rel="noopener noreferrer">Researchers create light-programmable structural colours</a>
                 </div>
                 <div class="cv-ledger-sub">
-                  Coverage of Aalto and Tampere University research using silver nanocubes and photomechanical embedding to program stable structural colors with light.
+                  International science news coverage of the photomechanical silver nanocube color-programming study published in <em>Advanced Functional Materials</em>.
                 </div>
               </div>
             </article>
@@ -1418,7 +1484,7 @@
           <div class="cv-ledger">
             <article class="cv-ledger-row">
               <div class="cv-rail">
-                <span class="cv-date">Feb 2027</span>
+                <span class="cv-date">Feb 2027 · Upcoming</span>
                 <span class="cv-org">SPIE Photonics West</span>
               </div>
               <div>
@@ -1475,7 +1541,7 @@
         <div>
           <h3>Vision</h3>
           <p>
-            <em>“Clear away everyday friction, and leave room to explore the unexplored.”</em> Too much technology adds complexity and chaos instead. Since devices are here to stay, the way forward is to blend the physical and virtual seamlessly so our tools work quietly in the background and make life smoother.
+            <em>Clear away everyday friction, and leave room to explore the unexplored.</em> Too much technology adds complexity and chaos instead. Since devices are here to stay, the way forward is to blend the physical and virtual seamlessly so tools like wearable optics work quietly in the background and make life smoother.
           </p>
         </div>
 
@@ -1547,11 +1613,11 @@
 
     <footer>
       <div class="footer-links">
-        <button type="button" class="footer-action" id="copyEmailBtn">Copy Email</button>
+        <button type="button" class="footer-action" id="copyEmailBtn" data-copy-email>Copy Email</button>
         <a class="footer-action" href="https://www.linkedin.com/in/sesha-manuguri" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a class="footer-action" href="https://www.researchgate.net/profile/Sesha-Manuguri" target="_blank" rel="noopener noreferrer">ResearchGate</a>
       </div>
-      <div class="copyright">© 2027 Sesha Manuguri</div>
+      <div class="copyright">© 2026 Sesha Manuguri</div>
     </footer>
   </div>
 
@@ -1739,11 +1805,14 @@
     });
 
     // Copy email
-    const copyEmailBtn = document.getElementById('copyEmailBtn');
-    copyEmailBtn.addEventListener('click', () => {
-      navigator.clipboard.writeText('sharathmanuguri@gmail.com').then(() => {
-        copyEmailBtn.textContent = 'Copied!';
-        setTimeout(() => (copyEmailBtn.textContent = 'Copy Email'), 2000);
+    const copyEmailTriggers = document.querySelectorAll('[data-copy-email]');
+    copyEmailTriggers.forEach(btn => {
+      const originalText = btn.textContent;
+      btn.addEventListener('click', () => {
+        navigator.clipboard.writeText('sharathmanuguri@gmail.com').then(() => {
+          btn.textContent = originalText === 'Copy Email' ? 'Copied!' : 'email copied';
+          setTimeout(() => (btn.textContent = originalText), 2000);
+        });
       });
     });
 
