@@ -711,8 +711,89 @@
       margin-bottom: 22px;
     }
 
+    .essay-cite {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 10.5px;
+      line-height: 0;
+      vertical-align: super;
+      margin-left: 1px;
+    }
+
+    .essay-cite a {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 0 1px;
+      transition: color 0.2s ease;
+    }
+
+    .essay-cite a:hover {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .essay-refs {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .essay-refs-heading {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 11.5px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--subtle);
+      margin-bottom: 16px;
+    }
+
+    .essay-refs-list {
+      list-style: none;
+      counter-reset: essay-ref;
+      margin: 0;
+      padding: 0;
+    }
+
+    .essay-refs-list li {
+      counter-increment: essay-ref;
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 6px;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--muted);
+      padding: 4px 6px;
+      margin: 0 -6px 6px;
+      border-radius: 2px;
+      transition: background-color 0.4s ease;
+    }
+
+    .essay-refs-list li::before {
+      content: "[" counter(essay-ref) "]";
+      color: var(--subtle);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .essay-refs-list li.is-highlighted {
+      background-color: var(--hover-bg, rgba(128, 128, 128, 0.1));
+    }
+
+    .essay-refs-list a {
+      color: var(--text);
+      text-decoration: underline;
+      text-decoration-color: var(--rule);
+      text-underline-offset: 3px;
+      transition: text-decoration-color 0.2s ease;
+    }
+
+    .essay-refs-list a:hover {
+      text-decoration-color: var(--text);
+    }
+
     .essay-article-note {
-      margin-top: 36px;
+      margin-top: 28px;
       padding-top: 20px;
       border-top: 1px solid var(--rule);
       font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -969,7 +1050,6 @@
       <nav role="tablist" aria-label="Sections">
         <a href="#research" role="tab" aria-selected="false" aria-controls="research" data-tab="research">Research</a>
         <a href="#philosophy" role="tab" aria-selected="false" aria-controls="philosophy" data-tab="philosophy">Philosophy</a>
-        <a href="#writing" role="tab" aria-selected="false" aria-controls="writing" data-tab="writing">Writing</a>
         <a href="#story" role="tab" aria-selected="false" aria-controls="story" data-tab="story">My Story</a>
         <a href="#cv" role="tab" aria-selected="false" aria-controls="cv" data-tab="cv">CV</a>
         <a href="#press" role="tab" aria-selected="false" aria-controls="press" data-tab="press">Press</a>
@@ -990,7 +1070,6 @@
         <p class="home-note">
           Explore my <button type="button" class="inline-btn" data-open-tab="research">research</button>,
           <button type="button" class="inline-btn" data-open-tab="philosophy">vision and philosophy</button>,
-          <button type="button" class="inline-btn" data-open-tab="writing">writing</button>,
           <button type="button" class="inline-btn" data-open-tab="story">my story</button>,
           <button type="button" class="inline-btn" data-open-tab="cv">CV</button>,
           and <button type="button" class="inline-btn" data-open-tab="press">press and talks</button>.
@@ -1628,65 +1707,6 @@
         </div>
       </section>
 
-      <!-- Writing -->
-      <section id="writing" class="tab-panel" role="tabpanel">
-        <div class="panel-topbar">
-          <button type="button" class="text-action" data-go-home>← Home</button>
-        </div>
-
-        <h2>Writing</h2>
-        <p class="cv-summary">
-          Occasional essays on optics, deep-tech manufacturing, industrial economics, and geopolitics.
-        </p>
-
-        <article class="essay-article">
-          <div class="essay-article-meta">December 2026 · Industrial Economics &amp; Geopolitics · 4 min read</div>
-          <h3 class="essay-article-title">Finland Knows How to Build Photonics. India Could Help It Scale.</h3>
-
-          <p>
-            For a country of five and a half million people, Finland has built one of the most impressive photonics clusters in the world. Across Espoo, Tampere, Joensuu, and Oulu, more than 340 companies generate over €2.5 billion in annual revenue in lasers, optical sensing, photonic integrated circuits, and augmented reality optics.
-          </p>
-
-          <p>
-            What makes the Finnish scene stand out is not just the quality of the science, but how closely academia and industry work together. Research institutes like VTT, the national PREIN photonics flagship, and university groups sit tightly connected to commercial spin-outs. Engineers move comfortably between fundamental physics and cleanroom process development, and there is a genuine respect for quiet, long-term technical craft.
-          </p>
-
-          <h4>The scaling bottleneck</h4>
-          <p>
-            Getting a delicate optical device to work on a pilot line is hard. Scaling it into a global product is a completely different problem, and that is where Finnish photonics runs into structural limits.
-          </p>
-
-          <p>
-            More than half of Finland's photonics firms are small or mid-sized enterprises. They face three familiar European constraints: a tiny domestic market, a shortage of patient late-stage capital willing to back hardware, and a tight local pool of specialized engineers. When a promising optics company needs high-volume manufacturing or growth funding, it almost always has to look outside Finland. Historically, that search has pointed heavily toward a narrow set of Asian supply chains, creating uncomfortable exposure around intellectual property and geopolitical risk.
-          </p>
-
-          <h4>What the EU–India trade deal opens up</h4>
-          <p>
-            The EU–India Free Trade Agreement, formally signed in Brussels this December after nearly two decades of stop-start negotiations, creates a practical new corridor. Covering nearly two billion people and roughly a quarter of global GDP, the agreement lowers tariff and regulatory friction on machinery, specialty materials, and industrial engineering goods as it moves toward ratification.
-          </p>
-
-          <p>
-            For Finland and India specifically, the strengths line up cleanly. Finland brings deep photonic intellectual property, precision nanofabrication, and mature process engineering. India brings what Finland structurally lacks: engineering scale, a fast-growing domestic market, rising pools of private and institutional capital, and a major national push into electronics, semiconductors, and advanced manufacturing.
-          </p>
-
-          <h4>Why democracy matters for deep tech</h4>
-          <p>
-            In software, partnerships can be rewired in months. In photonics and hardware, transferring process recipes, optical designs, and custom tooling across borders takes years of commitment. You only build that kind of cross-border supply chain where there is long-term institutional trust.
-          </p>
-
-          <p>
-            India is not a frictionless environment. Cleanroom ecosystems, supplier depth, and bureaucratic speed still have real catching up to do, and Finnish founders who treat India as a quick outsourcing shortcut will be disappointed. Yet as the world's largest democracy with an independent judiciary and growing strategic alignment with Europe, India offers something increasingly scarce in global hardware: a credible, rule-of-law partner where intellectual property can be protected and joint ventures can be built for the long haul.
-          </p>
-
-          <p>
-            Having grown up in India and built my engineering career in Finland, I see two places that need what the other already has. A trade agreement alone will not build a fab or fund a scale-up. What it can do is make it far easier for Finnish photonics teams, Indian industrial investors, and engineers on both sides to sit at the same table. If Finland wants a path to global scale that fits European values and protects its hard-won IP, partnering with India is no longer an abstract geopolitical talking point. It is a practical next step.
-          </p>
-
-          <p class="essay-article-note">
-            Personal perspective based on my work across academic and industrial photonics. Views are my own.
-          </p>
-        </article>
-      </section>
     </main>
 
     <footer>
@@ -1899,6 +1919,18 @@
     if (printCvBtn) {
       printCvBtn.addEventListener('click', () => window.print());
     }
+
+    // Smooth-scroll inline essay citations without triggering tab hash routing
+    document.querySelectorAll('[data-scroll-ref]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = document.getElementById(link.dataset.scrollRef);
+        if (!target) return;
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        target.classList.add('is-highlighted');
+        setTimeout(() => target.classList.remove('is-highlighted'), 1600);
+      });
+    });
   </script>
 </body>
 </html>
