@@ -458,20 +458,49 @@
     }
 
     /* Research */
-    .research-desc {
+    .research-themes {
+      display: block;
+    }
+
+    .research-theme + .research-theme {
+      margin-top: 52px;
+      padding-top: 44px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .research-theme-kicker {
       font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-      font-size: 14.5px;
-      line-height: 1.72;
-      color: var(--muted);
-      margin-bottom: 0;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      color: var(--subtle);
+      margin-bottom: 8px;
+    }
+
+    .research-theme-title {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 19px;
+      font-weight: 400;
+      line-height: 1.4;
+      text-wrap: balance;
+      color: var(--text);
+      margin-bottom: 14px;
     }
 
     .research-question {
       font-family: 'Libre Baskerville', Georgia, serif;
-      font-size: 14px;
+      font-size: 15px;
       font-style: italic;
-      line-height: 1.65;
+      line-height: 1.72;
       color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .research-desc {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 15px;
+      line-height: 1.82;
+      color: var(--muted);
       margin-bottom: 0;
     }
 
@@ -481,6 +510,96 @@
       line-height: 1.65;
       color: var(--muted);
       margin-bottom: 0;
+    }
+
+    .research-figure {
+      margin: 30px 0 0;
+    }
+
+    .research-figure-btn {
+      display: block;
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: zoom-in;
+      text-align: left;
+      transition: opacity 180ms ease;
+    }
+
+    .research-figure-btn:hover {
+      opacity: 0.93;
+    }
+
+    .research-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: none;
+      mix-blend-mode: multiply;
+    }
+
+    [data-theme="dark"] .research-figure-btn {
+      background: #eeece8;
+      padding: 18px;
+      border-radius: 2px;
+    }
+
+    [data-theme="dark"] .research-figure img {
+      mix-blend-mode: normal;
+      filter: brightness(0.95) contrast(1.02);
+    }
+
+    .research-caption {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 12.5px;
+      line-height: 1.62;
+      color: var(--subtle);
+      margin-top: 14px;
+      max-width: 580px;
+    }
+
+    /* Figure Lightbox */
+    .lightbox {
+      background: #ffffff;
+      color: #222222;
+      max-width: 960px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 28px 32px 24px;
+    }
+
+    .lightbox-top {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 16px;
+    }
+
+    .lightbox-close {
+      background: none;
+      border: none;
+      padding: 0 0 1px;
+      border-bottom: 1px solid #222222;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 13px;
+      color: #222222;
+      cursor: pointer;
+    }
+
+    .lightbox img {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 0 auto;
+    }
+
+    .lightbox-caption {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #666666;
+      margin-top: 16px;
     }
 
     /* Philosophy */
@@ -1028,47 +1147,56 @@
 
         <div class="cv-group">
           <div class="cv-group-title">Current Research Themes</div>
-          <div class="cv-timeline">
-            <article class="cv-row">
-              <div class="cv-rail">
-                <span class="cv-date">Theme 01</span>
-                <span class="cv-org">Active Optics</span>
-              </div>
-              <div class="cv-body">
-                <div class="cv-role-title">Dynamic Tuning of Optical Systems</div>
-                <p class="research-desc">
-                  Most optical components have their performance locked in the moment they are fabricated. My work investigates how optical properties such as reflection, transmission, and structural color can be tuned actively after fabrication using light or electric fields. Through plasmonic metasurfaces, electrically actuated DNA-tethered nanoparticles, and photomechanical thin films, the goal is to turn passive nanostructures into adaptive optical elements for displays, waveguides, and sensing.
-                </p>
-              </div>
+          <div class="research-themes">
+            <article class="research-theme">
+              <div class="research-theme-kicker">01 <span aria-hidden="true">·</span> Active Optics</div>
+              <h3 class="research-theme-title">Dynamic Tuning of Optical Systems</h3>
+              <p class="research-desc">
+                Most optical components have their performance locked in the moment they are fabricated. My work investigates how optical properties such as reflection, transmission, and structural color can be tuned actively after fabrication using light or electric fields. Through plasmonic metasurfaces, electrically actuated DNA-tethered nanoparticles, and photomechanical thin films, the goal is to turn passive nanostructures into adaptive optical elements for displays, waveguides, and sensing.
+              </p>
+              <figure class="research-figure">
+                <button type="button" class="research-figure-btn" data-lightbox-src="/public/assets/research/afm_2026_figure4.jpg" data-lightbox-alt="Figure 4 showing photo-programmable color patterning via photomask and maskless laser writing, chameleon pattern erasure, and CIE 1931 chromaticity gamut across Au, Ag, and Al substrates" data-lightbox-caption="Photo-programmable color patterning via layered photomasks and maskless laser writing, sequential pattern erasure, and accessible CIE 1931 gamut across Au, Ag, and Al substrates (Figure 4, Adv. Funct. Mater., 2026, CC-BY)." aria-label="Enlarge Figure 4 from Advanced Functional Materials 2026">
+                  <img src="/public/assets/research/afm_2026_figure4.jpg" alt="Figure 4 showing photo-programmable color patterning via photomask and maskless laser writing, chameleon pattern erasure, and CIE 1931 chromaticity gamut across Au, Ag, and Al substrates" loading="lazy" decoding="async" />
+                </button>
+                <figcaption class="research-caption">
+                  Photo-programmable color patterning via layered photomasks and maskless laser writing, sequential pattern erasure, and accessible CIE 1931 gamut across Au, Ag, and Al substrates. Figure 4, <a class="inline-link" href="https://doi.org/10.1002/adfm.80182" target="_blank" rel="noopener noreferrer"><em>Adv. Funct. Mater.</em> (2026)</a>, CC-BY.
+                </figcaption>
+              </figure>
             </article>
 
-            <article class="cv-row">
-              <div class="cv-rail">
-                <span class="cv-date">Theme 02</span>
-                <span class="cv-org">Nanofabrication</span>
-              </div>
-              <div class="cv-body">
-                <div class="cv-role-title">Reconfigurable Structures in Top-Down Nanofabrication</div>
-                <p class="research-question">
-                  Can top-down nanofabrication methods be endowed with reconfigurable structures?
-                </p>
-                <p class="research-desc">
-                  Top-down methods such as nanoimprint lithography, etching, and thin-film deposition (PVD and ALD) deliver wafer-scale precision and repeatability, yet normally produce rigid, static architectures. Bottom-up self-assembly offers adaptability, but rarely scales cleanly to manufacturing. I explore how functional polymers, stimuli-responsive spacer layers, and tunable nanoscale gaps can be integrated directly into scalable top-down workflows so manufacturable optical devices gain post-fabrication reconfigurability.
-                </p>
-              </div>
+            <article class="research-theme">
+              <div class="research-theme-kicker">02 <span aria-hidden="true">·</span> Nanofabrication</div>
+              <h3 class="research-theme-title">Reconfigurable Structures in Top-Down Nanofabrication</h3>
+              <p class="research-question">
+                Can top-down nanofabrication methods be endowed with reconfigurable structures?
+              </p>
+              <p class="research-desc">
+                Top-down methods such as nanoimprint lithography, etching, and thin-film deposition (PVD and ALD) deliver wafer-scale precision and repeatability, yet normally produce rigid, static architectures. Bottom-up self-assembly offers adaptability, but rarely scales cleanly to manufacturing. I explore how functional polymers, block-copolymer micelle templates, stimuli-responsive spacer layers, and tunable nanoscale gaps can be integrated directly into scalable top-down workflows so manufacturable optical/magnetic devices gain post-fabrication reconfigurability.
+              </p>
+              <figure class="research-figure">
+                <button type="button" class="research-figure-btn" data-lightbox-src="/public/assets/research/admi_2021_figure2.jpg" data-lightbox-alt="Figure 2 showing AFM topography (A) and TEM micrograph (B) of quasi-hexagonally ordered PS-b-P2VP block copolymer micelles with 2-D FFT insets, scale bars 200 nm" data-lightbox-caption="AFM topography (A) and TEM image (B) of self-assembled PS-b-P2VP block copolymer micelle templates (with 2-D FFT insets; scale bars: 200 nm) used to direct nanoscale ordering for optical/magnetic devices (Figure 2, Adv. Mater. Interfaces, 2021)." aria-label="Enlarge Figure 2 from Advanced Materials Interfaces 2021">
+                  <img src="/public/assets/research/admi_2021_figure2.jpg" alt="Figure 2 showing AFM topography (A) and TEM micrograph (B) of quasi-hexagonally ordered PS-b-P2VP block copolymer micelles with 2-D FFT insets, scale bars 200 nm" loading="lazy" decoding="async" />
+                </button>
+                <figcaption class="research-caption">
+                  AFM topography (A) and TEM image (B) of self-assembled PS-<em>b</em>-P2VP block copolymer micelle templates (with 2-D FFT insets; scale bars: 200 nm) used to direct nanoscale ordering for optical/magnetic devices. Figure 2, <a class="inline-link" href="https://doi.org/10.1002/admi.202100455" target="_blank" rel="noopener noreferrer"><em>Adv. Mater. Interfaces</em> (2021)</a>.
+                </figcaption>
+              </figure>
             </article>
 
-            <article class="cv-row">
-              <div class="cv-rail">
-                <span class="cv-date">Theme 03</span>
-                <span class="cv-org">Hybrid Materials</span>
-              </div>
-              <div class="cv-body">
-                <div class="cv-role-title">Stimuli-Responsive Nanocomposite Materials</div>
-                <p class="research-desc">
-                  Pairing soft polymeric or biomolecular matrices with inorganic nanoparticles yields optical and mechanical behavior that neither material achieves alone. My work examines polymer-nanoparticle interfaces, DNA-engineered hydrogels, and protein-nanoparticle hybrids that respond predictably to light, heat, and electrical cues. A central focus is controlling nanoparticle spacing, orientation, and structural stability so responsive composites hold up in practical optical devices.
-                </p>
-              </div>
+            <article class="research-theme">
+              <div class="research-theme-kicker">03 <span aria-hidden="true">·</span> Hybrid Materials</div>
+              <h3 class="research-theme-title">Stimuli-Responsive Nanocomposite Materials</h3>
+              <p class="research-desc">
+                Pairing soft polymeric or biomolecular matrices with inorganic nanoparticles yields optical and mechanical behavior that neither material achieves alone. My work examines polymer-nanoparticle interfaces, DNA-engineered hydrogels, and protein-nanoparticle hybrids that respond predictably to light, heat, and electrical cues. A central focus is controlling nanoparticle spacing, orientation, and structural stability so responsive composites hold up in practical optical devices.
+              </p>
+              <figure class="research-figure">
+                <button type="button" class="research-figure-btn" data-lightbox-src="/public/assets/research/afm_2022_figure4.jpg" data-lightbox-alt="Figure 4 showing polarized absorption spectra (panels A–C) and polarized adaptive color responses (panels D–F) of DNA3-AuNR crosslinked hydrogels before irradiation, at 50 and 70 degrees Celsius, and after recovery" data-lightbox-caption="Polarized absorption spectra and adaptive color responses of DNA-crosslinked gold nanorod hydrogels across initial, stretched, photothermally heated (50 and 70 °C), and recovered states (Figure 4, Adv. Funct. Mater., 2022, CC-BY)." aria-label="Enlarge Figure 4 from Advanced Functional Materials 2022">
+                  <img src="/public/assets/research/afm_2022_figure4.jpg" alt="Figure 4 showing polarized absorption spectra (panels A–C) and polarized adaptive color responses (panels D–F) of DNA3-AuNR crosslinked hydrogels before irradiation, at 50 and 70 degrees Celsius, and after recovery" loading="lazy" decoding="async" />
+                </button>
+                <figcaption class="research-caption">
+                  Polarized absorption spectra and adaptive color responses of DNA-crosslinked gold nanorod hydrogels across initial, stretched, photothermally heated (50 and 70 °C), and recovered states. Figure 4, <a class="inline-link" href="https://doi.org/10.1002/adfm.202201249" target="_blank" rel="noopener noreferrer"><em>Adv. Funct. Mater.</em> (2022)</a>, CC-BY.
+                </figcaption>
+              </figure>
             </article>
           </div>
         </div>
@@ -1104,6 +1232,19 @@
 
             <article class="cv-ledger-row">
               <div class="cv-rail">
+                <span class="cv-date">2023</span>
+                <span class="cv-org">Bioconjugate Chem.</span>
+              </div>
+              <div>
+                <div class="cv-ledger-title">Advancing the Utility of DNA Origami Technique through Enhanced Stability of DNA-Origami-Based Assemblies</div>
+                <div class="cv-ledger-sub">
+                  Approaches to improving structural stability in DNA-origami assemblies for functional materials and photonics.
+                </div>
+              </div>
+            </article>
+
+            <article class="cv-ledger-row">
+              <div class="cv-rail">
                 <span class="cv-date">2022</span>
                 <span class="cv-org">Adv. Funct. Mater.</span>
               </div>
@@ -1117,13 +1258,13 @@
 
             <article class="cv-ledger-row">
               <div class="cv-rail">
-                <span class="cv-date">2022</span>
-                <span class="cv-org">Bioconjugate Chem.</span>
+                <span class="cv-date">2021</span>
+                <span class="cv-org">Adv. Mater. Interfaces</span>
               </div>
               <div>
-                <div class="cv-ledger-title">Advancing the Utility of DNA Origami Technique through Enhanced Stability of DNA-Origami-Based Assemblies</div>
+                <div class="cv-ledger-title">Polymer Micelle Directed Magnetic Cargo Assemblies Towards Spin-wave Manipulation</div>
                 <div class="cv-ledger-sub">
-                  Approaches to improving structural stability in DNA-origami assemblies for functional materials and photonics.
+                  Block copolymer micelle templates organizing paramagnetic polyoxometalate clusters at the nanoscale to modulate spin-waves in permalloy films.
                 </div>
               </div>
             </article>
@@ -1424,6 +1565,17 @@
     </div>
   </div>
 
+  <!-- Figure Lightbox -->
+  <div class="modal-backdrop" id="figureLightbox" role="dialog" aria-modal="true" aria-label="Enlarged research figure">
+    <div class="lightbox">
+      <div class="lightbox-top">
+        <button type="button" class="lightbox-close" id="lightboxClose">Close</button>
+      </div>
+      <img id="lightboxImg" src="" alt="" />
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
   <script>
     // Light / Dark mode toggle
     const themeToggle = document.getElementById('themeToggle');
@@ -1557,9 +1709,32 @@
     modal.addEventListener('click', (e) => {
       if (e.target === modal) modal.classList.remove('open');
     });
+
+    // Figure lightbox
+    const figureLightbox = document.getElementById('figureLightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const lightboxClose = document.getElementById('lightboxClose');
+    const figureTriggers = document.querySelectorAll('.research-figure-btn');
+
+    figureTriggers.forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        lightboxImg.src = trigger.dataset.lightboxSrc;
+        lightboxImg.alt = trigger.dataset.lightboxAlt;
+        lightboxCaption.textContent = trigger.dataset.lightboxCaption;
+        figureLightbox.classList.add('open');
+      });
+    });
+
+    lightboxClose.addEventListener('click', () => figureLightbox.classList.remove('open'));
+    figureLightbox.addEventListener('click', (e) => {
+      if (e.target === figureLightbox) figureLightbox.classList.remove('open');
+    });
+
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal.classList.contains('open')) {
-        modal.classList.remove('open');
+      if (e.key === 'Escape') {
+        if (modal.classList.contains('open')) modal.classList.remove('open');
+        if (figureLightbox.classList.contains('open')) figureLightbox.classList.remove('open');
       }
     });
 
