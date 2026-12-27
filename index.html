@@ -9,12 +9,12 @@
   <meta property="og:site_name" content="Sesha Manuguri, PhD" />
   <meta property="og:title" content="Sesha Manuguri, PhD — Optical Waveguides &amp; Nanofabrication" />
   <meta property="og:description" content="Sesha Manuguri, PhD is an optical engineer and technical lead in Finland turning soft-matter physics and nanofabrication into manufacturable AR waveguides." />
-  <meta property="og:image" content="/public/assets/aistudio/IMG_20191016_152152_faa1e225.jpg" />
-  <meta property="og:image:alt" content="Sesha Manuguri overlooking a mountain valley" />
+  <meta property="og:image" content="/public/assets/portraits/sesha-portrait-home.jpg" />
+  <meta property="og:image:alt" content="Portrait of Sesha Manuguri, PhD" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Sesha Manuguri, PhD — Optical Waveguides &amp; Nanofabrication" />
   <meta name="twitter:description" content="Sesha Manuguri, PhD is an optical engineer and technical lead in Finland turning soft-matter physics and nanofabrication into manufacturable AR waveguides." />
-  <meta name="twitter:image" content="/public/assets/aistudio/IMG_20191016_152152_faa1e225.jpg" />
+  <meta name="twitter:image" content="/public/assets/portraits/sesha-portrait-home.jpg" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -221,6 +221,61 @@
       display: none;
     }
 
+    .home-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 172px;
+      gap: 32px;
+      align-items: start;
+      margin-bottom: 24px;
+    }
+
+    .home-hero-copy h1 {
+      margin-bottom: 22px;
+    }
+
+    .home-hero-copy p {
+      margin-bottom: 0;
+    }
+
+    .protected-photo {
+      position: relative;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    .protected-photo img {
+      -webkit-user-drag: none;
+      pointer-events: none;
+    }
+
+    .protected-photo::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    .home-headshot {
+      margin: 4px 0 0;
+      width: 172px;
+      overflow: hidden;
+      background-color: var(--bg);
+    }
+
+    .home-headshot img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: center;
+      filter: contrast(1.02);
+    }
+
+    [data-theme="dark"] .home-headshot img {
+      filter: contrast(1.02) brightness(0.92);
+    }
+
     .home-portrait {
       margin: 4px 0 32px;
       border: 1px solid var(--rule);
@@ -233,7 +288,7 @@
       width: 100%;
       aspect-ratio: 16 / 9;
       object-fit: cover;
-      object-position: 50% 79%;
+      object-position: center;
       filter: grayscale(100%) contrast(1.06);
     }
 
@@ -1004,6 +1059,15 @@
       nav::-webkit-scrollbar {
         display: none;
       }
+      .home-hero {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .home-headshot {
+        order: -1;
+        width: 148px;
+        margin-top: 0;
+      }
       .cv-highlights,
       .cv-skills-grid {
         grid-template-columns: 1fr;
@@ -1060,10 +1124,17 @@
     <main>
       <!-- First Page -->
       <div class="home-view" id="homeView">
-        <h1>Hello, I am Sesha Manuguri, PhD</h1>
-        <p>
-          I am a chemist by accident, an optical engineer by trade, and a humanities enthusiast who somehow ended up spending his days negotiating with light at the nanometer scale.
-        </p>
+        <div class="home-hero">
+          <div class="home-hero-copy">
+            <h1>Hello, I am Sesha Manuguri, PhD</h1>
+            <p>
+              I am a chemist by accident, an optical engineer by trade, and a humanities enthusiast who somehow ended up spending his days negotiating with light at the nanometer scale.
+            </p>
+          </div>
+          <figure class="home-headshot protected-photo">
+            <img src="/public/assets/portraits/sesha-portrait-home.jpg" alt="Portrait of Sesha Manuguri, PhD" draggable="false" decoding="async" />
+          </figure>
+        </div>
         <p>
           Today I live in Finland and work as a Senior R&amp;D Engineer and Technical Lead at Dispelix, helping build the ultra-thin lenses (optical waveguides) that project digital images into augmented reality glasses. My work focuses on turning delicate lab physics into optical hardware that can be manufactured reliably at scale. My path here ran through India, Sweden, and New Zealand, which mostly proves I have a complicated relationship with warm weather.
         </p>
@@ -1084,8 +1155,8 @@
         </div>
 
         <h2>My Story</h2>
-        <figure class="home-portrait">
-          <img src="/public/assets/aistudio/IMG_20191016_152152_faa1e225.jpg" alt="Sesha Manuguri overlooking a mountain valley" loading="lazy" decoding="async" />
+        <figure class="home-portrait protected-photo">
+          <img src="/public/assets/portraits/sesha-story-valley.jpg" alt="Sesha Manuguri overlooking a mountain valley" draggable="false" loading="lazy" decoding="async" />
         </figure>
         <p>
           I grew up in 1990s India, part of a generation raised in a post-colonial country and carrying a bundle of aspirations. India achieved its true independence in 1991 with the economic reforms unleashed by P. V. Narasimha Rao. Those reforms put a strong wind beneath my wings, as they did for so many kids born in the 1990s.
@@ -1930,6 +2001,12 @@
         target.classList.add('is-highlighted');
         setTimeout(() => target.classList.remove('is-highlighted'), 1600);
       });
+    });
+
+    // Deter casual image copying / dragging on personal portraits
+    document.querySelectorAll('.protected-photo').forEach(el => {
+      el.addEventListener('contextmenu', (e) => e.preventDefault());
+      el.addEventListener('dragstart', (e) => e.preventDefault());
     });
   </script>
 </body>

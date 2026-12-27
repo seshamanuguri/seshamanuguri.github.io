@@ -14,6 +14,8 @@ const BLOCKED_PATHS = new Set([
   '/package.json',
   '/package-lock.json',
   '/metadata.json',
+  '/public/assets/aistudio/tmp_2f25327e-284b-4101-8039-1ef8d30769a8_e23b0628.jpeg',
+  '/public/assets/aistudio/IMG_20191016_152152_faa1e225.jpg',
 ]);
 
 app.use((req, res, next) => {
@@ -24,6 +26,9 @@ app.use((req, res, next) => {
     req.path.startsWith('/.')
   ) {
     return res.status(404).end();
+  }
+  if (req.path.startsWith('/public/assets/portraits/')) {
+    res.setHeader('X-Robots-Tag', 'noimageindex, noarchive');
   }
   next();
 });
