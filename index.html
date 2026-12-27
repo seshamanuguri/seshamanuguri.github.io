@@ -437,6 +437,32 @@
       margin-top: 2px;
     }
 
+    /* Research */
+    .research-desc {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.72;
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    .research-question {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 14px;
+      font-style: italic;
+      line-height: 1.65;
+      color: var(--text);
+      margin-bottom: 0;
+    }
+
+    .research-note {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
     /* Philosophy */
     .verse-block {
       margin: 28px 0 36px;
@@ -728,16 +754,13 @@
       <div class="home-view" id="homeView">
         <h1>Hello, I am Sesha Manuguri, PhD</h1>
         <p>
-          I am a second-generation kid born in 1990, growing up in post-colonial India with a bundle of aspirations. In my honest opinion, India achieved its true independence in 1991. The first wave of economic reforms unleashed by P. V. Narasimha Rao’s minority government put a strong wind beneath my wings, as it did for so many kids born in the nineties.
+          I am a second-generation kid born in 1990, growing up in post-colonial India with a bundle of aspirations. India achieved its true independence in 1991, with the economic reforms unleashed by P. V. Narasimha Rao. Those reforms put a strong wind beneath my wings, as they did for so many kids born in the nineties.
         </p>
         <p>
           My earliest inspiration was Sachin Tendulkar, who rose from a lower middle-class background to achieve genuinely world-class status. I had neither his talent nor his perseverance. What I did have was a voracious appetite for information, though I lacked first-principles depth in technical subjects and was naturally drawn toward the humanities. Destiny had a different plan. In 2008, an engineering admission at SASTRA University began my journey into chemistry. Discovering self-assembly through the work of George Whitesides pulled me into supramolecular chemistry, starting a path that carried me through Sweden and New Zealand, and now continues in Finland.
         </p>
         <p>
-          Today, I work at the intersection of thin films and nanofabrication to develop high-performance optical waveguide technologies for augmented reality, translating science from the lab into real products. Alongside this work, I write essays on science, industrial economics, and geopolitics.
-        </p>
-        <p>
-          The worlds of sport, science, and philosophy have been an enduring influence on me, teaching me respect for the process, truth-seeking, and how to navigate uncertainty.
+          Today, I work at the intersection of thin films and nanofabrication to develop high-performance optical waveguide technologies for augmented reality, translating science from the lab into real products. Alongside this work, I write essays on science, industrial economics, and geopolitics. Through all of it, the worlds of sport, science, and philosophy continue to influence me, teaching me respect for the process, truth-seeking, and how to navigate uncertainty.
         </p>
         <p class="home-note">
           Read my <button type="button" class="inline-btn" data-open-tab="cv">CV</button>,
@@ -954,15 +977,153 @@
         </div>
 
         <h2>Research</h2>
-        <p>
-          My academic background spans polymer chemistry, block copolymer thin films, active plasmonic materials, bio-nanocomposites, and nanoscale characterization (AFM, electron microscopy, spectroscopy).
-        </p>
-        <p>
-          You can view the full list of peer-reviewed publications on
+        <div class="cv-meta-bar">
+          <a class="inline-link" href="https://scholar.google.com/scholar?q=Sesha+Manuguri" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+          <span aria-hidden="true">·</span>
           <a class="inline-link" href="https://www.researchgate.net/profile/Sesha-Manuguri" target="_blank" rel="noopener noreferrer">ResearchGate</a>
-          or
-          <a class="inline-link" href="https://scholar.google.com/scholar?q=Sesha+Manuguri" target="_blank" rel="noopener noreferrer">Google Scholar</a>.
+        </div>
+        <p class="cv-summary">
+          My research sits at the meeting point of soft-matter chemistry, nanofabrication, and optics. Across polymer thin films, active plasmonic surfaces, and bio-nanocomposites, I study how nanoscale materials can move beyond fixed, static properties to respond purposefully to light, heat, and electric fields.
         </p>
+
+        <div class="cv-group">
+          <div class="cv-group-title">Current Research Themes</div>
+          <div class="cv-timeline">
+            <article class="cv-row">
+              <div class="cv-rail">
+                <span class="cv-date">Theme 01</span>
+                <span class="cv-org">Active Optics</span>
+              </div>
+              <div class="cv-body">
+                <div class="cv-role-title">Dynamic Tuning of Optical Systems</div>
+                <p class="research-desc">
+                  Most optical components have their performance locked in the moment they are fabricated. My work investigates how optical properties such as reflection, transmission, and structural color can be tuned actively after fabrication using light or electric fields. Through plasmonic metasurfaces, electrically actuated DNA-tethered nanoparticles, and photomechanical thin films, the goal is to turn passive nanostructures into adaptive optical elements for displays, waveguides, and sensing.
+                </p>
+              </div>
+            </article>
+
+            <article class="cv-row">
+              <div class="cv-rail">
+                <span class="cv-date">Theme 02</span>
+                <span class="cv-org">Nanofabrication</span>
+              </div>
+              <div class="cv-body">
+                <div class="cv-role-title">Reconfigurable Structures in Top-Down Nanofabrication</div>
+                <p class="research-question">
+                  Can top-down nanofabrication methods be endowed with reconfigurable structures?
+                </p>
+                <p class="research-desc">
+                  Top-down methods such as nanoimprint lithography, etching, and thin-film deposition (PVD and ALD) deliver wafer-scale precision and repeatability, yet normally produce rigid, static architectures. Bottom-up self-assembly offers adaptability, but rarely scales cleanly to manufacturing. I explore how functional polymers, stimuli-responsive spacer layers, and tunable nanoscale gaps can be integrated directly into scalable top-down workflows so manufacturable optical devices gain post-fabrication reconfigurability.
+                </p>
+              </div>
+            </article>
+
+            <article class="cv-row">
+              <div class="cv-rail">
+                <span class="cv-date">Theme 03</span>
+                <span class="cv-org">Hybrid Materials</span>
+              </div>
+              <div class="cv-body">
+                <div class="cv-role-title">Stimuli-Responsive Nanocomposite Materials</div>
+                <p class="research-desc">
+                  Pairing soft polymeric or biomolecular matrices with inorganic nanoparticles yields optical and mechanical behavior that neither material achieves alone. My work examines polymer-nanoparticle interfaces, DNA-engineered hydrogels, and protein-nanoparticle hybrids that respond predictably to light, heat, and electrical cues. A central focus is controlling nanoparticle spacing, orientation, and structural stability so responsive composites hold up in practical optical devices.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="cv-group">
+          <div class="cv-group-title">Selected Publications</div>
+          <div class="cv-ledger">
+            <article class="cv-ledger-row">
+              <div class="cv-rail">
+                <span class="cv-date">2026</span>
+                <span class="cv-org">Adv. Funct. Mater.</span>
+              </div>
+              <div>
+                <div class="cv-ledger-title">Photo-Programmable Plasmonic Colors via Photomechanical Nanoparticle Embedding</div>
+                <div class="cv-ledger-sub">
+                  Light-written, stable structural colors achieved by tuning sub-nanometer gaps between silver nanocubes and metal films.
+                </div>
+              </div>
+            </article>
+
+            <article class="cv-ledger-row">
+              <div class="cv-rail">
+                <span class="cv-date">2026</span>
+                <span class="cv-org">ACS Nano</span>
+              </div>
+              <div>
+                <div class="cv-ledger-title">Active Plasmonic Surfaces via Electrically Driven Actuation of DNA-Tethered Nanoparticles</div>
+                <div class="cv-ledger-sub">
+                  Dynamic, electrically controlled plasmonic surfaces built from DNA-tethered nanoparticle architectures.
+                </div>
+              </div>
+            </article>
+
+            <article class="cv-ledger-row">
+              <div class="cv-rail">
+                <span class="cv-date">2022</span>
+                <span class="cv-org">Adv. Funct. Mater.</span>
+              </div>
+              <div>
+                <div class="cv-ledger-title">DNA-Engineered Hydrogels with Light-Adaptive Plasmonic Responses</div>
+                <div class="cv-ledger-sub">
+                  Reversible, light-driven structural color generation combining gold nanorods with DNA-programmed hydrogel matrices.
+                </div>
+              </div>
+            </article>
+
+            <article class="cv-ledger-row">
+              <div class="cv-rail">
+                <span class="cv-date">2022</span>
+                <span class="cv-org">Bioconjugate Chem.</span>
+              </div>
+              <div>
+                <div class="cv-ledger-title">Advancing the Utility of DNA Origami Technique through Enhanced Stability of DNA-Origami-Based Assemblies</div>
+                <div class="cv-ledger-sub">
+                  Approaches to improving structural stability in DNA-origami assemblies for functional materials and photonics.
+                </div>
+              </div>
+            </article>
+
+            <article class="cv-ledger-row">
+              <div class="cv-rail">
+                <span class="cv-date">2021</span>
+                <span class="cv-org">Nanoscale Advances</span>
+              </div>
+              <div>
+                <div class="cv-ledger-title">A Comparative Study of Tough Hydrogen Bonding Dissipating Hydrogels Made with Different Network Structures</div>
+                <div class="cv-ledger-sub">
+                  Structure-property study of energy-dissipating hydrogel networks with tailored mechanical resilience.
+                </div>
+              </div>
+            </article>
+
+            <article class="cv-ledger-row">
+              <div class="cv-rail">
+                <span class="cv-date">2018</span>
+                <span class="cv-org">Nano Letters</span>
+              </div>
+              <div>
+                <div class="cv-ledger-title">Assembly of Protein Stacks with In Situ Synthesized Nanoparticle Cargo</div>
+                <div class="cv-ledger-sub">
+                  Hybrid bionanocomposites combining self-assembled protein stacks with in situ synthesized nanoparticle architectures.
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="cv-group">
+          <p class="research-note">
+            For the complete list of peer-reviewed articles, book chapters, and citation records, visit
+            <a class="inline-link" href="https://scholar.google.com/scholar?q=Sesha+Manuguri" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+            or
+            <a class="inline-link" href="https://www.researchgate.net/profile/Sesha-Manuguri" target="_blank" rel="noopener noreferrer">ResearchGate</a>.
+          </p>
+        </div>
       </section>
 
       <!-- Press & Talks -->
