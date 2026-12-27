@@ -671,6 +671,56 @@
     }
 
     /* Writing */
+    .essay-article {
+      margin-top: 32px;
+      padding-top: 32px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .essay-article-meta {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 12.5px;
+      color: var(--subtle);
+      letter-spacing: 0.02em;
+      margin-bottom: 12px;
+    }
+
+    .essay-article-title {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 21px;
+      font-weight: 400;
+      line-height: 1.4;
+      text-wrap: balance;
+      color: var(--text);
+      margin-bottom: 24px;
+    }
+
+    .essay-article h4 {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--text);
+      margin: 32px 0 12px;
+    }
+
+    .essay-article p {
+      font-size: 16px;
+      line-height: 1.85;
+      color: var(--text);
+      margin-bottom: 22px;
+    }
+
+    .essay-article-note {
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule);
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--subtle);
+    }
+
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
@@ -919,6 +969,7 @@
       <nav role="tablist" aria-label="Sections">
         <a href="#research" role="tab" aria-selected="false" aria-controls="research" data-tab="research">Research</a>
         <a href="#philosophy" role="tab" aria-selected="false" aria-controls="philosophy" data-tab="philosophy">Philosophy</a>
+        <a href="#writing" role="tab" aria-selected="false" aria-controls="writing" data-tab="writing">Writing</a>
         <a href="#story" role="tab" aria-selected="false" aria-controls="story" data-tab="story">My Story</a>
         <a href="#cv" role="tab" aria-selected="false" aria-controls="cv" data-tab="cv">CV</a>
         <a href="#press" role="tab" aria-selected="false" aria-controls="press" data-tab="press">Press</a>
@@ -939,7 +990,8 @@
         <p class="home-note">
           Explore my <button type="button" class="inline-btn" data-open-tab="research">research</button>,
           <button type="button" class="inline-btn" data-open-tab="philosophy">vision and philosophy</button>,
-          <button type="button" class="inline-btn" data-open-tab="story">story</button>,
+          <button type="button" class="inline-btn" data-open-tab="writing">writing</button>,
+          <button type="button" class="inline-btn" data-open-tab="story">my story</button>,
           <button type="button" class="inline-btn" data-open-tab="cv">CV</button>,
           and <button type="button" class="inline-btn" data-open-tab="press">press and talks</button>.
           For AR optics, collaborations, or speaking invitations, feel free to <button type="button" class="inline-btn" data-copy-email>write to me</button> or connect on <a class="inline-link" href="https://www.linkedin.com/in/sesha-manuguri" target="_blank" rel="noopener noreferrer">LinkedIn</a>.
@@ -1583,31 +1635,57 @@
         </div>
 
         <h2>Writing</h2>
-        <p>
-          Essays and notes on science, industrial economics, and geopolitics. Forthcoming pieces are listed below.
+        <p class="cv-summary">
+          Occasional essays on optics, deep-tech manufacturing, industrial economics, and geopolitics.
         </p>
 
-        <div class="filter-bar" role="tablist" aria-label="Filter essays by topic">
-          <button type="button" class="filter-btn active" data-filter="all">All</button>
-          <button type="button" class="filter-btn" data-filter="science">Science</button>
-          <button type="button" class="filter-btn" data-filter="economics">Economics</button>
-          <button type="button" class="filter-btn" data-filter="geopolitics">Geopolitics</button>
-        </div>
+        <article class="essay-article">
+          <div class="essay-article-meta">December 2026 · Industrial Economics &amp; Geopolitics · 4 min read</div>
+          <h3 class="essay-article-title">Finland Knows How to Build Photonics. India Could Help It Scale.</h3>
 
-        <div class="essay-list" id="essayList">
-          <button type="button" class="essay-item" data-category="science" data-title="Why Lab Breakthroughs Stall at Scale" data-tag="Science · Forthcoming" data-summary="An exploration of the physical, statistical, and organizational bottlenecks that separate a promising benchtop material from a manufacturable product.">
-            <span class="essay-title">Why Lab Breakthroughs Stall at Scale</span>
-            <span class="essay-meta">Science · Soon</span>
-          </button>
-          <button type="button" class="essay-item" data-category="economics" data-title="The Hidden Economics of Deep-Tech Manufacturing" data-tag="Economics · Forthcoming" data-summary="Why unit economics, yield curves, and capital intensity dictate which hardware technologies survive, long before market demand is tested.">
-            <span class="essay-title">The Hidden Economics of Deep-Tech Manufacturing</span>
-            <span class="essay-meta">Economics · Soon</span>
-          </button>
-          <button type="button" class="essay-item" data-category="geopolitics" data-title="Materials Supply Chains as Geopolitical Leverage" data-tag="Geopolitics · Forthcoming" data-summary="How specialty polymers, precision optics, and semiconductor-adjacent fabrication have become quiet fault lines in global industrial policy.">
-            <span class="essay-title">Materials Supply Chains as Geopolitical Leverage</span>
-            <span class="essay-meta">Geopolitics · Soon</span>
-          </button>
-        </div>
+          <p>
+            For a country of five and a half million people, Finland has built one of the most impressive photonics clusters in the world. Across Espoo, Tampere, Joensuu, and Oulu, more than 340 companies generate over €2.5 billion in annual revenue in lasers, optical sensing, photonic integrated circuits, and augmented reality optics.
+          </p>
+
+          <p>
+            What makes the Finnish scene stand out is not just the quality of the science, but how closely academia and industry work together. Research institutes like VTT, the national PREIN photonics flagship, and university groups sit tightly connected to commercial spin-outs. Engineers move comfortably between fundamental physics and cleanroom process development, and there is a genuine respect for quiet, long-term technical craft.
+          </p>
+
+          <h4>The scaling bottleneck</h4>
+          <p>
+            Getting a delicate optical device to work on a pilot line is hard. Scaling it into a global product is a completely different problem, and that is where Finnish photonics runs into structural limits.
+          </p>
+
+          <p>
+            More than half of Finland's photonics firms are small or mid-sized enterprises. They face three familiar European constraints: a tiny domestic market, a shortage of patient late-stage capital willing to back hardware, and a tight local pool of specialized engineers. When a promising optics company needs high-volume manufacturing or growth funding, it almost always has to look outside Finland. Historically, that search has pointed heavily toward a narrow set of Asian supply chains, creating uncomfortable exposure around intellectual property and geopolitical risk.
+          </p>
+
+          <h4>What the EU–India trade deal opens up</h4>
+          <p>
+            The EU–India Free Trade Agreement, formally signed in Brussels this December after nearly two decades of stop-start negotiations, creates a practical new corridor. Covering nearly two billion people and roughly a quarter of global GDP, the agreement lowers tariff and regulatory friction on machinery, specialty materials, and industrial engineering goods as it moves toward ratification.
+          </p>
+
+          <p>
+            For Finland and India specifically, the strengths line up cleanly. Finland brings deep photonic intellectual property, precision nanofabrication, and mature process engineering. India brings what Finland structurally lacks: engineering scale, a fast-growing domestic market, rising pools of private and institutional capital, and a major national push into electronics, semiconductors, and advanced manufacturing.
+          </p>
+
+          <h4>Why democracy matters for deep tech</h4>
+          <p>
+            In software, partnerships can be rewired in months. In photonics and hardware, transferring process recipes, optical designs, and custom tooling across borders takes years of commitment. You only build that kind of cross-border supply chain where there is long-term institutional trust.
+          </p>
+
+          <p>
+            India is not a frictionless environment. Cleanroom ecosystems, supplier depth, and bureaucratic speed still have real catching up to do, and Finnish founders who treat India as a quick outsourcing shortcut will be disappointed. Yet as the world's largest democracy with an independent judiciary and growing strategic alignment with Europe, India offers something increasingly scarce in global hardware: a credible, rule-of-law partner where intellectual property can be protected and joint ventures can be built for the long haul.
+          </p>
+
+          <p>
+            Having grown up in India and built my engineering career in Finland, I see two places that need what the other already has. A trade agreement alone will not build a fab or fund a scale-up. What it can do is make it far easier for Finnish photonics teams, Indian industrial investors, and engineers on both sides to sit at the same table. If Finland wants a path to global scale that fits European values and protects its hard-won IP, partnering with India is no longer an abstract geopolitical talking point. It is a practical next step.
+          </p>
+
+          <p class="essay-article-note">
+            Personal perspective based on my work across academic and industrial photonics. Views are my own.
+          </p>
+        </article>
       </section>
     </main>
 
