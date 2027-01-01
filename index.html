@@ -4,16 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sesha Manuguri, PhD — Soft-Matter Chemistry &amp; AR Waveguides</title>
-  <meta name="description" content="Sesha Manuguri, PhD is a soft-matter chemist and engineer in Finland plying his trade in augmented reality waveguide development, turning polymer physics and nanofabrication into manufacturable AR optics." />
+  <meta name="description" content="Sesha Manuguri, PhD, is a soft-matter chemist and engineer in Finland plying his trade in augmented reality waveguide development, turning polymer physics and nanofabrication into manufacturable AR optics." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Sesha Manuguri, PhD" />
   <meta property="og:title" content="Sesha Manuguri, PhD — Soft-Matter Chemistry &amp; AR Waveguides" />
-  <meta property="og:description" content="Sesha Manuguri, PhD is a soft-matter chemist and engineer in Finland plying his trade in augmented reality waveguide development, turning polymer physics and nanofabrication into manufacturable AR optics." />
+  <meta property="og:description" content="Sesha Manuguri, PhD, is a soft-matter chemist and engineer in Finland plying his trade in augmented reality waveguide development, turning polymer physics and nanofabrication into manufacturable AR optics." />
   <meta property="og:image" content="/public/assets/portraits/sesha-portrait-home.jpg" />
   <meta property="og:image:alt" content="Portrait of Sesha Manuguri, PhD" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Sesha Manuguri, PhD — Soft-Matter Chemistry &amp; AR Waveguides" />
-  <meta name="twitter:description" content="Sesha Manuguri, PhD is a soft-matter chemist and engineer in Finland plying his trade in augmented reality waveguide development, turning polymer physics and nanofabrication into manufacturable AR optics." />
+  <meta name="twitter:description" content="Sesha Manuguri, PhD, is a soft-matter chemist and engineer in Finland plying his trade in augmented reality waveguide development, turning polymer physics and nanofabrication into manufacturable AR optics." />
   <meta name="twitter:image" content="/public/assets/portraits/sesha-portrait-home.jpg" />
   <script type="application/ld+json">
   {
@@ -548,6 +548,271 @@
       text-justify: inter-word;
       hyphens: auto;
       -webkit-hyphens: auto;
+    }
+
+    /* Private CV Gate & Owner Log */
+    .cv-gate-intro {
+      margin-bottom: 28px;
+    }
+
+    .cv-gate-form {
+      display: grid;
+      gap: 18px;
+      padding: 28px 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .cv-gate-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .cv-field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .cv-field label {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 12.5px;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .cv-field input {
+      width: 100%;
+      background: transparent;
+      border: 1px solid var(--rule);
+      padding: 10px 12px;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 14.5px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 150ms ease;
+    }
+
+    .cv-field input:focus {
+      border-color: var(--text);
+    }
+
+    .cv-field input::placeholder {
+      color: var(--subtle);
+    }
+
+    .cv-gate-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-top: 4px;
+    }
+
+    .cv-submit-btn {
+      background: var(--text);
+      color: var(--bg);
+      border: 1px solid var(--text);
+      padding: 10px 20px;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: opacity 150ms ease;
+    }
+
+    .cv-submit-btn:hover:not(:disabled) {
+      opacity: 0.85;
+    }
+
+    .cv-submit-btn:disabled {
+      opacity: 0.5;
+      cursor: wait;
+    }
+
+    .cv-gate-status {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text);
+      min-height: 20px;
+    }
+
+    .cv-gate-status.is-error {
+      color: #b42318;
+    }
+
+    [data-theme="dark"] .cv-gate-status.is-error {
+      color: #f97066;
+    }
+
+    .cv-gate-privacy {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--subtle);
+      margin-top: 18px;
+      margin-bottom: 0;
+    }
+
+    .cv-owner-section {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--rule);
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    }
+
+    .cv-owner-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .cv-owner-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: baseline;
+    }
+
+    .cv-log-list {
+      margin-top: 24px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .cv-log-row {
+      display: grid;
+      grid-template-columns: 128px minmax(0, 1fr) auto;
+      gap: 4px 16px;
+      align-items: baseline;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+      font-size: 13.5px;
+    }
+
+    .cv-log-date {
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: var(--subtle);
+    }
+
+    .cv-log-email {
+      color: var(--text);
+      font-weight: 500;
+      word-break: break-word;
+    }
+
+    .cv-log-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .cv-log-empty {
+      font-size: 13.5px;
+      color: var(--subtle);
+      margin-top: 16px;
+    }
+
+    .text-action.is-active {
+      color: var(--text);
+      border-bottom: 1px solid var(--text);
+      padding-bottom: 1px;
+    }
+
+    .cv-editor {
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--rule);
+      display: grid;
+      gap: 24px;
+    }
+
+    .cv-editor-block {
+      display: grid;
+      gap: 14px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .cv-editor-block:first-child {
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .cv-editor-block-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .cv-editor-block-title {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--subtle);
+    }
+
+    .cv-editor-card {
+      display: grid;
+      gap: 12px;
+      padding: 16px;
+      border: 1px solid var(--rule);
+    }
+
+    .cv-editor-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .cv-editor-card-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .cv-editor textarea {
+      width: 100%;
+      background: transparent;
+      border: 1px solid var(--rule);
+      padding: 10px 12px;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text);
+      outline: none;
+      resize: vertical;
+      min-height: 78px;
+    }
+
+    .cv-editor textarea:focus {
+      border-color: var(--text);
+    }
+
+    .cv-editor-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .cv-editor-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
     }
 
     /* Research */
@@ -1095,7 +1360,10 @@
         gap: 18px;
       }
       .cv-row,
-      .cv-ledger-row {
+      .cv-ledger-row,
+      .cv-gate-row,
+      .cv-log-row,
+      .cv-editor-grid-3 {
         grid-template-columns: 1fr;
         gap: 8px;
       }
@@ -1157,7 +1425,7 @@
           </figure>
         </div>
         <p>
-          Today I live in Finland, where I work as a Senior R&amp;D Engineer and Technical Lead at Dispelix. I help build optical waveguides, the ultra-thin lenses that project digital images into AR glasses. My focus is turning delicate lab physics into hardware that can be manufactured reliably at scale. My path here ran through India, Sweden, and New Zealand, which mostly proves I have a complicated relationship with warm weather.
+          Today, I live in Finland, where I work as a Senior R&amp;D Engineer and Technical Lead at Dispelix. I help build optical waveguides, the ultra-thin lenses that project digital images into AR glasses. My focus is turning delicate lab physics into hardware that can be manufactured reliably at scale. My path here ran through India, Sweden, and New Zealand, which mostly proves I have a complicated relationship with warm weather.
         </p>
         <p class="home-note">
           Explore my <button type="button" class="inline-btn" data-open-tab="research">research</button>,
@@ -1186,209 +1454,99 @@
           My earliest inspiration was Sachin Tendulkar, who rose from a lower-middle-class background to become genuinely world-class. I had neither his talent nor his perseverance. What I did have was a voracious appetite for information, though I lacked a first-principles understanding of technical subjects and was naturally drawn toward the humanities.
         </p>
         <p>
-          Destiny had a different plan. In 2008, I enrolled in industrial biotechnology at SASTRA University, a program focused largely on producing biological products through genetic engineering. For two of my four years there, however, I did undergraduate research under Prof. K. Uma Maheswari, a chemist by training. She introduced me to nanomaterials and showed me how bottom-up self-assembly could be used to synthesize them. Discovering the work of George Whitesides deepened that pull toward soft-matter chemistry. That path carried me through Sweden and New Zealand, and now continues in Finland.
+          Destiny had a different plan. In 2008, I enrolled in industrial biotechnology at SASTRA University, a program focused largely on producing biological products through genetic engineering. For two of my four years there, however, I did undergraduate research under Prof. K. Uma Maheswari, a chemist by training. She introduced me to nanomaterials and showed me how bottom-up self-assembly could be used to synthesize them. Discovering the work of George Whitesides deepened that pull toward soft-matter chemistry. That path carried me through Sweden and New Zealand and now continues in Finland.
         </p>
         <p>
-          That grounding turned out to be the direct bridge into augmented reality. Soft-matter chemistry forms the backbone of AR waveguide manufacturing, governing the polymers, nanoimprint processes, and interfacial chemistry needed to pattern light reliably at scale. Today, I work at the intersection of these materials, thin films, and nanofabrication to translate lab research into manufacturable waveguides. Outside the lab, I follow technology, industrial economics, and geopolitics closely. Through all of it, the worlds of sport, science, and philosophy continue to shape how I think, teaching me to respect the process, seek the truth, and navigate uncertainty.
+          That grounding turned out to be a direct bridge into augmented reality. Soft-matter chemistry forms the backbone of AR waveguide manufacturing, governing the polymers, nanoimprint processes, and interfacial chemistry needed to pattern light reliably at scale. Today, I work at the intersection of these materials, thin films, and nanofabrication to translate lab research into manufacturable waveguides. Outside the lab, I follow technology, industrial economics, and geopolitics closely. Through all of it, the worlds of sport, science, and philosophy continue to shape how I think, teaching me to respect the process, seek the truth, and navigate uncertainty.
         </p>
       </section>
 
-      <!-- CV -->
+      <!-- CV (Private, Email-Gated) -->
       <section id="cv" class="tab-panel" role="tabpanel">
         <div class="panel-topbar">
           <button type="button" class="text-action" data-go-home>← Home</button>
-          <button type="button" class="text-action" id="printCvBtn">Print / PDF</button>
         </div>
 
         <h2>Curriculum Vitae</h2>
         <div class="cv-meta-bar">
           <span>Espoo, Finland</span>
           <span aria-hidden="true">·</span>
-          <span>Finnish &amp; EU Permanent Residence</span>
-          <span aria-hidden="true">·</span>
           <a class="inline-link" href="https://www.linkedin.com/in/sesha-manuguri" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <span aria-hidden="true">·</span>
           <a class="inline-link" href="https://scholar.google.com/scholar?hl=en&amp;as_sdt=0%2C5&amp;q=Sesha+Manuguri&amp;oq=sesha" target="_blank" rel="noopener noreferrer">Google Scholar</a>
         </div>
-        <p class="cv-summary">
-          Soft-matter chemist and R&amp;D technical lead (PhD) working in augmented reality waveguide development, with 7+ years across academic nanophotonics research and industrial manufacturing in Europe and Asia. Focused on system architecture, technology roadmapping, and design-for-manufacturing.
+
+        <p class="cv-gate-intro">
+          Thank you for your interest in my work. I would be happy to share a PDF copy of my curriculum vitae with you. Simply leave your email address below to download it directly.
         </p>
 
-        <div class="cv-highlights">
-          <div>
-            <div class="cv-highlight-val">7+ years</div>
-            <div class="cv-highlight-label">Academic &amp; industrial R&amp;D</div>
+        <form class="cv-gate-form" id="cvGateForm" novalidate>
+          <div class="cv-field">
+            <label for="cvEmailInput">Email address (required)</label>
+            <input
+              type="email"
+              id="cvEmailInput"
+              name="email"
+              required
+              maxlength="254"
+              autocomplete="email"
+              placeholder="name@organization.com"
+            />
           </div>
-          <div>
-            <div class="cv-highlight-val">2 days → 20 min</div>
-            <div class="cv-highlight-label">Slanted 2D grating NIL breakthrough</div>
-          </div>
-          <div>
-            <div class="cv-highlight-val">2 patent filings</div>
-            <div class="cv-highlight-label">Waveguide lithography &amp; thin films</div>
-          </div>
-        </div>
 
-        <div class="cv-group cv-group-first">
-          <div class="cv-group-title">Experience</div>
-          <div class="cv-timeline">
-            <article class="cv-row">
-              <div class="cv-rail">
-                <span class="cv-date">Apr 2026 – Present</span>
-                <span class="cv-org">Dispelix</span>
-                <span class="cv-loc">Espoo, Finland</span>
-              </div>
-              <div class="cv-body">
-                <div class="cv-role-title">Senior R&amp;D Engineer &amp; Technical Lead</div>
-                <ul class="cv-points">
-                  <li>Manage <strong>Head-Up Display (HUD)</strong> product development for US and European enterprise customers, spanning technology roadmaps, vendor selection, and European contract manufacturing.</li>
-                  <li>Lead <strong>Process Design Kit (PDK)</strong> development to expand optical design scope and standardize manufacturing parameters for diffractive waveguides.</li>
-                  <li>Translate customer optical design specifications into scalable production processes with manufacturing partners in China, keeping engineering teams in Finland and partner fabs aligned on process and quality.</li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="cv-row">
-              <div class="cv-rail">
-                <span class="cv-date">Feb 2024 – Apr 2026</span>
-                <span class="cv-org">Dispelix</span>
-                <span class="cv-loc">Espoo, Finland</span>
-              </div>
-              <div class="cv-body">
-                <div class="cv-role-title">Manufacturing Engineer &amp; Technical Lead</div>
-                <ul class="cv-points">
-                  <li>Led diffractive waveguide R&amp;D on high-refractive-index substrates for a US customer, delivering <strong>3 POC prototypes in 10 months</strong>.</li>
-                  <li>Developed nanoimprint processes for slanted 2D gratings, cutting fabrication time from <strong>2 days to 20 minutes</strong>, raising waveguide efficiency by <strong>30%</strong>, and yielding <strong>1 patent filing</strong>.</li>
-                  <li>Managed European manufacturing partners to deliver <strong>150 plastic AR waveguides</strong> and developed a single-sided, low-bow 365 nm UV LED optical hardcoat that secured follow-on commercial orders.</li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="cv-row">
-              <div class="cv-rail">
-                <span class="cv-date">Sep 2022 – Aug 2023</span>
-                <span class="cv-org">Microsoft</span>
-                <span class="cv-loc">Espoo, Finland</span>
-              </div>
-              <div class="cv-body">
-                <div class="cv-role-title">Materials Processing Engineer</div>
-                <ul class="cv-points">
-                  <li>Coordinated international supplier collaborations to qualify an alternative, production-grade nanoimprint working stamp material.</li>
-                  <li>Executed R&amp;D builds and optical characterization across design and backend teams, validating performance while reducing <strong>build cycle times by 30%</strong>.</li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="cv-row">
-              <div class="cv-rail">
-                <span class="cv-date">Dec 2019 – Aug 2022<br />Aug 2023 – Jan 2024</span>
-                <span class="cv-org">Aalto University</span>
-                <span class="cv-loc">Espoo, Finland</span>
-              </div>
-              <div class="cv-body">
-                <div class="cv-role-title">Postdoctoral Researcher</div>
-                <ul class="cv-points">
-                  <li>Developed PVD/ALD optical metasurfaces and nanoparticle color filters that cut <strong>visible-region reflection by 95%</strong>, yielding an invention disclosure and peer-reviewed publications.</li>
-                  <li>Supervised PhD and MSc students across photonics and process engineering projects.</li>
-                </ul>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <div class="cv-group">
-          <div class="cv-group-title">Core Competencies</div>
-          <div class="cv-skills-grid">
-            <div>
-              <div class="cv-skill-col-title">Architecture</div>
-              <ul class="cv-skill-items">
-                <li>Process Design Kits (PDK)</li>
-                <li>Technology Roadmapping</li>
-                <li>Design-for-Manufacturing</li>
-                <li>Optical System Architecture</li>
-              </ul>
+          <div class="cv-gate-row">
+            <div class="cv-field">
+              <label for="cvNameInput">Name (optional)</label>
+              <input
+                type="text"
+                id="cvNameInput"
+                name="name"
+                maxlength="120"
+                autocomplete="name"
+                placeholder="Your name"
+              />
             </div>
-            <div>
-              <div class="cv-skill-col-title">Manufacturing</div>
-              <ul class="cv-skill-items">
-                <li>Nanoimprint Lithography (NIL)</li>
-                <li>Slanted 2D Gratings</li>
-                <li>Thin-Film Deposition (PVD, ALD)</li>
-                <li>Etching &amp; Diffractive Waveguides</li>
-                <li>Metrology (AFM, SEM, Optical)</li>
-              </ul>
-            </div>
-            <div>
-              <div class="cv-skill-col-title">Leadership</div>
-              <ul class="cv-skill-items">
-                <li>Europe &amp; China Fab Coordination</li>
-                <li>International Supplier Management</li>
-                <li>Technical Procurement</li>
-                <li>Project Management (Google)</li>
-                <li>Academic Supervision</li>
-              </ul>
+
+            <div class="cv-field">
+              <label for="cvOrgInput">Organization (optional)</label>
+              <input
+                type="text"
+                id="cvOrgInput"
+                name="organization"
+                maxlength="160"
+                autocomplete="organization"
+                placeholder="Company, university, or group"
+              />
             </div>
           </div>
-        </div>
 
-        <div class="cv-group">
-          <div class="cv-group-title">Education &amp; Certifications</div>
-          <div class="cv-ledger">
-            <div class="cv-ledger-row">
-              <span class="cv-date">2022</span>
-              <div>
-                <div class="cv-ledger-title">Google Project Management Professional Certificate</div>
-              </div>
-            </div>
-            <div class="cv-ledger-row">
-              <span class="cv-date">2020</span>
-              <div>
-                <div class="cv-ledger-title">PhD in Chemistry</div>
-                <div class="cv-ledger-sub">The University of Auckland, New Zealand</div>
-              </div>
-            </div>
-            <div class="cv-ledger-row">
-              <span class="cv-date">2014</span>
-              <div>
-                <div class="cv-ledger-title">MSc in Molecular Science and Engineering</div>
-                <div class="cv-ledger-sub">KTH Royal Institute of Technology, Sweden</div>
-              </div>
+          <div class="cv-gate-actions">
+            <button type="submit" class="cv-submit-btn" id="cvSubmitBtn">Download CV (PDF)</button>
+            <button type="button" class="inline-btn" id="cvRedownloadBtn" hidden>Download again</button>
+          </div>
+
+          <div class="cv-gate-status" id="cvGateStatus" role="status" aria-live="polite"></div>
+        </form>
+
+        <p class="cv-gate-privacy">
+          Your details are kept strictly confidential and are used only to stay in touch if needed. They will never be shared with third parties.
+        </p>
+
+        <div class="cv-owner-section" id="cvOwnerSection">
+          <div class="cv-owner-bar">
+            <span id="cvOwnerStatus">Owner access</span>
+            <div class="cv-owner-controls">
+              <button type="button" class="text-action" id="ownerSignInBtn">Owner sign-in</button>
+              <button type="button" class="text-action" id="ownerEditBtn" hidden>Edit CV</button>
+              <button type="button" class="text-action" id="ownerLogBtn" hidden>Download log</button>
+              <button type="button" class="text-action" id="ownerDownloadBtn" hidden>Download PDF</button>
+              <button type="button" class="text-action" id="ownerRefreshBtn" hidden>Refresh</button>
+              <button type="button" class="text-action" id="ownerExportBtn" hidden>Export CSV</button>
+              <button type="button" class="text-action" id="ownerSignOutBtn" hidden>Sign out</button>
             </div>
           </div>
-        </div>
-
-        <div class="cv-group">
-          <div class="cv-group-title">Patents &amp; Recognition</div>
-          <div class="cv-ledger">
-            <div class="cv-ledger-row">
-              <span class="cv-date">Patents &amp; IP</span>
-              <div>
-                <div class="cv-ledger-title">Optical Thin Films &amp; Waveguide Lithography</div>
-                <div class="cv-ledger-sub">Patent applications filed on light-controlled deterministic color generation with optical thin-film coatings (Aalto University) and high-index diffractive waveguide lithography (Dispelix).</div>
-              </div>
-            </div>
-            <div class="cv-ledger-row">
-              <span class="cv-date">2020</span>
-              <div>
-                <div class="cv-ledger-title">Horizon 2020 MSCA Seal of Excellence</div>
-                <div class="cv-ledger-sub">Marie Skłodowska-Curie Actions, European Commission</div>
-              </div>
-            </div>
-            <div class="cv-ledger-row">
-              <span class="cv-date">2019</span>
-              <div>
-                <div class="cv-ledger-title">Australian Synchrotron Grant (AUD 35,314)</div>
-                <div class="cv-ledger-sub">Co-authored and executed synchrotron beam-time research.</div>
-              </div>
-            </div>
-            <div class="cv-ledger-row">
-              <span class="cv-date">2015 – 2019</span>
-              <div>
-                <div class="cv-ledger-title">Doctoral Fellowships &amp; Symposium Awards</div>
-                <div class="cv-ledger-sub">University of Auckland &amp; MacDiarmid Institute Doctoral Fellowships; Best Poster Awards at international symposia in Lyon and Auckland (2017–2018).</div>
-              </div>
-            </div>
-          </div>
+          <div id="cvEditorContainer" hidden></div>
+          <div id="cvLogContainer" hidden></div>
         </div>
       </section>
 
@@ -1418,11 +1576,11 @@
                 Most optical components have their performance locked in the moment they are fabricated. My work investigates how optical properties such as reflection, transmission, and structural color can be tuned actively after fabrication using light or electric fields. Through plasmonic metasurfaces, electrically actuated DNA-tethered nanoparticles, and photomechanical thin films, the goal is to turn passive nanostructures into adaptive optical elements for displays, waveguides, and sensing.
               </p>
               <figure class="research-figure">
-                <button type="button" class="research-figure-btn" data-lightbox-src="/public/assets/research/afm_2026_figure4.jpg" data-lightbox-alt="Figure 4 showing photo-programmable color patterning via photomask and maskless laser writing, chameleon pattern erasure, and CIE 1931 chromaticity gamut across Au, Ag, and Al substrates" data-lightbox-caption="Photo-programmable color patterning via layered photomasks and maskless laser writing, sequential pattern erasure, and accessible CIE 1931 gamut across Au, Ag, and Al substrates (Figure 4, Adv. Funct. Mater., 2026, CC-BY)." aria-label="Enlarge Figure 4 from Advanced Functional Materials 2026">
+                <button type="button" class="research-figure-btn" data-lightbox-src="/public/assets/research/afm_2026_figure4.jpg" data-lightbox-alt="Figure 4 showing photo-programmable color patterning via photomask and maskless laser writing, chameleon pattern erasure, and CIE 1931 chromaticity gamut across Au, Ag, and Al substrates" data-lightbox-caption="Photo-programmable color patterning via layered photomasks and maskless laser writing, sequential pattern erasure, and the accessible CIE 1931 gamut across Au, Ag, and Al substrates. Figure 4, Adv. Funct. Mater. (2026), CC-BY." aria-label="Enlarge Figure 4 from Advanced Functional Materials 2026">
                   <img src="/public/assets/research/afm_2026_figure4.jpg" alt="Figure 4 showing photo-programmable color patterning via photomask and maskless laser writing, chameleon pattern erasure, and CIE 1931 chromaticity gamut across Au, Ag, and Al substrates" loading="lazy" decoding="async" />
                 </button>
                 <figcaption class="research-caption">
-                  Photo-programmable color patterning via layered photomasks and maskless laser writing, sequential pattern erasure, and accessible CIE 1931 gamut across Au, Ag, and Al substrates. Figure 4, <a class="inline-link" href="https://doi.org/10.1002/adfm.80182" target="_blank" rel="noopener noreferrer"><em>Adv. Funct. Mater.</em> (2026)</a>, CC-BY.
+                  Photo-programmable color patterning via layered photomasks and maskless laser writing, sequential pattern erasure, and the accessible CIE 1931 gamut across Au, Ag, and Al substrates. Figure 4, <a class="inline-link" href="https://doi.org/10.1002/adfm.80182" target="_blank" rel="noopener noreferrer"><em>Adv. Funct. Mater.</em> (2026)</a>, CC-BY.
                 </figcaption>
               </figure>
             </article>
@@ -1434,14 +1592,14 @@
                 Can top-down nanofabrication methods be endowed with reconfigurable structures?
               </p>
               <p class="research-desc">
-                Top-down methods such as nanoimprint lithography, etching, and thin-film deposition (PVD and ALD) deliver wafer-scale precision and repeatability, yet normally produce rigid, static architectures. Bottom-up self-assembly offers adaptability, but rarely scales cleanly to manufacturing. I explore how functional polymers, block copolymer micelle templates, stimuli-responsive spacer layers, and tunable nanoscale gaps can be integrated directly into scalable top-down workflows so manufacturable optical/magnetic devices gain post-fabrication reconfigurability.
+                Top-down methods such as nanoimprint lithography, etching, and thin-film deposition (PVD and ALD) deliver wafer-scale precision and repeatability, yet they normally produce rigid, static architectures. Bottom-up self-assembly offers adaptability but rarely scales cleanly to manufacturing. I explore how functional polymers, block copolymer micelle templates, stimuli-responsive spacer layers, and tunable nanoscale gaps can be integrated directly into scalable top-down workflows so manufacturable optical and magnetic devices gain post-fabrication reconfigurability.
               </p>
               <figure class="research-figure">
-                <button type="button" class="research-figure-btn" data-lightbox-src="/public/assets/research/admi_2021_figure2.jpg" data-lightbox-alt="Figure 2 showing AFM topography (A) and TEM micrograph (B) of quasi-hexagonally ordered PS-b-P2VP block copolymer micelles with 2D FFT insets, scale bars 200 nm" data-lightbox-caption="AFM topography (A) and TEM image (B) of self-assembled PS-b-P2VP block copolymer micelle templates (with 2D FFT insets; scale bars: 200 nm) used to direct nanoscale ordering for optical/magnetic devices (Figure 2, Adv. Mater. Interfaces, 2021)." aria-label="Enlarge Figure 2 from Advanced Materials Interfaces 2021">
+                <button type="button" class="research-figure-btn" data-lightbox-src="/public/assets/research/admi_2021_figure2.jpg" data-lightbox-alt="Figure 2 showing AFM topography (A) and TEM micrograph (B) of quasi-hexagonally ordered PS-b-P2VP block copolymer micelles with 2D FFT insets, scale bars 200 nm" data-lightbox-caption="AFM topography (A) and TEM image (B) of self-assembled PS-b-P2VP block copolymer micelle templates (with 2D FFT insets; scale bars: 200 nm) used to direct nanoscale ordering for optical and magnetic devices. Figure 2, Adv. Mater. Interfaces (2021)." aria-label="Enlarge Figure 2 from Advanced Materials Interfaces 2021">
                   <img src="/public/assets/research/admi_2021_figure2.jpg" alt="Figure 2 showing AFM topography (A) and TEM micrograph (B) of quasi-hexagonally ordered PS-b-P2VP block copolymer micelles with 2D FFT insets, scale bars 200 nm" loading="lazy" decoding="async" />
                 </button>
                 <figcaption class="research-caption">
-                  AFM topography (A) and TEM image (B) of self-assembled PS-<em>b</em>-P2VP block copolymer micelle templates (with 2D FFT insets; scale bars: 200 nm) used to direct nanoscale ordering for optical/magnetic devices. Figure 2, <a class="inline-link" href="https://doi.org/10.1002/admi.202100455" target="_blank" rel="noopener noreferrer"><em>Adv. Mater. Interfaces</em> (2021)</a>.
+                  AFM topography (A) and TEM image (B) of self-assembled PS-<em>b</em>-P2VP block copolymer micelle templates (with 2D FFT insets; scale bars: 200 nm) used to direct nanoscale ordering for optical and magnetic devices. Figure 2, <a class="inline-link" href="https://doi.org/10.1002/admi.202100455" target="_blank" rel="noopener noreferrer"><em>Adv. Mater. Interfaces</em> (2021)</a>.
                 </figcaption>
               </figure>
             </article>
@@ -1450,14 +1608,14 @@
               <div class="research-theme-kicker">03 <span aria-hidden="true">·</span> Hybrid Materials</div>
               <h3 class="research-theme-title">Stimuli-Responsive Nanocomposite Materials</h3>
               <p class="research-desc">
-                Pairing soft polymeric or biomolecular matrices with inorganic nanoparticles yields optical and mechanical behavior that neither material achieves alone. My work examines polymer-nanoparticle interfaces, DNA-engineered hydrogels, and protein-nanoparticle hybrids that respond predictably to light, heat, and electrical cues. A central focus is controlling nanoparticle spacing, orientation, and structural stability so responsive composites hold up in practical optical devices.
+                Pairing soft polymeric or biomolecular matrices with inorganic nanoparticles yields optical and mechanical behavior that neither material achieves alone. My work examines polymer–nanoparticle interfaces, DNA-engineered hydrogels, and protein–nanoparticle hybrids that respond predictably to light, heat, and electrical cues. A central focus is controlling nanoparticle spacing, orientation, and structural stability so responsive composites hold up in practical optical devices.
               </p>
               <figure class="research-figure">
-                <button type="button" class="research-figure-btn" data-lightbox-src="/public/assets/research/afm_2022_figure4.jpg" data-lightbox-alt="Figure 4 showing polarized absorption spectra (panels A–C) and polarized adaptive color responses (panels D–F) of DNA3-AuNR crosslinked hydrogels before irradiation, at 50 and 70 degrees Celsius, and after recovery" data-lightbox-caption="Polarized absorption spectra and adaptive color responses of DNA-crosslinked gold nanorod hydrogels across initial, stretched, photothermally heated (50 and 70 °C), and recovered states (Figure 4, Adv. Funct. Mater., 2022, CC-BY)." aria-label="Enlarge Figure 4 from Advanced Functional Materials 2022">
+                <button type="button" class="research-figure-btn" data-lightbox-src="/public/assets/research/afm_2022_figure4.jpg" data-lightbox-alt="Figure 4 showing polarized absorption spectra (panels A–C) and polarized adaptive color responses (panels D–F) of DNA3-AuNR crosslinked hydrogels before irradiation, at 50 and 70 degrees Celsius, and after recovery" data-lightbox-caption="Polarized absorption spectra and adaptive color responses of DNA-crosslinked gold nanorod hydrogels across the initial, stretched, photothermally heated (50 and 70 °C), and recovered states. Figure 4, Adv. Funct. Mater. (2022), CC-BY." aria-label="Enlarge Figure 4 from Advanced Functional Materials 2022">
                   <img src="/public/assets/research/afm_2022_figure4.jpg" alt="Figure 4 showing polarized absorption spectra (panels A–C) and polarized adaptive color responses (panels D–F) of DNA3-AuNR crosslinked hydrogels before irradiation, at 50 and 70 degrees Celsius, and after recovery" loading="lazy" decoding="async" />
                 </button>
                 <figcaption class="research-caption">
-                  Polarized absorption spectra and adaptive color responses of DNA-crosslinked gold nanorod hydrogels across initial, stretched, photothermally heated (50 and 70 °C), and recovered states. Figure 4, <a class="inline-link" href="https://doi.org/10.1002/adfm.202201249" target="_blank" rel="noopener noreferrer"><em>Adv. Funct. Mater.</em> (2022)</a>, CC-BY.
+                  Polarized absorption spectra and adaptive color responses of DNA-crosslinked gold nanorod hydrogels across the initial, stretched, photothermally heated (50 and 70 °C), and recovered states. Figure 4, <a class="inline-link" href="https://doi.org/10.1002/adfm.202201249" target="_blank" rel="noopener noreferrer"><em>Adv. Funct. Mater.</em> (2022)</a>, CC-BY.
                 </figcaption>
               </figure>
             </article>
@@ -1552,7 +1710,7 @@
                   <a class="inline-link" href="https://doi.org/10.1039/D1NA00103E" target="_blank" rel="noopener noreferrer">A Comparative Study of Tough Hydrogen Bonding Dissipating Hydrogels Made with Different Network Structures</a>
                 </div>
                 <div class="cv-ledger-sub">
-                  Structure–property study of energy-dissipating hydrogel networks with tailored mechanical resilience.
+                  A structure–property study of energy-dissipating hydrogel networks with tailored mechanical resilience.
                 </div>
               </div>
             </article>
@@ -1592,7 +1750,7 @@
 
         <h2>Press &amp; Talks</h2>
         <p>
-          Selected news coverage of my research, alongside conference talks and podcast appearances.
+          Selected news coverage of my research alongside conference talks and podcast appearances.
         </p>
 
         <div class="cv-group">
@@ -1608,7 +1766,7 @@
                   <a class="inline-link" href="https://www.aalto.fi/en/news/researchers-create-light-programmable-structural-colours" target="_blank" rel="noopener noreferrer">Researchers create light-programmable structural colours</a>
                 </div>
                 <div class="cv-ledger-sub">
-                  Aalto University feature on our joint Aalto and Tampere University work programming non-fading plasmonic colors with light via photomechanical nanoparticle embedding.
+                  An Aalto University feature on our joint Aalto and Tampere University work programming non-fading plasmonic colors with light via photomechanical nanoparticle embedding.
                 </div>
               </div>
             </article>
@@ -1638,7 +1796,7 @@
                   <a class="inline-link" href="https://euon.echa.europa.eu/nanopinion/-/blogs/intelligent-material-technologies-for-a-sustainable-future-" target="_blank" rel="noopener noreferrer">Intelligent material technologies for a sustainable future!</a>
                 </div>
                 <div class="cv-ledger-sub">
-                  Guest column for the European Union Observatory for Nanomaterials (ECHA) on nature-inspired smart materials designed for reusability and sustainability.
+                  A guest column for the European Union Observatory for Nanomaterials (ECHA) on nature-inspired smart materials designed for reusability and sustainability.
                 </div>
               </div>
             </article>
@@ -1668,7 +1826,7 @@
                   <a class="inline-link" href="https://www.realclearscience.com/2022/06/01/making_colors_out_of_gold_and_dna_835114.html" target="_blank" rel="noopener noreferrer">Making Colors Out of Gold and DNA</a>
                 </div>
                 <div class="cv-ledger-sub">
-                  Science news feature highlighting dynamic plasmonic color generation driven by DNA-guided gold nanorods.
+                  A science news feature highlighting dynamic plasmonic color generation driven by DNA-guided gold nanorods.
                 </div>
               </div>
             </article>
@@ -1698,7 +1856,7 @@
                   <a class="inline-link" href="https://www.aalto.fi/en/news/making-colours-out-of-gold-and-dna" target="_blank" rel="noopener noreferrer">Making colours out of gold and DNA</a>
                 </div>
                 <div class="cv-ledger-sub">
-                  University feature on our light-controlled, reversible structural color system combining gold nanorods and custom DNA molecules.
+                  A university feature on our light-controlled, reversible structural color system combining gold nanorods and custom DNA molecules.
                 </div>
               </div>
             </article>
@@ -1718,7 +1876,7 @@
                   <a class="inline-link" href="https://spie.org/PW27A/conferencedetails/optical-architectures-for-displays-and-sensing-in-augmented-virtual-and-mixed-reality" target="_blank" rel="noopener noreferrer">Toward environmental qualification of polymer AR waveguides</a>
                 </div>
                 <div class="cv-ledger-sub">
-                  AR|VR|MR VIII technical presentation co-authored with the Dispelix team on a metrology-led approach to distinguishing material response from measurement artifacts.
+                  An AR|VR|MR VIII technical presentation co-authored with the Dispelix team on a metrology-led approach to distinguishing material response from measurement artifacts.
                 </div>
               </div>
             </article>
@@ -1733,7 +1891,7 @@
                   <a class="inline-link" href="https://open.spotify.com/episode/63tZ3k7E3qi1PIzYMWR35P" target="_blank" rel="noopener noreferrer">Photonics Finland Part 2: The Secret Life of Lenses and Lasers</a>
                 </div>
                 <div class="cv-ledger-sub">
-                  Podcast episode recorded at Optics &amp; Photonics Days 2026 in Jyväskylä, discussing Finland&#39;s photonics ecosystem and waveguide challenges for next-generation AR glasses.
+                  A podcast episode recorded at Optics &amp; Photonics Days 2026 in Jyväskylä, Finland, discussing Finland’s photonics ecosystem and waveguide challenges for next-generation AR glasses.
                 </div>
               </div>
             </article>
@@ -1748,7 +1906,7 @@
                   <a class="inline-link" href="https://www.photonics.fi/opd2026/program/index.html" target="_blank" rel="noopener noreferrer">Advancing AR waveguide optics with high-refractive-index polymer substrates</a>
                 </div>
                 <div class="cv-ledger-sub">
-                  Industry talk at Optics &amp; Photonics Days 2026 in Jyväskylä, Finland, representing Dispelix on polymer substrates for augmented reality waveguides.
+                  An industry talk at Optics &amp; Photonics Days 2026 in Jyväskylä, Finland, representing Dispelix on polymer substrates for augmented reality waveguides.
                 </div>
               </div>
             </article>
@@ -1767,7 +1925,7 @@
         <div>
           <h3>Vision</h3>
           <p>
-            Deep technology fulfills its promise only when it scales, bringing its fruits to everyday people without burning a hole in their pocket. Yet scale alone is not enough. To earn a place in daily life, it must also feel simple and intuitive. My vision is to help build technology that reaches that scale and adapts effortlessly into the lives of the people who use it.
+            Deep technology fulfills its promise only when it scales. Doing so brings costs down to a price point that enables a wide reach and broad market acceptance. Yet scale alone is not enough. To earn a place in daily life, the technology must also feel simple and intuitive. My vision is to help build technology that reaches that scale and adapts effortlessly to the lives of the people who use it.
           </p>
         </div>
 
@@ -2009,28 +2167,943 @@
       });
     });
 
-    // Print / Save CV as PDF
-    const printCvBtn = document.getElementById('printCvBtn');
-    if (printCvBtn) {
-      printCvBtn.addEventListener('click', () => window.print());
-    }
-
-    // Smooth-scroll inline essay citations without triggering tab hash routing
-    document.querySelectorAll('[data-scroll-ref]').forEach(link => {
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        const target = document.getElementById(link.dataset.scrollRef);
-        if (!target) return;
-        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        target.classList.add('is-highlighted');
-        setTimeout(() => target.classList.remove('is-highlighted'), 1600);
-      });
-    });
-
     // Deter casual image copying / dragging on personal portraits
     document.querySelectorAll('.protected-photo').forEach(el => {
       el.addEventListener('contextmenu', (e) => e.preventDefault());
       el.addEventListener('dragstart', (e) => e.preventDefault());
+    });
+  </script>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js';
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      onAuthStateChanged,
+      signInWithPopup,
+      signOut
+    } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js';
+    import {
+      getFirestore,
+      collection,
+      doc,
+      addDoc,
+      deleteDoc,
+      getDoc,
+      getDocFromServer,
+      getDocs,
+      setDoc,
+      query,
+      orderBy,
+      limit,
+      serverTimestamp
+    } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js';
+
+    const OWNER_EMAIL = 'manugurisesha@gmail.com';
+    // Synchronized verbatim with firebase-blueprint.json & firestore.rules
+    const EMAIL_REGEX = /^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/;
+    const MAX_EMAIL_LEN = 254;
+    const MAX_NAME_LEN = 120;
+    const MAX_ORG_LEN = 160;
+
+    const OperationType = Object.freeze({
+      CREATE: 'create',
+      UPDATE: 'update',
+      DELETE: 'delete',
+      LIST: 'list',
+      GET: 'get',
+      WRITE: 'write'
+    });
+
+    const cvGateForm = document.getElementById('cvGateForm');
+    const cvEmailInput = document.getElementById('cvEmailInput');
+    const cvNameInput = document.getElementById('cvNameInput');
+    const cvOrgInput = document.getElementById('cvOrgInput');
+    const cvSubmitBtn = document.getElementById('cvSubmitBtn');
+    const cvRedownloadBtn = document.getElementById('cvRedownloadBtn');
+    const cvGateStatus = document.getElementById('cvGateStatus');
+
+    const cvOwnerStatus = document.getElementById('cvOwnerStatus');
+    const ownerSignInBtn = document.getElementById('ownerSignInBtn');
+    const ownerEditBtn = document.getElementById('ownerEditBtn');
+    const ownerLogBtn = document.getElementById('ownerLogBtn');
+    const ownerDownloadBtn = document.getElementById('ownerDownloadBtn');
+    const ownerRefreshBtn = document.getElementById('ownerRefreshBtn');
+    const ownerExportBtn = document.getElementById('ownerExportBtn');
+    const ownerSignOutBtn = document.getElementById('ownerSignOutBtn');
+    const cvEditorContainer = document.getElementById('cvEditorContainer');
+    const cvLogContainer = document.getElementById('cvLogContainer');
+
+    let app;
+    let auth;
+    let db;
+    let googleProvider;
+    let lastBlobUrl = null;
+    let cachedLogs = [];
+    let activeOwnerPanel = 'log';
+    let editorDraft = null;
+
+    function handleFirestoreError(error, operationType, path) {
+      const errInfo = {
+        error: error instanceof Error ? error.message : String(error),
+        authInfo: {
+          userId: auth?.currentUser?.uid ?? null,
+          email: auth?.currentUser?.email ?? null,
+          emailVerified: auth?.currentUser?.emailVerified ?? null,
+          isAnonymous: auth?.currentUser?.isAnonymous ?? null,
+          tenantId: auth?.currentUser?.tenantId ?? null,
+          providerInfo: auth?.currentUser?.providerData?.map((provider) => ({
+            providerId: provider.providerId,
+            email: provider.email
+          })) || []
+        },
+        operationType,
+        path
+      };
+      console.error('Firestore Error: ', JSON.stringify(errInfo));
+      throw new Error(JSON.stringify(errInfo));
+    }
+
+    function setGateStatus(message, isError = false) {
+      cvGateStatus.textContent = message;
+      cvGateStatus.classList.toggle('is-error', isError);
+    }
+
+    function triggerPdfDownload(blobUrl) {
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      a.download = 'Sesha_Manuguri_CV.pdf';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    async function fetchCvPdf(email, requestId) {
+      const response = await fetch('/api/cv/download', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, requestId })
+      });
+      if (!response.ok) {
+        let message = 'Unable to download the CV right now. Please try again.';
+        try {
+          const errBody = await response.json();
+          if (errBody && typeof errBody.error === 'string') {
+            message = errBody.error;
+          }
+        } catch {
+          // Ignore non-JSON error body
+        }
+        throw new Error(message);
+      }
+      const blob = await response.blob();
+      if (lastBlobUrl) {
+        URL.revokeObjectURL(lastBlobUrl);
+      }
+      lastBlobUrl = URL.createObjectURL(blob);
+      triggerPdfDownload(lastBlobUrl);
+    }
+
+    function isOwnerUser(user) {
+      return Boolean(user && user.emailVerified && user.email === OWNER_EMAIL);
+    }
+
+    function formatTimestamp(ts) {
+      if (!ts || typeof ts.toDate !== 'function') return 'Just now';
+      const d = ts.toDate();
+      return d.toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric'
+      });
+    }
+
+    function renderOwnerLogs(entries) {
+      cvLogContainer.replaceChildren();
+      if (!entries.length) {
+        const empty = document.createElement('div');
+        empty.className = 'cv-log-empty';
+        empty.textContent = 'No CV download requests recorded yet.';
+        cvLogContainer.appendChild(empty);
+        return;
+      }
+
+      const list = document.createElement('div');
+      list.className = 'cv-log-list';
+
+      entries.forEach((entry) => {
+        const row = document.createElement('div');
+        row.className = 'cv-log-row';
+
+        const dateEl = document.createElement('div');
+        dateEl.className = 'cv-log-date';
+        dateEl.textContent = formatTimestamp(entry.createdAt);
+
+        const infoEl = document.createElement('div');
+        const emailEl = document.createElement('div');
+        emailEl.className = 'cv-log-email';
+        emailEl.textContent = entry.email || '';
+        infoEl.appendChild(emailEl);
+
+        const details = [entry.name, entry.organization].filter(Boolean).join(' · ');
+        if (details) {
+          const metaEl = document.createElement('div');
+          metaEl.className = 'cv-log-meta';
+          metaEl.textContent = details;
+          infoEl.appendChild(metaEl);
+        }
+
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'text-action';
+        removeBtn.textContent = 'Remove';
+        removeBtn.addEventListener('click', async () => {
+          removeBtn.disabled = true;
+          try {
+            await deleteDoc(doc(db, 'cv_requests', entry.id));
+            cachedLogs = cachedLogs.filter((item) => item.id !== entry.id);
+            renderOwnerLogs(cachedLogs);
+          } catch (error) {
+            removeBtn.disabled = false;
+            handleFirestoreError(error, OperationType.DELETE, `cv_requests/${entry.id}`);
+          }
+        });
+
+        row.appendChild(dateEl);
+        row.appendChild(infoEl);
+        row.appendChild(removeBtn);
+        list.appendChild(row);
+      });
+
+      cvLogContainer.appendChild(list);
+    }
+
+    async function loadOwnerLogs() {
+      if (!auth?.currentUser || !isOwnerUser(auth.currentUser)) return;
+      cvLogContainer.hidden = false;
+      cvLogContainer.replaceChildren();
+      const loading = document.createElement('div');
+      loading.className = 'cv-log-empty';
+      loading.textContent = 'Loading download log...';
+      cvLogContainer.appendChild(loading);
+
+      try {
+        const q = query(
+          collection(db, 'cv_requests'),
+          orderBy('createdAt', 'desc'),
+          limit(100)
+        );
+        const snap = await getDocs(q);
+        cachedLogs = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderOwnerLogs(cachedLogs);
+      } catch (error) {
+        cvLogContainer.replaceChildren();
+        const errEl = document.createElement('div');
+        errEl.className = 'cv-log-empty';
+        errEl.textContent = 'Could not load download requests.';
+        cvLogContainer.appendChild(errEl);
+        handleFirestoreError(error, OperationType.LIST, 'cv_requests');
+      }
+    }
+
+    function escapeCsvCell(value) {
+      const str = String(value ?? '');
+      // Guard against spreadsheet formula injection
+      const safe = /^[=+\-@\t\r]/.test(str) ? `'${str}` : str;
+      return `"${safe.replace(/"/g, '""')}"`;
+    }
+
+    function exportLogsCsv() {
+      const header = ['Date', 'Email', 'Name', 'Organization'];
+      const rows = cachedLogs.map((item) => [
+        item.createdAt && typeof item.createdAt.toDate === 'function'
+          ? item.createdAt.toDate().toISOString()
+          : '',
+        item.email || '',
+        item.name || '',
+        item.organization || ''
+      ]);
+      const csv = [header, ...rows]
+        .map((row) => row.map(escapeCsvCell).join(','))
+        .join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'cv_download_requests.csv';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function createEditorField(labelText, value, onChange, options = {}) {
+      const wrap = document.createElement('div');
+      wrap.className = 'cv-field';
+      const label = document.createElement('label');
+      label.textContent = labelText;
+      const input = document.createElement(options.multiline ? 'textarea' : 'input');
+      if (!options.multiline) input.type = 'text';
+      if (options.maxLength) input.maxLength = options.maxLength;
+      if (options.placeholder) input.placeholder = options.placeholder;
+      if (options.rows && options.multiline) input.rows = options.rows;
+      input.value = value || '';
+      input.addEventListener('input', () => onChange(input.value));
+      wrap.appendChild(label);
+      wrap.appendChild(input);
+      return wrap;
+    }
+
+    function normalizeEditorDraft(draft) {
+      const clean = (v, max) => String(v ?? '').replace(/\r\n/g, '\n').trim().slice(0, max);
+      return {
+        fullName: clean(draft.fullName, 120),
+        subtitle: clean(draft.subtitle, 300),
+        summary: clean(draft.summary, 1500),
+        footerNote: clean(draft.footerNote, 300),
+        highlights: (draft.highlights || [])
+          .slice(0, 6)
+          .map((h) => ({ value: clean(h.value, 60), label: clean(h.label, 120) }))
+          .filter((h) => h.value || h.label),
+        experience: (draft.experience || [])
+          .slice(0, 20)
+          .map((r) => ({
+            date: clean(r.date, 80),
+            org: clean(r.org, 120),
+            loc: clean(r.loc, 100),
+            title: clean(r.title, 160),
+            points: (r.points || [])
+              .slice(0, 12)
+              .map((p) => clean(p, 500))
+              .filter(Boolean)
+          }))
+          .filter((r) => r.title || r.org),
+        competencies: (draft.competencies || [])
+          .slice(0, 6)
+          .map((c) => ({
+            head: clean(c.head, 80),
+            items: (c.items || [])
+              .slice(0, 15)
+              .map((i) => clean(i, 120))
+              .filter(Boolean)
+          }))
+          .filter((c) => c.head || c.items.length),
+        education: (draft.education || [])
+          .slice(0, 15)
+          .map((e) => ({
+            year: clean(e.year, 40),
+            title: clean(e.title, 180),
+            sub: clean(e.sub, 200)
+          }))
+          .filter((e) => e.title),
+        recognition: (draft.recognition || [])
+          .slice(0, 20)
+          .map((r) => ({
+            year: clean(r.year, 40),
+            title: clean(r.title, 180),
+            sub: clean(r.sub, 500)
+          }))
+          .filter((r) => r.title)
+      };
+    }
+
+    function renderCvEditor(statusMsg = '', statusIsError = false) {
+      if (!editorDraft) return;
+      cvEditorContainer.replaceChildren();
+
+      const root = document.createElement('div');
+      root.className = 'cv-editor';
+
+      // 1. Header & Summary
+      const headerBlock = document.createElement('div');
+      headerBlock.className = 'cv-editor-block';
+      const headerHead = document.createElement('div');
+      headerHead.className = 'cv-editor-block-head';
+      const headerTitle = document.createElement('div');
+      headerTitle.className = 'cv-editor-block-title';
+      headerTitle.textContent = 'Header & Summary';
+      headerHead.appendChild(headerTitle);
+      headerBlock.appendChild(headerHead);
+
+      headerBlock.appendChild(
+        createEditorField('Full name', editorDraft.fullName, (v) => { editorDraft.fullName = v; }, { maxLength: 120 })
+      );
+      headerBlock.appendChild(
+        createEditorField('Header details (location, links)', editorDraft.subtitle, (v) => { editorDraft.subtitle = v; }, { maxLength: 300 })
+      );
+      headerBlock.appendChild(
+        createEditorField('Executive summary', editorDraft.summary, (v) => { editorDraft.summary = v; }, { multiline: true, rows: 4, maxLength: 1500 })
+      );
+      headerBlock.appendChild(
+        createEditorField('PDF footer note', editorDraft.footerNote, (v) => { editorDraft.footerNote = v; }, { maxLength: 300 })
+      );
+      root.appendChild(headerBlock);
+
+      // 2. Highlights
+      const hlBlock = document.createElement('div');
+      hlBlock.className = 'cv-editor-block';
+      const hlHead = document.createElement('div');
+      hlHead.className = 'cv-editor-block-head';
+      const hlTitle = document.createElement('div');
+      hlTitle.className = 'cv-editor-block-title';
+      hlTitle.textContent = 'Highlights (shown in top bar)';
+      const addHlBtn = document.createElement('button');
+      addHlBtn.type = 'button';
+      addHlBtn.className = 'text-action';
+      addHlBtn.textContent = '+ Add highlight';
+      addHlBtn.addEventListener('click', () => {
+        if (editorDraft.highlights.length >= 6) return;
+        editorDraft.highlights.push({ value: '', label: '' });
+        renderCvEditor();
+      });
+      hlHead.appendChild(hlTitle);
+      hlHead.appendChild(addHlBtn);
+      hlBlock.appendChild(hlHead);
+
+      editorDraft.highlights.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'cv-editor-card';
+        const cardHead = document.createElement('div');
+        cardHead.className = 'cv-editor-card-head';
+        const idxLbl = document.createElement('span');
+        idxLbl.textContent = `Highlight ${idx + 1}`;
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'text-action';
+        delBtn.textContent = 'Remove';
+        delBtn.addEventListener('click', () => {
+          editorDraft.highlights.splice(idx, 1);
+          renderCvEditor();
+        });
+        cardHead.appendChild(idxLbl);
+        cardHead.appendChild(delBtn);
+        card.appendChild(cardHead);
+
+        const row = document.createElement('div');
+        row.className = 'cv-gate-row';
+        row.appendChild(createEditorField('Value', item.value, (v) => { item.value = v; }, { maxLength: 60 }));
+        row.appendChild(createEditorField('Label', item.label, (v) => { item.label = v; }, { maxLength: 120 }));
+        card.appendChild(row);
+        hlBlock.appendChild(card);
+      });
+      root.appendChild(hlBlock);
+
+      // 3. Experience
+      const expBlock = document.createElement('div');
+      expBlock.className = 'cv-editor-block';
+      const expHead = document.createElement('div');
+      expHead.className = 'cv-editor-block-head';
+      const expTitle = document.createElement('div');
+      expTitle.className = 'cv-editor-block-title';
+      expTitle.textContent = 'Experience';
+      const addExpBtn = document.createElement('button');
+      addExpBtn.type = 'button';
+      addExpBtn.className = 'text-action';
+      addExpBtn.textContent = '+ Add role';
+      addExpBtn.addEventListener('click', () => {
+        if (editorDraft.experience.length >= 20) return;
+        editorDraft.experience.unshift({ date: '', org: '', loc: '', title: '', points: [''] });
+        renderCvEditor();
+      });
+      expHead.appendChild(expTitle);
+      expHead.appendChild(addExpBtn);
+      expBlock.appendChild(expHead);
+
+      editorDraft.experience.forEach((role, idx) => {
+        const card = document.createElement('div');
+        card.className = 'cv-editor-card';
+        const cardHead = document.createElement('div');
+        cardHead.className = 'cv-editor-card-head';
+        const lbl = document.createElement('span');
+        lbl.textContent = role.title || role.org || `Role ${idx + 1}`;
+        const actions = document.createElement('div');
+        actions.className = 'cv-editor-card-actions';
+        if (idx > 0) {
+          const upBtn = document.createElement('button');
+          upBtn.type = 'button';
+          upBtn.className = 'text-action';
+          upBtn.textContent = 'Move up';
+          upBtn.addEventListener('click', () => {
+            const [moved] = editorDraft.experience.splice(idx, 1);
+            editorDraft.experience.splice(idx - 1, 0, moved);
+            renderCvEditor();
+          });
+          actions.appendChild(upBtn);
+        }
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'text-action';
+        delBtn.textContent = 'Remove';
+        delBtn.addEventListener('click', () => {
+          editorDraft.experience.splice(idx, 1);
+          renderCvEditor();
+        });
+        actions.appendChild(delBtn);
+        cardHead.appendChild(lbl);
+        cardHead.appendChild(actions);
+        card.appendChild(cardHead);
+
+        card.appendChild(createEditorField('Role title', role.title, (v) => { role.title = v; }, { maxLength: 160 }));
+        const metaRow = document.createElement('div');
+        metaRow.className = 'cv-editor-grid-3';
+        metaRow.appendChild(createEditorField('Organization', role.org, (v) => { role.org = v; }, { maxLength: 120 }));
+        metaRow.appendChild(createEditorField('Location', role.loc, (v) => { role.loc = v; }, { maxLength: 100 }));
+        metaRow.appendChild(createEditorField('Dates', role.date, (v) => { role.date = v; }, { maxLength: 80 }));
+        card.appendChild(metaRow);
+
+        card.appendChild(
+          createEditorField(
+            'Key accomplishments (one per line)',
+            (role.points || []).join('\n'),
+            (v) => { role.points = v.split('\n'); },
+            { multiline: true, rows: 4 }
+          )
+        );
+        expBlock.appendChild(card);
+      });
+      root.appendChild(expBlock);
+
+      // 4. Core Competencies
+      const compBlock = document.createElement('div');
+      compBlock.className = 'cv-editor-block';
+      const compHead = document.createElement('div');
+      compHead.className = 'cv-editor-block-head';
+      const compTitle = document.createElement('div');
+      compTitle.className = 'cv-editor-block-title';
+      compTitle.textContent = 'Core Competencies';
+      const addCompBtn = document.createElement('button');
+      addCompBtn.type = 'button';
+      addCompBtn.className = 'text-action';
+      addCompBtn.textContent = '+ Add group';
+      addCompBtn.addEventListener('click', () => {
+        if (editorDraft.competencies.length >= 6) return;
+        editorDraft.competencies.push({ head: '', items: [] });
+        renderCvEditor();
+      });
+      compHead.appendChild(compTitle);
+      compHead.appendChild(addCompBtn);
+      compBlock.appendChild(compHead);
+
+      editorDraft.competencies.forEach((col, idx) => {
+        const card = document.createElement('div');
+        card.className = 'cv-editor-card';
+        const cardHead = document.createElement('div');
+        cardHead.className = 'cv-editor-card-head';
+        const lbl = document.createElement('span');
+        lbl.textContent = col.head || `Group ${idx + 1}`;
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'text-action';
+        delBtn.textContent = 'Remove';
+        delBtn.addEventListener('click', () => {
+          editorDraft.competencies.splice(idx, 1);
+          renderCvEditor();
+        });
+        cardHead.appendChild(lbl);
+        cardHead.appendChild(delBtn);
+        card.appendChild(cardHead);
+
+        card.appendChild(createEditorField('Category heading', col.head, (v) => { col.head = v; }, { maxLength: 80 }));
+        card.appendChild(
+          createEditorField(
+            'Items (one per line)',
+            (col.items || []).join('\n'),
+            (v) => { col.items = v.split('\n'); },
+            { multiline: true, rows: 4 }
+          )
+        );
+        compBlock.appendChild(card);
+      });
+      root.appendChild(compBlock);
+
+      // 5. Education & Certifications
+      const eduBlock = document.createElement('div');
+      eduBlock.className = 'cv-editor-block';
+      const eduHead = document.createElement('div');
+      eduHead.className = 'cv-editor-block-head';
+      const eduTitle = document.createElement('div');
+      eduTitle.className = 'cv-editor-block-title';
+      eduTitle.textContent = 'Education & Certifications';
+      const addEduBtn = document.createElement('button');
+      addEduBtn.type = 'button';
+      addEduBtn.className = 'text-action';
+      addEduBtn.textContent = '+ Add entry';
+      addEduBtn.addEventListener('click', () => {
+        if (editorDraft.education.length >= 15) return;
+        editorDraft.education.unshift({ year: '', title: '', sub: '' });
+        renderCvEditor();
+      });
+      eduHead.appendChild(eduTitle);
+      eduHead.appendChild(addEduBtn);
+      eduBlock.appendChild(eduHead);
+
+      editorDraft.education.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'cv-editor-card';
+        const cardHead = document.createElement('div');
+        cardHead.className = 'cv-editor-card-head';
+        const lbl = document.createElement('span');
+        lbl.textContent = item.title || `Education ${idx + 1}`;
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'text-action';
+        delBtn.textContent = 'Remove';
+        delBtn.addEventListener('click', () => {
+          editorDraft.education.splice(idx, 1);
+          renderCvEditor();
+        });
+        cardHead.appendChild(lbl);
+        cardHead.appendChild(delBtn);
+        card.appendChild(cardHead);
+
+        const row = document.createElement('div');
+        row.className = 'cv-gate-row';
+        row.appendChild(createEditorField('Year', item.year, (v) => { item.year = v; }, { maxLength: 40 }));
+        row.appendChild(createEditorField('Institution / details', item.sub, (v) => { item.sub = v; }, { maxLength: 200 }));
+        card.appendChild(createEditorField('Degree or certificate', item.title, (v) => { item.title = v; }, { maxLength: 180 }));
+        card.appendChild(row);
+        eduBlock.appendChild(card);
+      });
+      root.appendChild(eduBlock);
+
+      // 6. Patents & Recognition
+      const recBlock = document.createElement('div');
+      recBlock.className = 'cv-editor-block';
+      const recHead = document.createElement('div');
+      recHead.className = 'cv-editor-block-head';
+      const recTitle = document.createElement('div');
+      recTitle.className = 'cv-editor-block-title';
+      recTitle.textContent = 'Patents & Recognition';
+      const addRecBtn = document.createElement('button');
+      addRecBtn.type = 'button';
+      addRecBtn.className = 'text-action';
+      addRecBtn.textContent = '+ Add entry';
+      addRecBtn.addEventListener('click', () => {
+        if (editorDraft.recognition.length >= 20) return;
+        editorDraft.recognition.unshift({ year: '', title: '', sub: '' });
+        renderCvEditor();
+      });
+      recHead.appendChild(recTitle);
+      recHead.appendChild(addRecBtn);
+      recBlock.appendChild(recHead);
+
+      editorDraft.recognition.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'cv-editor-card';
+        const cardHead = document.createElement('div');
+        cardHead.className = 'cv-editor-card-head';
+        const lbl = document.createElement('span');
+        lbl.textContent = item.title || `Recognition ${idx + 1}`;
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'text-action';
+        delBtn.textContent = 'Remove';
+        delBtn.addEventListener('click', () => {
+          editorDraft.recognition.splice(idx, 1);
+          renderCvEditor();
+        });
+        cardHead.appendChild(lbl);
+        cardHead.appendChild(delBtn);
+        card.appendChild(cardHead);
+
+        const row = document.createElement('div');
+        row.className = 'cv-gate-row';
+        row.appendChild(createEditorField('Year or label', item.year, (v) => { item.year = v; }, { maxLength: 40 }));
+        row.appendChild(createEditorField('Title', item.title, (v) => { item.title = v; }, { maxLength: 180 }));
+        card.appendChild(row);
+        card.appendChild(createEditorField('Description', item.sub, (v) => { item.sub = v; }, { multiline: true, rows: 2, maxLength: 500 }));
+        recBlock.appendChild(card);
+      });
+      root.appendChild(recBlock);
+
+      // Save bar
+      const footer = document.createElement('div');
+      footer.className = 'cv-editor-footer';
+      const saveBtn = document.createElement('button');
+      saveBtn.type = 'button';
+      saveBtn.className = 'cv-submit-btn';
+      saveBtn.textContent = 'Save & Update PDF';
+      const statusEl = document.createElement('div');
+      statusEl.className = `cv-gate-status${statusIsError ? ' is-error' : ''}`;
+      statusEl.textContent = statusMsg;
+
+      saveBtn.addEventListener('click', async () => {
+        if (!auth?.currentUser || !isOwnerUser(auth.currentUser)) return;
+        const normalized = normalizeEditorDraft(editorDraft);
+        if (!normalized.fullName) {
+          statusEl.textContent = 'Full name is required.';
+          statusEl.classList.add('is-error');
+          return;
+        }
+
+        saveBtn.disabled = true;
+        saveBtn.textContent = 'Saving...';
+        statusEl.textContent = '';
+        statusEl.classList.remove('is-error');
+
+        try {
+          try {
+            await setDoc(doc(db, 'private_cv', 'current'), {
+              ...normalized,
+              updatedAt: serverTimestamp()
+            });
+          } catch (fsError) {
+            handleFirestoreError(fsError, OperationType.WRITE, 'private_cv/current');
+          }
+
+          const idToken = await auth.currentUser.getIdToken();
+          const resp = await fetch('/api/cv/update', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${idToken}`
+            },
+            body: JSON.stringify(normalized)
+          });
+          if (!resp.ok) {
+            const errData = await resp.json().catch(() => ({}));
+            throw new Error(errData.error || 'Could not regenerate PDF.');
+          }
+          const result = await resp.json();
+          editorDraft = structuredClone(result.cv || normalized);
+          renderCvEditor('Saved. Your downloadable CV PDF has been updated.');
+        } catch (err) {
+          saveBtn.disabled = false;
+          saveBtn.textContent = 'Save & Update PDF';
+          statusEl.textContent = err instanceof Error && !err.message.startsWith('{')
+            ? err.message
+            : 'Unable to save changes right now.';
+          statusEl.classList.add('is-error');
+        }
+      });
+
+      footer.appendChild(saveBtn);
+      footer.appendChild(statusEl);
+      root.appendChild(footer);
+
+      cvEditorContainer.appendChild(root);
+    }
+
+    async function loadOwnerCvEditor() {
+      if (!auth?.currentUser || !isOwnerUser(auth.currentUser)) return;
+      cvEditorContainer.replaceChildren();
+      const loading = document.createElement('div');
+      loading.className = 'cv-log-empty';
+      loading.textContent = 'Loading CV editor...';
+      cvEditorContainer.appendChild(loading);
+
+      try {
+        let loaded = null;
+        try {
+          const snap = await getDoc(doc(db, 'private_cv', 'current'));
+          if (snap.exists()) {
+            const data = snap.data();
+            loaded = normalizeEditorDraft(data);
+          }
+        } catch (fsError) {
+          handleFirestoreError(fsError, OperationType.GET, 'private_cv/current');
+        }
+
+        if (!loaded) {
+          const idToken = await auth.currentUser.getIdToken();
+          const resp = await fetch('/api/cv/owner-data', {
+            headers: { Authorization: `Bearer ${idToken}` }
+          });
+          if (!resp.ok) {
+            throw new Error('Could not load CV data.');
+          }
+          loaded = normalizeEditorDraft(await resp.json());
+        }
+
+        editorDraft = structuredClone(loaded);
+        renderCvEditor();
+      } catch (err) {
+        cvEditorContainer.replaceChildren();
+        const errEl = document.createElement('div');
+        errEl.className = 'cv-log-empty';
+        errEl.textContent = err instanceof Error && !err.message.startsWith('{')
+          ? err.message
+          : 'Could not load CV editor.';
+        cvEditorContainer.appendChild(errEl);
+      }
+    }
+
+    function setOwnerPanel(panel) {
+      activeOwnerPanel = panel;
+      const isEdit = panel === 'edit';
+      ownerEditBtn.classList.toggle('is-active', isEdit);
+      ownerLogBtn.classList.toggle('is-active', !isEdit);
+      cvEditorContainer.hidden = !isEdit;
+      cvLogContainer.hidden = isEdit;
+      ownerRefreshBtn.hidden = isEdit;
+      ownerExportBtn.hidden = isEdit;
+
+      if (isEdit) {
+        loadOwnerCvEditor();
+      } else {
+        loadOwnerLogs();
+      }
+    }
+
+    async function initFirebase() {
+      const cfg = await fetch('/firebase-applet-config.json').then((r) => {
+        if (!r.ok) throw new Error('Failed to load Firebase configuration.');
+        return r.json();
+      });
+      app = initializeApp(cfg);
+      auth = getAuth(app);
+      db = getFirestore(app, cfg.firestoreDatabaseId);
+      googleProvider = new GoogleAuthProvider();
+
+      // Startup Firestore connection validation
+      try {
+        await getDocFromServer(doc(db, 'test', 'connection'));
+      } catch (error) {
+        if (error instanceof Error && error.message.includes('the client is offline')) {
+          console.error('Please check your Firebase configuration.');
+        }
+      }
+
+      onAuthStateChanged(auth, (user) => {
+        if (!user) {
+          cvOwnerStatus.textContent = 'Owner access';
+          ownerSignInBtn.hidden = false;
+          ownerEditBtn.hidden = true;
+          ownerLogBtn.hidden = true;
+          ownerDownloadBtn.hidden = true;
+          ownerRefreshBtn.hidden = true;
+          ownerExportBtn.hidden = true;
+          ownerSignOutBtn.hidden = true;
+          cvEditorContainer.hidden = true;
+          cvLogContainer.hidden = true;
+          editorDraft = null;
+          cachedLogs = [];
+          return;
+        }
+
+        ownerSignInBtn.hidden = true;
+        ownerSignOutBtn.hidden = false;
+
+        if (isOwnerUser(user)) {
+          cvOwnerStatus.textContent = `Signed in as ${user.email}`;
+          ownerEditBtn.hidden = false;
+          ownerLogBtn.hidden = false;
+          ownerDownloadBtn.hidden = false;
+          setOwnerPanel(activeOwnerPanel);
+        } else {
+          cvOwnerStatus.textContent = `Signed in as ${user.email} (owner access required)`;
+          ownerEditBtn.hidden = true;
+          ownerLogBtn.hidden = true;
+          ownerDownloadBtn.hidden = true;
+          ownerRefreshBtn.hidden = true;
+          ownerExportBtn.hidden = true;
+          cvEditorContainer.hidden = true;
+          cvLogContainer.hidden = true;
+          editorDraft = null;
+          cachedLogs = [];
+        }
+      });
+    }
+
+    initFirebase().catch((err) => {
+      console.error('Firebase initialization failed:', err);
+    });
+
+    cvGateForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!db) {
+        setGateStatus('Service is still initializing. Please try again in a moment.', true);
+        return;
+      }
+
+      const email = cvEmailInput.value.trim().slice(0, MAX_EMAIL_LEN);
+      const name = cvNameInput.value.trim().slice(0, MAX_NAME_LEN);
+      const organization = cvOrgInput.value.trim().slice(0, MAX_ORG_LEN);
+
+      if (email.length < 5 || !EMAIL_REGEX.test(email)) {
+        setGateStatus('Please enter a valid email address.', true);
+        cvEmailInput.focus();
+        return;
+      }
+
+      cvSubmitBtn.disabled = true;
+      cvSubmitBtn.textContent = 'Preparing PDF...';
+      setGateStatus('');
+
+      try {
+        let docRef;
+        try {
+          docRef = await addDoc(collection(db, 'cv_requests'), {
+            email,
+            name,
+            organization,
+            createdAt: serverTimestamp()
+          });
+        } catch (fsError) {
+          handleFirestoreError(fsError, OperationType.CREATE, 'cv_requests');
+        }
+
+        await fetchCvPdf(email, docRef.id);
+        setGateStatus('Thank you for your interest. Your PDF download has started.');
+        cvRedownloadBtn.hidden = false;
+
+        if (auth?.currentUser && isOwnerUser(auth.currentUser) && activeOwnerPanel === 'log') {
+          loadOwnerLogs();
+        }
+      } catch (err) {
+        const msg = err instanceof Error && !err.message.startsWith('{')
+          ? err.message
+          : 'Could not complete your request. Please check your email and try again.';
+        setGateStatus(msg, true);
+      } finally {
+        cvSubmitBtn.disabled = false;
+        cvSubmitBtn.textContent = 'Download CV (PDF)';
+      }
+    });
+
+    cvRedownloadBtn.addEventListener('click', () => {
+      if (lastBlobUrl) {
+        triggerPdfDownload(lastBlobUrl);
+      }
+    });
+
+    ownerSignInBtn.addEventListener('click', async () => {
+      if (!auth || !googleProvider) return;
+      try {
+        await signInWithPopup(auth, googleProvider);
+      } catch (err) {
+        console.error('Owner sign-in failed:', err);
+      }
+    });
+
+    ownerSignOutBtn.addEventListener('click', async () => {
+      if (!auth) return;
+      await signOut(auth);
+    });
+
+    ownerEditBtn.addEventListener('click', () => {
+      setOwnerPanel('edit');
+    });
+
+    ownerLogBtn.addEventListener('click', () => {
+      setOwnerPanel('log');
+    });
+
+    ownerRefreshBtn.addEventListener('click', () => {
+      loadOwnerLogs();
+    });
+
+    ownerExportBtn.addEventListener('click', () => {
+      exportLogsCsv();
+    });
+
+    ownerDownloadBtn.addEventListener('click', async () => {
+      if (!auth?.currentUser || !isOwnerUser(auth.currentUser)) return;
+      try {
+        await fetchCvPdf(auth.currentUser.email, 'owner');
+      } catch (err) {
+        setGateStatus(err instanceof Error ? err.message : 'Download failed.', true);
+      }
     });
   </script>
 </body>

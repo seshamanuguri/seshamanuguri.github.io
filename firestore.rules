@@ -1,0 +1,143 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: default-deny all collections unless explicitly matched below
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable primitives
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'manugurisesha@gmail.com';
+    }
+
+    function isBoundedMapList(listVal, maxItems) {
+      return listVal is list
+        && listVal.size() <= maxItems
+        && (listVal.size() == 0 || listVal[0] is map);
+    }
+
+    // Validation blueprint synchronized verbatim with firebase-blueprint.json
+    function isValidCvRequest(data) {
+      return data.keys().hasAll(['email', 'name', 'organization', 'createdAt'])
+        && data.keys().hasOnly(['email', 'name', 'organization', 'createdAt'])
+        && data.email is string
+        && data.email.size() >= 5
+        && data.email.size() <= 254
+        && data.email.matches('^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$')
+        && data.name is string
+        && data.name.size() <= 120
+        && data.organization is string
+        && data.organization.size() <= 160
+        && data.createdAt is timestamp;
+    }
+
+    function isValidCvDocument(data) {
+      return data.keys().hasAll([
+          'fullName',
+          'subtitle',
+          'summary',
+          'footerNote',
+          'highlights',
+          'experience',
+          'competencies',
+          'education',
+          'recognition',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'fullName',
+          'subtitle',
+          'summary',
+          'footerNote',
+          'highlights',
+          'experience',
+          'competencies',
+          'education',
+          'recognition',
+          'updatedAt'
+        ])
+        && data.fullName is string
+        && data.fullName.size() >= 1
+        && data.fullName.size() <= 120
+        && data.subtitle is string
+        && data.subtitle.size() <= 300
+        && data.summary is string
+        && data.summary.size() <= 1500
+        && data.footerNote is string
+        && data.footerNote.size() <= 300
+        && isBoundedMapList(data.highlights, 6)
+        && isBoundedMapList(data.experience, 20)
+        && isBoundedMapList(data.competencies, 6)
+        && isBoundedMapList(data.education, 15)
+        && isBoundedMapList(data.recognition, 20)
+        && data.updatedAt is timestamp;
+    }
+
+    // CV download requests:
+    // - Public visitors may create a strictly validated, immutable record
+    // - Only the verified site owner (admin) may read or delete records (strict PII isolation)
+    match /cv_requests/{requestId} {
+      allow get: if isValidId(requestId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(requestId)
+        && isValidCvRequest(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(requestId) && isAdmin();
+    }
+
+    // Private editable CV document:
+    // - Strictly restricted to the verified site owner (no public read or write)
+    match /private_cv/{docId} {
+      allow get: if isAdmin() && isValidId(docId) && docId == 'current';
+      allow list: if false;
+      allow create: if isAdmin()
+        && isValidId(docId)
+        && docId == 'current'
+        && isValidCvDocument(incoming())
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(docId)
+        && docId == 'current'
+        && isValidCvDocument(incoming())
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'fullName',
+          'subtitle',
+          'summary',
+          'footerNote',
+          'highlights',
+          'experience',
+          'competencies',
+          'education',
+          'recognition',
+          'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(docId) && docId == 'current';
+    }
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "fullName": "Sesha Manuguri, PhD",
+  "subtitle": "Espoo, Finland  ·  Finnish & EU Permanent Residence  ·  www.seshamanuguri.com  ·  linkedin.com/in/sesha-manuguri",
+  "summary": "I am a soft-matter chemist and R&D technical lead (PhD) working in augmented reality waveguide development, with 7+ years across academic nanophotonics research and industrial manufacturing in Europe and Asia. My work focuses on system architecture, technology roadmapping, and design for manufacturing.",
+  "footerNote": "Shared via www.seshamanuguri.com — thank you for your interest.",
+  "highlights": [
+    { "value": "7+ years", "label": "Academic & industrial R&D" },
+    { "value": "2 days to 20 min", "label": "Slanted 2D grating NIL breakthrough" },
+    { "value": "2 patent filings", "label": "Waveguide lithography & thin films" }
+  ],
+  "experience": [
+    {
+      "date": "Apr 2026 – Present",
+      "org": "Dispelix",
+      "loc": "Espoo, Finland",
+      "title": "Senior R&D Engineer & Technical Lead",
+      "points": [
+        "Manage Head-Up Display (HUD) product development for US and European enterprise customers, spanning technology roadmaps, vendor selection, and European contract manufacturing.",
+        "Lead Process Design Kit (PDK) development to expand the optical design scope and standardize manufacturing parameters for diffractive waveguides.",
+        "Translate customer optical design specifications into scalable production processes with manufacturing partners in China, keeping engineering teams in Finland and partner fabs aligned on process and quality."
+      ]
+    },
+    {
+      "date": "Feb 2024 – Apr 2026",
+      "org": "Dispelix",
+      "loc": "Espoo, Finland",
+      "title": "Manufacturing Engineer & Technical Lead",
+      "points": [
+        "Led diffractive waveguide R&D on high-refractive-index substrates for a US customer, delivering 3 proof-of-concept prototypes in 10 months.",
+        "Developed nanoimprint processes for slanted 2D gratings, cutting fabrication time from 2 days to 20 minutes, raising waveguide efficiency by 30%, and yielding 1 patent filing.",
+        "Managed European manufacturing partners to deliver 150 plastic AR waveguides and developed a single-sided, low-bow 365 nm UV LED optical hardcoat that secured follow-on commercial orders."
+      ]
+    },
+    {
+      "date": "Sep 2022 – Aug 2023",
+      "org": "Microsoft",
+      "loc": "Espoo, Finland",
+      "title": "Materials Processing Engineer",
+      "points": [
+        "Coordinated international supplier collaborations to qualify an alternative, production-grade nanoimprint working stamp material.",
+        "Executed R&D builds and optical characterization across design and back-end teams, validating performance while reducing build cycle times by 30%."
+      ]
+    },
+    {
+      "date": "Dec 2019 – Aug 2022\nAug 2023 – Jan 2024",
+      "org": "Aalto University",
+      "loc": "Espoo, Finland",
+      "title": "Postdoctoral Researcher",
+      "points": [
+        "Developed PVD and ALD optical metasurfaces and nanoparticle color filters that cut visible-region reflection by 95%, yielding an invention disclosure and peer-reviewed publications.",
+        "Supervised PhD and MSc students across photonics and process engineering projects."
+      ]
+    }
+  ],
+  "competencies": [
+    {
+      "head": "Architecture",
+      "items": [
+        "Process Design Kits (PDK)",
+        "Technology Roadmapping",
+        "Design for Manufacturing",
+        "Optical System Architecture"
+      ]
+    },
+    {
+      "head": "Manufacturing",
+      "items": [
+        "Nanoimprint Lithography (NIL)",
+        "Slanted 2D Gratings",
+        "Thin-Film Deposition (PVD, ALD)",
+        "Etching & Diffractive Waveguides",
+        "Metrology (AFM, SEM, Optical)"
+      ]
+    },
+    {
+      "head": "Leadership",
+      "items": [
+        "Europe & China Fab Coordination",
+        "International Supplier Management",
+        "Technical Procurement",
+        "Project Management (Google)",
+        "Academic Supervision"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "year": "2022",
+      "title": "Google Project Management Professional Certificate",
+      "sub": ""
+    },
+    {
+      "year": "2020",
+      "title": "PhD in Chemistry",
+      "sub": "The University of Auckland, New Zealand"
+    },
+    {
+      "year": "2014",
+      "title": "MSc in Molecular Science and Engineering",
+      "sub": "KTH Royal Institute of Technology, Sweden"
+    }
+  ],
+  "recognition": [
+    {
+      "year": "Patents & IP",
+      "title": "Optical Thin Films & Waveguide Lithography",
+      "sub": "Patent applications filed on light-controlled deterministic color generation with optical thin-film coatings (Aalto University) and high-index diffractive waveguide lithography (Dispelix)."
+    },
+    {
+      "year": "2020",
+      "title": "Horizon 2020 MSCA Seal of Excellence",
+      "sub": "Awarded under Marie Sklodowska-Curie Actions, European Commission."
+    },
+    {
+      "year": "2019",
+      "title": "Australian Synchrotron Grant (AUD 35,314)",
+      "sub": "Co-authored and executed a synchrotron beam-time research project."
+    },
+    {
+      "year": "2015–2019",
+      "title": "Doctoral Fellowships & Symposium Awards",
+      "sub": "The University of Auckland and MacDiarmid Institute Doctoral Fellowships; Best Poster Awards at international symposia in Lyon and Auckland (2017–2018)."
+    }
+  ]
+}

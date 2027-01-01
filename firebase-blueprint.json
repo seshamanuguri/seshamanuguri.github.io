@@ -1,0 +1,110 @@
+{
+  "entities": {
+    "CvRequest": {
+      "title": "CV Download Request",
+      "description": "An email-gated request submitted by a visitor to download Sesha Manuguri's CV.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 254,
+          "pattern": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$",
+          "description": "Requester email address."
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Optional requester name."
+        },
+        "organization": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Optional requester organization or affiliation."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-assigned timestamp of when the CV was requested."
+        }
+      },
+      "required": ["email", "name", "organization", "createdAt"]
+    },
+    "CvDocument": {
+      "title": "Private CV Document",
+      "description": "Owner-editable structured CV data used to generate the private downloadable PDF.",
+      "type": "object",
+      "properties": {
+        "fullName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "CV header display name."
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "CV header location and links line."
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 1500,
+          "description": "Executive summary paragraph."
+        },
+        "footerNote": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Footer line printed at the bottom of the PDF."
+        },
+        "highlights": {
+          "type": "array",
+          "description": "Key metric highlights (max 6 items)."
+        },
+        "experience": {
+          "type": "array",
+          "description": "Work experience roles (max 20 items)."
+        },
+        "competencies": {
+          "type": "array",
+          "description": "Core competency groups (max 6 items)."
+        },
+        "education": {
+          "type": "array",
+          "description": "Education and certification entries (max 15 items)."
+        },
+        "recognition": {
+          "type": "array",
+          "description": "Patents, grants, and awards entries (max 20 items)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-assigned timestamp of the most recent edit."
+        }
+      },
+      "required": [
+        "fullName",
+        "subtitle",
+        "summary",
+        "footerNote",
+        "highlights",
+        "experience",
+        "competencies",
+        "education",
+        "recognition",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/cv_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/CvRequest" },
+      "description": "Write-only log of CV download requests readable and deletable exclusively by the site owner."
+    },
+    "/private_cv/{docId}": {
+      "schema": { "$ref": "#/entities/CvDocument" },
+      "description": "Private structured CV document readable and writable exclusively by the verified site owner."
+    }
+  }
+}
