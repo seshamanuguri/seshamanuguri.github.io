@@ -185,15 +185,19 @@ export function renderCvPdf(data, outPath = CV_PDF_PATH) {
       .font('Times-Roman')
       .fontSize(22)
       .fillColor(INK)
-      .text(pdfSafeText(data.fullName), LEFT, doc.y);
+      .text(pdfSafeText(data.fullName), LEFT, doc.y, { width: CONTENT_W, align: 'center' });
 
     if (data.subtitle) {
-      doc.moveDown(0.2);
+      doc.moveDown(0.25);
       doc
         .font('Helvetica')
         .fontSize(9)
         .fillColor(MUTED)
-        .text(pdfSafeText(data.subtitle), LEFT, doc.y, { width: CONTENT_W, lineGap: 2.5 });
+        .text(pdfSafeText(data.subtitle), LEFT, doc.y, {
+          width: CONTENT_W,
+          align: 'center',
+          lineGap: 3
+        });
     }
 
     doc.moveDown(0.8);

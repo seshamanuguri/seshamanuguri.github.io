@@ -98,19 +98,25 @@
 
     /* Header */
     header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 20px;
-      padding-bottom: 22px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      row-gap: 16px;
+      column-gap: 12px;
+      padding-bottom: 20px;
       border-bottom: 1px solid var(--rule);
-      margin-bottom: 64px;
+      margin-bottom: 56px;
       font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
     }
 
     .brand {
-      font-size: 15px;
-      font-weight: 500;
+      grid-column: 2;
+      grid-row: 1;
+      justify-self: center;
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 18px;
+      font-weight: 400;
+      letter-spacing: 0.01em;
       color: var(--text);
       text-decoration: none;
       white-space: nowrap;
@@ -118,10 +124,13 @@
     }
 
     nav {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      justify-self: center;
       display: flex;
       align-items: baseline;
-      gap: 18px;
-      margin-left: auto;
+      gap: 24px;
+      margin-left: 0;
     }
 
     nav a {
@@ -144,6 +153,9 @@
     }
 
     .theme-toggle {
+      grid-column: 3;
+      grid-row: 1;
+      justify-self: end;
       background: none;
       border: 1px solid var(--rule);
       border-radius: 3px;
@@ -815,6 +827,79 @@
       border-top: 1px solid var(--rule);
     }
 
+    /* Owner CV Preview Sheet */
+    .cv-preview-wrap {
+      margin-top: 24px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .cv-preview-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px 16px;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .cv-preview-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: baseline;
+    }
+
+    .cv-preview-sheet {
+      border: 1px solid var(--rule);
+      padding: 36px 32px 32px;
+      background: var(--bg);
+    }
+
+    .cv-preview-name {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1.3;
+      color: var(--text);
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .cv-preview-subtitle {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 12.5px;
+      line-height: 1.7;
+      color: var(--muted);
+      text-align: center;
+      white-space: pre-line;
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--text);
+    }
+
+    .cv-preview-footer-note {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 12px;
+      color: var(--subtle);
+      text-align: center;
+    }
+
+    .cv-preview-sheet .cv-date {
+      white-space: pre-line;
+    }
+
+    @media (max-width: 640px) {
+      .cv-preview-sheet {
+        padding: 24px 18px;
+      }
+    }
+
     /* Research */
     .research-themes {
       display: block;
@@ -1333,25 +1418,29 @@
         padding: 28px 20px 56px;
       }
       header {
-        display: grid;
-        grid-template-columns: 1fr auto;
-        align-items: baseline;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
         row-gap: 14px;
-        column-gap: 12px;
+        column-gap: 8px;
         padding-bottom: 16px;
         margin-bottom: 40px;
       }
       .brand {
-        grid-column: 1;
-        grid-row: 1;
-      }
-      .theme-toggle {
         grid-column: 2;
         grid-row: 1;
+        justify-self: center;
+        font-size: 16.5px;
+      }
+      .theme-toggle {
+        grid-column: 3;
+        grid-row: 1;
+        justify-self: end;
       }
       nav {
         grid-column: 1 / -1;
         grid-row: 2;
+        justify-self: stretch;
+        justify-content: safe center;
         margin-left: 0;
         gap: 16px;
         flex-wrap: nowrap;
@@ -1555,6 +1644,7 @@
             <div class="cv-owner-controls">
               <button type="button" class="text-action" id="ownerSignInBtn">Owner sign-in</button>
               <button type="button" class="text-action" id="ownerEditBtn" hidden>Edit CV</button>
+              <button type="button" class="text-action" id="ownerPreviewBtn" hidden>Preview CV</button>
               <button type="button" class="text-action" id="ownerLogBtn" hidden>Download log</button>
               <button type="button" class="text-action" id="ownerDownloadBtn" hidden>Download PDF</button>
               <button type="button" class="text-action" id="ownerRefreshBtn" hidden>Refresh</button>
@@ -1563,6 +1653,7 @@
             </div>
           </div>
           <div id="cvEditorContainer" hidden></div>
+          <div id="cvPreviewContainer" hidden></div>
           <div id="cvLogContainer" hidden></div>
         </div>
       </section>
@@ -2271,12 +2362,14 @@
     const cvOwnerStatus = document.getElementById('cvOwnerStatus');
     const ownerSignInBtn = document.getElementById('ownerSignInBtn');
     const ownerEditBtn = document.getElementById('ownerEditBtn');
+    const ownerPreviewBtn = document.getElementById('ownerPreviewBtn');
     const ownerLogBtn = document.getElementById('ownerLogBtn');
     const ownerDownloadBtn = document.getElementById('ownerDownloadBtn');
     const ownerRefreshBtn = document.getElementById('ownerRefreshBtn');
     const ownerExportBtn = document.getElementById('ownerExportBtn');
     const ownerSignOutBtn = document.getElementById('ownerSignOutBtn');
     const cvEditorContainer = document.getElementById('cvEditorContainer');
+    const cvPreviewContainer = document.getElementById('cvPreviewContainer');
     const cvLogContainer = document.getElementById('cvLogContainer');
 
     let app;
@@ -2287,6 +2380,8 @@
     let cachedLogs = [];
     let activeOwnerPanel = 'log';
     let editorDraft = null;
+    let hasUnsavedDraft = false;
+    let previewBannerMessage = '';
     let ownerModeRequested = false;
 
     function checkOwnerQuery() {
@@ -2517,7 +2612,10 @@
       if (options.placeholder) input.placeholder = options.placeholder;
       if (options.rows && options.multiline) input.rows = options.rows;
       input.value = value || '';
-      input.addEventListener('input', () => onChange(input.value));
+      input.addEventListener('input', () => {
+        hasUnsavedDraft = true;
+        onChange(input.value);
+      });
       wrap.appendChild(label);
       wrap.appendChild(input);
       return wrap;
@@ -2598,7 +2696,7 @@
         createEditorField('Full name', editorDraft.fullName, (v) => { editorDraft.fullName = v; }, { maxLength: 120 })
       );
       headerBlock.appendChild(
-        createEditorField('Header details (location, contact, links)', editorDraft.subtitle, (v) => { editorDraft.subtitle = v; }, { multiline: true, rows: 2, maxLength: 300 })
+        createEditorField('Header details (location, contact, links)', editorDraft.subtitle, (v) => { editorDraft.subtitle = v; }, { multiline: true, rows: 3, maxLength: 300 })
       );
       headerBlock.appendChild(
         createEditorField('Executive summary', editorDraft.summary, (v) => { editorDraft.summary = v; }, { multiline: true, rows: 4, maxLength: 1500 })
@@ -2892,6 +2990,14 @@
       saveBtn.type = 'button';
       saveBtn.className = 'cv-submit-btn';
       saveBtn.textContent = 'Save & Update PDF';
+      const previewDraftBtn = document.createElement('button');
+      previewDraftBtn.type = 'button';
+      previewDraftBtn.className = 'inline-btn';
+      previewDraftBtn.textContent = 'Preview CV';
+      previewDraftBtn.addEventListener('click', () => {
+        previewBannerMessage = '';
+        setOwnerPanel('preview');
+      });
       const statusEl = document.createElement('div');
       statusEl.className = `cv-gate-status${statusIsError ? ' is-error' : ''}`;
       statusEl.textContent = statusMsg;
@@ -2935,7 +3041,10 @@
           }
           const result = await resp.json();
           editorDraft = structuredClone(result.cv || normalized);
-          renderCvEditor('Saved. Your downloadable CV PDF has been updated.');
+          hasUnsavedDraft = false;
+          previewBannerMessage = 'Saved. Your downloadable CV PDF has been updated.';
+          setOwnerPanel('preview');
+          cvOwnerSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
         } catch (err) {
           saveBtn.disabled = false;
           saveBtn.textContent = 'Save & Update PDF';
@@ -2947,68 +3056,411 @@
       });
 
       footer.appendChild(saveBtn);
+      footer.appendChild(previewDraftBtn);
       footer.appendChild(statusEl);
       root.appendChild(footer);
 
       cvEditorContainer.appendChild(root);
     }
 
-    async function loadOwnerCvEditor() {
-      if (!auth?.currentUser || !isOwnerUser(auth.currentUser)) return;
-      cvEditorContainer.replaceChildren();
+    function renderCvPreview() {
+      if (!editorDraft) return;
+      const data = normalizeEditorDraft(editorDraft);
+      cvPreviewContainer.replaceChildren();
+
+      const wrap = document.createElement('div');
+      wrap.className = 'cv-preview-wrap';
+
+      const topbar = document.createElement('div');
+      topbar.className = 'cv-preview-topbar';
+      const note = document.createElement('span');
+      if (previewBannerMessage) {
+        note.textContent = previewBannerMessage;
+      } else if (hasUnsavedDraft) {
+        note.textContent = 'Previewing unsaved changes — click Back to editor to save and update the PDF.';
+      } else {
+        note.textContent = 'Live preview matching your current downloadable PDF.';
+      }
+
+      const actions = document.createElement('div');
+      actions.className = 'cv-preview-actions';
+
+      const backEditBtn = document.createElement('button');
+      backEditBtn.type = 'button';
+      backEditBtn.className = 'inline-btn';
+      backEditBtn.textContent = 'Back to editor';
+      backEditBtn.addEventListener('click', () => {
+        previewBannerMessage = '';
+        setOwnerPanel('edit');
+      });
+
+      const dlBtn = document.createElement('button');
+      dlBtn.type = 'button';
+      dlBtn.className = 'inline-btn';
+      dlBtn.textContent = 'Download PDF';
+      dlBtn.addEventListener('click', async () => {
+        if (!auth?.currentUser || !isOwnerUser(auth.currentUser)) return;
+        dlBtn.disabled = true;
+        try {
+          await fetchCvPdf(auth.currentUser.email, 'owner');
+        } catch (err) {
+          note.textContent = err instanceof Error ? err.message : 'Download failed.';
+        } finally {
+          dlBtn.disabled = false;
+        }
+      });
+
+      actions.appendChild(backEditBtn);
+      actions.appendChild(dlBtn);
+      topbar.appendChild(note);
+      topbar.appendChild(actions);
+      wrap.appendChild(topbar);
+
+      const sheet = document.createElement('article');
+      sheet.className = 'cv-preview-sheet';
+
+      const nameEl = document.createElement('div');
+      nameEl.className = 'cv-preview-name';
+      nameEl.textContent = data.fullName;
+      sheet.appendChild(nameEl);
+
+      if (data.subtitle) {
+        const subEl = document.createElement('div');
+        subEl.className = 'cv-preview-subtitle';
+        subEl.textContent = data.subtitle;
+        sheet.appendChild(subEl);
+      }
+
+      if (data.summary) {
+        const sumEl = document.createElement('p');
+        sumEl.className = 'cv-summary';
+        sumEl.textContent = data.summary;
+        sheet.appendChild(sumEl);
+      }
+
+      if (data.highlights.length) {
+        const hlGrid = document.createElement('div');
+        hlGrid.className = 'cv-highlights';
+        data.highlights.slice(0, 3).forEach((item) => {
+          const cell = document.createElement('div');
+          const val = document.createElement('div');
+          val.className = 'cv-highlight-val';
+          val.textContent = item.value;
+          const lbl = document.createElement('div');
+          lbl.className = 'cv-highlight-label';
+          lbl.textContent = item.label;
+          cell.appendChild(val);
+          cell.appendChild(lbl);
+          hlGrid.appendChild(cell);
+        });
+        sheet.appendChild(hlGrid);
+      }
+
+      if (data.experience.length) {
+        const group = document.createElement('div');
+        group.className = 'cv-group cv-group-first';
+        const title = document.createElement('div');
+        title.className = 'cv-group-title';
+        title.textContent = 'EXPERIENCE';
+        group.appendChild(title);
+
+        const timeline = document.createElement('div');
+        timeline.className = 'cv-timeline';
+        data.experience.forEach((role) => {
+          const row = document.createElement('div');
+          row.className = 'cv-row';
+
+          const rail = document.createElement('div');
+          rail.className = 'cv-rail';
+          if (role.date) {
+            const d = document.createElement('span');
+            d.className = 'cv-date';
+            d.textContent = role.date;
+            rail.appendChild(d);
+          }
+          if (role.org) {
+            const o = document.createElement('span');
+            o.className = 'cv-org';
+            o.textContent = role.org;
+            rail.appendChild(o);
+          }
+          if (role.loc) {
+            const l = document.createElement('span');
+            l.className = 'cv-loc';
+            l.textContent = role.loc;
+            rail.appendChild(l);
+          }
+
+          const body = document.createElement('div');
+          body.className = 'cv-body';
+          const rTitle = document.createElement('div');
+          rTitle.className = 'cv-role-title';
+          rTitle.textContent = role.title;
+          body.appendChild(rTitle);
+
+          if (role.points.length) {
+            const ul = document.createElement('ul');
+            ul.className = 'cv-points';
+            role.points.forEach((pt) => {
+              const li = document.createElement('li');
+              li.textContent = `– ${pt}`;
+              ul.appendChild(li);
+            });
+            body.appendChild(ul);
+          }
+
+          row.appendChild(rail);
+          row.appendChild(body);
+          timeline.appendChild(row);
+        });
+
+        group.appendChild(timeline);
+        sheet.appendChild(group);
+      }
+
+      if (data.competencies.length) {
+        const group = document.createElement('div');
+        group.className = 'cv-group';
+        const title = document.createElement('div');
+        title.className = 'cv-group-title';
+        title.textContent = 'CORE COMPETENCIES';
+        group.appendChild(title);
+
+        const grid = document.createElement('div');
+        grid.className = 'cv-skills-grid';
+        data.competencies.slice(0, 3).forEach((col) => {
+          const cell = document.createElement('div');
+          const head = document.createElement('div');
+          head.className = 'cv-skill-col-title';
+          head.textContent = col.head;
+          cell.appendChild(head);
+
+          const ul = document.createElement('ul');
+          ul.className = 'cv-skill-items';
+          col.items.forEach((it) => {
+            const li = document.createElement('li');
+            li.textContent = it;
+            ul.appendChild(li);
+          });
+          cell.appendChild(ul);
+          grid.appendChild(cell);
+        });
+        group.appendChild(grid);
+        sheet.appendChild(group);
+      }
+
+      if (data.education.length) {
+        const group = document.createElement('div');
+        group.className = 'cv-group';
+        const title = document.createElement('div');
+        title.className = 'cv-group-title';
+        title.textContent = 'EDUCATION & CERTIFICATIONS';
+        group.appendChild(title);
+
+        const ledger = document.createElement('div');
+        ledger.className = 'cv-ledger';
+        data.education.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'cv-ledger-row';
+          const yr = document.createElement('div');
+          yr.className = 'cv-date';
+          yr.textContent = item.year;
+          const info = document.createElement('div');
+          const t = document.createElement('div');
+          t.className = 'cv-ledger-title';
+          t.textContent = item.title;
+          info.appendChild(t);
+          if (item.sub) {
+            const s = document.createElement('div');
+            s.className = 'cv-ledger-sub';
+            s.textContent = item.sub;
+            info.appendChild(s);
+          }
+          row.appendChild(yr);
+          row.appendChild(info);
+          ledger.appendChild(row);
+        });
+        group.appendChild(ledger);
+        sheet.appendChild(group);
+      }
+
+      if (data.recognition.length) {
+        const group = document.createElement('div');
+        group.className = 'cv-group';
+        const title = document.createElement('div');
+        title.className = 'cv-group-title';
+        title.textContent = 'PATENTS & RECOGNITION';
+        group.appendChild(title);
+
+        const ledger = document.createElement('div');
+        ledger.className = 'cv-ledger';
+        data.recognition.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'cv-ledger-row';
+          const yr = document.createElement('div');
+          yr.className = 'cv-date';
+          yr.textContent = item.year;
+          const info = document.createElement('div');
+          const t = document.createElement('div');
+          t.className = 'cv-ledger-title';
+          t.textContent = item.title;
+          info.appendChild(t);
+          if (item.sub) {
+            const s = document.createElement('div');
+            s.className = 'cv-ledger-sub';
+            s.textContent = item.sub;
+            info.appendChild(s);
+          }
+          row.appendChild(yr);
+          row.appendChild(info);
+          ledger.appendChild(row);
+        });
+        group.appendChild(ledger);
+        sheet.appendChild(group);
+      }
+
+      if (data.footerNote) {
+        const fn = document.createElement('div');
+        fn.className = 'cv-preview-footer-note';
+        fn.textContent = data.footerNote;
+        sheet.appendChild(fn);
+      }
+
+      wrap.appendChild(sheet);
+      cvPreviewContainer.appendChild(wrap);
+    }
+
+    const LEGACY_SUBTITLES = new Set([
+      'Espoo, Finland · Finnish & EU Permanent Residence · www.seshamanuguri.com · linkedin.com/in/sesha-manuguri',
+      'Espoo, Finland · Finnish & EU Permanent Residence sharathmanuguri@gmail.com · +358 50 571 9565 · www.seshamanuguri.com · linkedin.com/in/sesha-manuguri'
+    ]);
+
+    function normalizeInlineSpaces(str) {
+      return String(str ?? '').replace(/\s+/g, ' ').trim();
+    }
+
+    async function ensureOwnerCvLoaded(targetContainer) {
+      if (!auth?.currentUser || !isOwnerUser(auth.currentUser)) return false;
+      if (editorDraft) return true;
+
+      targetContainer.replaceChildren();
       const loading = document.createElement('div');
       loading.className = 'cv-log-empty';
-      loading.textContent = 'Loading CV editor...';
-      cvEditorContainer.appendChild(loading);
+      loading.textContent = 'Loading CV...';
+      targetContainer.appendChild(loading);
 
       try {
-        let loaded = null;
+        let firestoreData = null;
         try {
           const snap = await getDoc(doc(db, 'private_cv', 'current'));
           if (snap.exists()) {
-            const data = snap.data();
-            loaded = normalizeEditorDraft(data);
+            firestoreData = normalizeEditorDraft(snap.data());
           }
         } catch (fsError) {
           handleFirestoreError(fsError, OperationType.GET, 'private_cv/current');
         }
 
-        if (!loaded) {
-          const idToken = await auth.currentUser.getIdToken();
+        let serverData = null;
+        const idToken = await auth.currentUser.getIdToken();
+        try {
           const resp = await fetch('/api/cv/owner-data', {
             headers: { Authorization: `Bearer ${idToken}` }
           });
-          if (!resp.ok) {
-            throw new Error('Could not load CV data.');
+          if (resp.ok) {
+            serverData = normalizeEditorDraft(await resp.json());
           }
-          loaded = normalizeEditorDraft(await resp.json());
+        } catch {
+          // Fall back to Firestore if server fetch fails
+        }
+
+        let loaded = firestoreData || serverData;
+        if (!loaded) {
+          throw new Error('Could not load CV data.');
+        }
+
+        // Upgrade legacy header formatting from serverData while preserving all other saved edits.
+        if (
+          firestoreData &&
+          serverData &&
+          LEGACY_SUBTITLES.has(normalizeInlineSpaces(firestoreData.subtitle)) &&
+          firestoreData.subtitle !== serverData.subtitle
+        ) {
+          loaded = { ...firestoreData, subtitle: serverData.subtitle };
+          try {
+            await setDoc(doc(db, 'private_cv', 'current'), {
+              ...loaded,
+              updatedAt: serverTimestamp()
+            });
+          } catch (fsError) {
+            handleFirestoreError(fsError, OperationType.WRITE, 'private_cv/current');
+          }
+          await fetch('/api/cv/update', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${idToken}`
+            },
+            body: JSON.stringify(loaded)
+          }).catch(() => {});
+        } else if (
+          firestoreData &&
+          serverData &&
+          JSON.stringify(firestoreData) !== JSON.stringify(serverData)
+        ) {
+          // Ensure downloadable PDF reflects the owner's latest saved Firestore edits
+          await fetch('/api/cv/update', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${idToken}`
+            },
+            body: JSON.stringify(firestoreData)
+          }).catch(() => {});
         }
 
         editorDraft = structuredClone(loaded);
-        renderCvEditor();
+        hasUnsavedDraft = false;
+        return true;
       } catch (err) {
-        cvEditorContainer.replaceChildren();
+        targetContainer.replaceChildren();
         const errEl = document.createElement('div');
         errEl.className = 'cv-log-empty';
         errEl.textContent = err instanceof Error && !err.message.startsWith('{')
           ? err.message
-          : 'Could not load CV editor.';
-        cvEditorContainer.appendChild(errEl);
+          : 'Could not load CV.';
+        targetContainer.appendChild(errEl);
+        return false;
       }
+    }
+
+    async function loadOwnerCvEditor() {
+      const ok = await ensureOwnerCvLoaded(cvEditorContainer);
+      if (ok) renderCvEditor();
+    }
+
+    async function loadOwnerCvPreview() {
+      const ok = await ensureOwnerCvLoaded(cvPreviewContainer);
+      if (ok) renderCvPreview();
     }
 
     function setOwnerPanel(panel) {
       activeOwnerPanel = panel;
       const isEdit = panel === 'edit';
+      const isPreview = panel === 'preview';
+      const isLog = panel === 'log';
       ownerEditBtn.classList.toggle('is-active', isEdit);
-      ownerLogBtn.classList.toggle('is-active', !isEdit);
+      ownerPreviewBtn.classList.toggle('is-active', isPreview);
+      ownerLogBtn.classList.toggle('is-active', isLog);
       cvEditorContainer.hidden = !isEdit;
-      cvLogContainer.hidden = isEdit;
-      ownerRefreshBtn.hidden = isEdit;
-      ownerExportBtn.hidden = isEdit;
+      cvPreviewContainer.hidden = !isPreview;
+      cvLogContainer.hidden = !isLog;
+      ownerRefreshBtn.hidden = !isLog;
+      ownerExportBtn.hidden = !isLog;
 
       if (isEdit) {
         loadOwnerCvEditor();
+      } else if (isPreview) {
+        loadOwnerCvPreview();
       } else {
         loadOwnerLogs();
       }
@@ -3039,14 +3491,18 @@
           cvOwnerStatus.textContent = 'Owner access';
           ownerSignInBtn.hidden = false;
           ownerEditBtn.hidden = true;
+          ownerPreviewBtn.hidden = true;
           ownerLogBtn.hidden = true;
           ownerDownloadBtn.hidden = true;
           ownerRefreshBtn.hidden = true;
           ownerExportBtn.hidden = true;
           ownerSignOutBtn.hidden = true;
           cvEditorContainer.hidden = true;
+          cvPreviewContainer.hidden = true;
           cvLogContainer.hidden = true;
           editorDraft = null;
+          hasUnsavedDraft = false;
+          previewBannerMessage = '';
           cachedLogs = [];
           return;
         }
@@ -3057,19 +3513,24 @@
         if (isOwnerUser(user)) {
           cvOwnerStatus.textContent = `Signed in as ${user.email}`;
           ownerEditBtn.hidden = false;
+          ownerPreviewBtn.hidden = false;
           ownerLogBtn.hidden = false;
           ownerDownloadBtn.hidden = false;
           setOwnerPanel(activeOwnerPanel);
         } else {
           cvOwnerStatus.textContent = `Signed in as ${user.email} (owner access required)`;
           ownerEditBtn.hidden = true;
+          ownerPreviewBtn.hidden = true;
           ownerLogBtn.hidden = true;
           ownerDownloadBtn.hidden = true;
           ownerRefreshBtn.hidden = true;
           ownerExportBtn.hidden = true;
           cvEditorContainer.hidden = true;
+          cvPreviewContainer.hidden = true;
           cvLogContainer.hidden = true;
           editorDraft = null;
+          hasUnsavedDraft = false;
+          previewBannerMessage = '';
           cachedLogs = [];
         }
       });
@@ -3157,10 +3618,17 @@
     });
 
     ownerEditBtn.addEventListener('click', () => {
+      previewBannerMessage = '';
       setOwnerPanel('edit');
     });
 
+    ownerPreviewBtn.addEventListener('click', () => {
+      previewBannerMessage = '';
+      setOwnerPanel('preview');
+    });
+
     ownerLogBtn.addEventListener('click', () => {
+      previewBannerMessage = '';
       setOwnerPanel('log');
     });
 
