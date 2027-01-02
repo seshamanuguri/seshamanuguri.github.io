@@ -193,7 +193,7 @@ export function renderCvPdf(data, outPath = CV_PDF_PATH) {
         .font('Helvetica')
         .fontSize(9)
         .fillColor(MUTED)
-        .text(pdfSafeText(data.subtitle), LEFT, doc.y, { width: CONTENT_W });
+        .text(pdfSafeText(data.subtitle), LEFT, doc.y, { width: CONTENT_W, lineGap: 2.5 });
     }
 
     doc.moveDown(0.8);
